@@ -1,0 +1,26 @@
+.events-page { min-height: 100vh; background: var(--canvas); }
+.events-main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 22px 0 84px; }
+.events-header { margin: 0 0 16px; }
+.events-header h1 { margin: 0; color: var(--ink); font: 800 22px/1.2 Manrope, sans-serif; letter-spacing: -.3px; }
+.events-header p { margin: 5px 0 0; color: var(--muted); font: 400 18px/1.2 "Great Vibes", cursive; }
+.events-panel { padding: 14px; border: 1px solid #e7e7e7; border-radius: 14px; background: var(--paper); box-shadow: 0 5px 22px #00000008; }
+.events-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.events-panel-heading h2 { margin: 0; color: var(--ink); font: 800 13px/1.3 Manrope, sans-serif; }
+.events-count { color: var(--muted); font-size: 9px; white-space: nowrap; }
+.events-status { margin: 0; padding: 12px 4px; color: var(--muted); font-size: 11px; }
+.events-status[hidden] { display: none; }
+.events-list { display: grid; }
+.events-item { display: grid; gap: 6px; padding: 12px 2px; border-bottom: 1px solid #e9e9e9; }
+.events-item:last-child { border-bottom: 0; }
+.events-item h3 { margin: 0; color: var(--ink); font: 800 12px/1.3 Manrope, sans-serif; overflow-wrap: anywhere; }
+.events-item-date { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+.events-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.events-schedule { padding: 3px 6px; border: 1px solid #e0e0e0; border-radius: 5px; background: #f4f4f4; color: #333; font-size: 9px; font-weight: 700; }
+.events-attendance-count { margin: 0; color: #555; font-size: 9px; }
+
+@media (max-width: 440px) {
+  .events-main { padding-top: 16px; }
+  .events-header h1 { font-size: 20px; }
+  .events-panel { padding: 12px; }
+  .events-item { padding: 11px 1px; }
+}

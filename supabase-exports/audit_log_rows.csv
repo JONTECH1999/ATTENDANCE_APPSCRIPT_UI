@@ -1,0 +1,1602 @@
+id,user_id,action,details,created_at
+1,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 08:26:07.051443+00
+2,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:26:15.677652+00
+3,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:26:55.513024+00
+4,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 08:26:59.532427+00
+5,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:27:01.68496+00
+6,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 08:27:02.754689+00
+7,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 08:27:16.305572+00
+8,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:27:21.840635+00
+9,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:54:16.445446+00
+10,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-08"",""startDate"":""2025-12-01""}",2026-11-08 08:54:17.200724+00
+11,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:54:57.564023+00
+12,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-08"",""startDate"":""2025-12-01""}",2026-11-08 08:54:57.999678+00
+13,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 08:55:01.465475+00
+14,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 08:55:04.540375+00
+15,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 08:55:06.207813+00
+16,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 08:55:08.172486+00
+17,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 08:55:09.446998+00
+18,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 16:25:12.674878+00
+19,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 16:25:13.191091+00
+20,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 16:34:45.998061+00
+21,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 16:34:46.835704+00
+22,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 16:51:14.009416+00
+23,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 16:51:15.043172+00
+24,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 16:51:17.617178+00
+25,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 16:51:19.39943+00
+26,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 16:51:20.507553+00
+27,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 16:51:21.506857+00
+28,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 16:51:22.532999+00
+29,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 16:51:27.110143+00
+30,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 16:51:27.739243+00
+31,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 16:51:28.10406+00
+32,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 17:26:17.39826+00
+33,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:26:17.768863+00
+34,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:26:31.885005+00
+35,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:26:32.654266+00
+36,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 17:26:59.463653+00
+37,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 17:27:09.48018+00
+38,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:27:10.374797+00
+39,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 17:27:12.942958+00
+40,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 17:27:17.743952+00
+41,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 17:27:19.011045+00
+42,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 17:27:19.698272+00
+43,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:27:57.591554+00
+44,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:28:00.672517+00
+45,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:28:01.182267+00
+46,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:29:07.417076+00
+47,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:29:08.199737+00
+48,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:35:41.435034+00
+49,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:35:42.104778+00
+50,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 17:37:26.322707+00
+51,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:37:27.364576+00
+52,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 17:37:39.190476+00
+53,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-08 17:37:40.749438+00
+54,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-08 17:37:41.298024+00
+55,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-08 17:37:45.987966+00
+56,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-08 17:38:56.394567+00
+57,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 17:38:59.209245+00
+58,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:43:34.606686+00
+59,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:43:50.768423+00
+60,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:43:51.307182+00
+61,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:43:56.014261+00
+62,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:43:56.763258+00
+63,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 17:44:12.034839+00
+64,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:44:24.170727+00
+65,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:44:25.431266+00
+66,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:44:26.040005+00
+67,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 17:44:32.029603+00
+68,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:44:37.337114+00
+69,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:50:27.453415+00
+70,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:50:28.052237+00
+71,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:52:37.600888+00
+72,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:52:38.042277+00
+73,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:53:01.569317+00
+74,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:53:01.876764+00
+75,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:53:24.32254+00
+76,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:53:25.010251+00
+77,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 17:53:49.090265+00
+78,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 17:53:49.729521+00
+79,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:03:05.828518+00
+80,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:03:07.120568+00
+81,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:03:31.755848+00
+82,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:03:32.32437+00
+83,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:03:56.19827+00
+84,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:03:56.878927+00
+85,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-08 18:04:04.129177+00
+86,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:04:24.047878+00
+87,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:04:24.390927+00
+88,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:04:25.061255+00
+89,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:09:35.260725+00
+90,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:09:35.645698+00
+91,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:12:29.858446+00
+92,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:12:30.393777+00
+93,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 18:12:59.742074+00
+94,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:13:00.753261+00
+95,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:13:03.525028+00
+96,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:13:28.424345+00
+97,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:13:28.969355+00
+98,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:13:36.722754+00
+99,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:13:37.23903+00
+100,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:18:42.10784+00
+101,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 18:18:42.499253+00
+102,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 18:19:25.838665+00
+103,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 18:19:31.983873+00
+104,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 18:19:35.031264+00
+105,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 18:19:43.828863+00
+106,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:01:31.715953+00
+107,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:01:32.307421+00
+108,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:01:38.124493+00
+109,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:01:38.472703+00
+110,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:06:40.73968+00
+111,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:06:41.208561+00
+112,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:38:02.488349+00
+113,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:38:03.695268+00
+114,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:38:32.596247+00
+115,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:38:33.1029+00
+116,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:38:47.085439+00
+117,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:38:47.498335+00
+118,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 19:39:59.281916+00
+119,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 19:40:03.54001+00
+120,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 19:40:07.795446+00
+121,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 19:45:22.035471+00
+122,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:45:22.452018+00
+123,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:45:24.336454+00
+124,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 19:54:45.681002+00
+125,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 19:54:46.720681+00
+126,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 19:56:45.268737+00
+127,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 19:56:51.554054+00
+128,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 19:56:53.855661+00
+129,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:00:35.505784+00
+130,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:00:36.464131+00
+131,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:01:57.365607+00
+132,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:01:58.140557+00
+133,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:03:22.17854+00
+134,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:03:22.855965+00
+135,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:08:19.557248+00
+136,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:08:19.945134+00
+137,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 20:08:22.394684+00
+138,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:08:24.213255+00
+139,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 20:08:24.894259+00
+140,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:08:26.285699+00
+141,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 20:08:34.854876+00
+142,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:08:35.370448+00
+143,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:08:46.744891+00
+144,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 20:08:53.50144+00
+145,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:08:54.102631+00
+146,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 20:09:17.767522+00
+147,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 20:09:42.375272+00
+148,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:09:42.981048+00
+149,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 20:13:22.340173+00
+150,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:13:23.087799+00
+151,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 20:13:31.337757+00
+152,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 20:24:19.461929+00
+153,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 20:24:19.990272+00
+154,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 21:06:35.646242+00
+155,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:06:35.991085+00
+156,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:11:43.445771+00
+157,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:11:43.971748+00
+158,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:11:46.220245+00
+159,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:11:48.212264+00
+160,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 21:11:51.555427+00
+161,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 21:11:55.847503+00
+162,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 21:16:45.996343+00
+163,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:16:46.652375+00
+164,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:17:39.007881+00
+165,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:17:51.489302+00
+166,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 21:18:08.436263+00
+167,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:18:10.580261+00
+168,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:18:13.962137+00
+169,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:18:14.342264+00
+170,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:21:30.773874+00
+171,56a188e3-5b86-4f1e-a50b-a1063896357f,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:21:31.627987+00
+172,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:44:50.530647+00
+173,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:44:50.956258+00
+174,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:45:06.912038+00
+175,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:46:05.853905+00
+176,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:46:06.218613+00
+177,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:46:09.473186+00
+178,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 21:46:11.138522+00
+179,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:46:14.319371+00
+180,,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 21:46:18.318881+00
+181,,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-08 21:46:19.773293+00
+182,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-08 21:46:21.744978+00
+183,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-08 21:46:23.732692+00
+184,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-08 21:46:24.677666+00
+185,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-08 21:46:35.168604+00
+186,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:46:35.636957+00
+187,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:46:59.801262+00
+188,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:47:00.163583+00
+189,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 21:47:04.532223+00
+190,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:47:05.737289+00
+191,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 21:47:07.090181+00
+192,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:47:12.907496+00
+193,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:47:22.984597+00
+194,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 21:47:23.233656+00
+195,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:48:23.343328+00
+196,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:48:24.501724+00
+197,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 21:48:40.11611+00
+198,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:50:38.259729+00
+199,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 21:50:48.458939+00
+200,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:50:48.698441+00
+201,,admin:TOGGLE_THEME,{},2026-11-08 21:50:53.381777+00
+202,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:50:55.274381+00
+203,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 21:50:58.069273+00
+204,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:56:18.393382+00
+205,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:56:18.936378+00
+206,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:56:54.019256+00
+207,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 21:56:54.749911+00
+208,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 21:57:00.78014+00
+209,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-08"",""startDate"":""2025-12-01""}",2026-11-08 21:57:02.706879+00
+210,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:02:28.658534+00
+211,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:02:29.226661+00
+212,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:02:30.549558+00
+213,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:03:01.299257+00
+214,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:03:01.707631+00
+215,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:10:30.465333+00
+216,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:10:30.818283+00
+217,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:10:34.178473+00
+218,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-08 22:21:38.444437+00
+219,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:22:12.8937+00
+220,,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-08 22:24:44.918263+00
+221,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-08 22:24:45.277649+00
+222,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:25:00.497783+00
+223,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:25:12.045285+00
+224,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:25:28.028515+00
+225,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:25:37.001269+00
+226,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:25:37.400959+00
+227,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:25:51.247325+00
+228,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:26:07.305049+00
+229,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:26:11.171637+00
+230,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:26:11.624005+00
+231,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:26:43.340247+00
+232,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:27:04.219867+00
+233,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:27:06.748731+00
+234,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:27:09.25827+00
+235,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:27:09.852523+00
+236,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:27:32.784334+00
+237,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:29:48.952332+00
+238,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:30:15.045175+00
+239,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:30:28.2284+00
+240,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:30:43.718267+00
+241,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:30:44.060718+00
+242,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:30:49.582326+00
+243,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:30:54.293489+00
+244,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:31:01.306354+00
+245,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:31:03.957586+00
+246,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:31:11.158834+00
+247,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:31:11.857371+00
+248,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:31:14.941405+00
+249,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:31:30.2465+00
+250,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:31:39.331948+00
+251,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:31:41.26933+00
+252,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-08 22:31:47.882129+00
+253,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:31:52.592263+00
+254,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:32:16.128257+00
+255,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 22:36:00.544462+00
+256,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:51:01.708489+00
+257,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:51:02.383415+00
+258,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:51:05.741923+00
+259,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 22:51:10.624367+00
+260,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-08"",""startDate"":""2025-12-01""}",2026-11-08 22:51:12.177103+00
+261,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 22:51:12.890265+00
+262,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:51:16.106235+00
+263,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:56:48.829266+00
+264,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:56:49.622255+00
+265,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:56:58.364163+00
+266,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 22:57:06.534593+00
+267,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:57:07.742153+00
+268,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 22:57:08.592709+00
+269,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:57:19.606873+00
+270,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 22:57:49.519802+00
+271,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:58:50.203132+00
+272,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 22:59:09.98674+00
+273,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 22:59:10.492428+00
+274,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 23:03:01.411998+00
+275,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:03:01.881277+00
+276,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 23:03:10.723586+00
+277,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 23:07:20.223976+00
+278,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:07:20.91927+00
+279,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:08:04.888871+00
+280,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:14:25.142879+00
+281,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:14:25.681284+00
+282,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:17:52.506258+00
+283,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:17:52.871525+00
+284,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 23:18:12.369937+00
+285,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:18:57.566821+00
+286,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:24:46.326145+00
+287,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:26:20.574628+00
+288,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:26:21.379801+00
+289,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:27:03.844784+00
+290,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:27:04.485874+00
+291,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:27:07.908312+00
+292,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-08"",""startDate"":""2025-12-01""}",2026-11-08 23:27:09.471997+00
+293,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 23:27:19.816816+00
+294,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 23:27:25.49837+00
+295,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:27:26.676825+00
+296,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 23:29:37.557764+00
+297,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:31:47.385809+00
+298,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:31:47.871549+00
+299,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:42:41.8013+00
+300,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:42:42.447278+00
+301,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:43:50.903259+00
+302,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:43:51.677621+00
+303,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:44:53.184984+00
+304,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:44:53.603705+00
+305,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:50:27.05367+00
+306,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:50:27.582686+00
+307,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:51:07.68893+00
+308,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:51:08.564341+00
+309,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:51:34.637459+00
+310,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:51:35.216618+00
+311,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 23:51:42.809256+00
+312,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:51:43.3506+00
+313,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-08 23:51:50.426863+00
+314,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-08 23:53:23.644627+00
+315,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-08 23:53:29.76726+00
+316,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 23:54:15.820147+00
+317,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-08 23:54:22.028656+00
+318,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-08 23:54:22.435474+00
+319,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:00:55.216605+00
+320,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:00:55.783252+00
+321,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:01:34.864233+00
+322,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:01:35.643271+00
+323,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 00:02:47.795605+00
+324,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:02:57.911881+00
+325,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:03:00.74609+00
+326,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:03:07.404987+00
+327,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:03:16.139092+00
+328,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:05:21.02977+00
+329,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:05:21.432246+00
+330,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:06:49.128856+00
+331,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:06:49.755135+00
+332,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:07:05.971305+00
+333,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:07:06.398173+00
+334,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:07:11.397256+00
+335,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:08:06.02626+00
+336,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:11:53.700455+00
+337,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:11:54.278221+00
+338,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:12:06.913363+00
+339,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:12:36.661654+00
+340,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:13:55.648461+00
+341,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:14:04.088582+00
+342,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:14:05.091365+00
+343,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:14:18.009292+00
+344,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:17:23.958731+00
+345,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:17:36.053555+00
+346,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:17:41.921141+00
+347,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:17:42.735849+00
+348,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:17:49.076318+00
+349,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:18:19.045005+00
+350,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 00:18:21.791399+00
+351,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:18:33.165869+00
+352,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 00:18:34.166952+00
+353,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:18:35.718541+00
+354,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:18:36.641928+00
+355,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:18:37.655348+00
+356,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:18:38.410434+00
+357,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 00:18:40.209826+00
+358,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:18:40.747935+00
+359,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:18:42.228871+00
+360,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 00:18:43.111781+00
+361,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 00:18:43.802442+00
+362,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:18:45.084052+00
+363,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:26:36.387252+00
+364,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:26:36.826411+00
+365,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 00:27:59.893002+00
+366,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:28:07.205067+00
+367,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 00:28:34.264629+00
+368,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:28:34.650323+00
+369,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:29:03.443372+00
+370,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 00:29:07.009482+00
+371,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 00:29:07.451537+00
+372,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 04:45:15.875716+00
+373,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:45:16.86148+00
+374,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 04:46:20.386361+00
+375,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:46:21.068075+00
+376,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 04:46:28.898444+00
+377,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 04:47:07.562954+00
+378,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 04:55:36.505586+00
+379,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:55:37.142341+00
+380,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 04:55:58.41027+00
+381,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:55:59.031287+00
+382,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 04:56:54.868282+00
+383,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:56:55.36825+00
+384,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 04:59:33.391417+00
+385,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 04:59:33.958889+00
+386,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 04:59:50.17895+00
+387,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 04:59:51.68889+00
+388,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-09 04:59:54.532278+00
+389,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-09 04:59:58.879095+00
+390,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 05:00:04.000671+00
+391,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 05:03:24.581355+00
+392,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-09 05:03:27.471946+00
+393,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-09 05:03:28.300192+00
+394,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 05:04:25.155293+00
+395,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-09 05:05:12.574045+00
+396,,admin:NAVIGATE,"{""page"":""Demographics""}",2026-11-09 05:21:33.375626+00
+397,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 05:21:34.152491+00
+398,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 05:30:12.849264+00
+399,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 05:30:13.239877+00
+400,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:30:53.115142+00
+401,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 05:31:39.296108+00
+402,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 05:31:40.123626+00
+403,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 05:32:59.321994+00
+404,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:33:01.070733+00
+405,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:36:29.822265+00
+406,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 05:36:30.544338+00
+407,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-09 05:37:29.852985+00
+408,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:37:31.306816+00
+409,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:38:50.945325+00
+410,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 05:38:51.44156+00
+411,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 05:57:42.816273+00
+412,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 05:57:43.358273+00
+413,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 06:08:06.112243+00
+414,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:08:06.721845+00
+415,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:19:34.662307+00
+416,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:19:35.046471+00
+417,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:19:45.79596+00
+418,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:19:46.437262+00
+419,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:21:01.567936+00
+420,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:21:02.199726+00
+421,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 06:29:28.003789+00
+422,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 06:30:31.894863+00
+423,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 06:30:39.263175+00
+424,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 06:30:55.666901+00
+425,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-09 06:30:57.003514+00
+426,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:30:57.252878+00
+427,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:31:00.674247+00
+428,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:31:01.340767+00
+429,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:49:04.43386+00
+430,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:49:05.010577+00
+431,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 06:49:30.70531+00
+432,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 06:49:41.005269+00
+433,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 06:49:53.776671+00
+434,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:49:54.387253+00
+435,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 06:49:56.93841+00
+436,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:50:06.677586+00
+437,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:50:23.138399+00
+438,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 06:52:11.223846+00
+439,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 06:52:11.710833+00
+440,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:35:18.745801+00
+441,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:35:19.590049+00
+442,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:35:38.091574+00
+443,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:35:38.688255+00
+444,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:39:22.918257+00
+445,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:39:23.635257+00
+446,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:41:03.236822+00
+447,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:41:03.773342+00
+448,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:41:43.45484+00
+449,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:41:47.812439+00
+450,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:41:48.328911+00
+451,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:41:59.459228+00
+452,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:42:18.621456+00
+453,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 07:42:21.501902+00
+454,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 07:42:25.238609+00
+455,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:42:26.837447+00
+456,,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-09 07:42:27.512277+00
+457,,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-09 07:42:41.292061+00
+458,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:42:56.258287+00
+459,,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-09 07:43:08.665993+00
+460,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:43:13.140242+00
+461,,admin:NAVIGATE,"{""page"":""Special Events""}",2026-11-09 07:44:10.820928+00
+462,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:45:09.058241+00
+463,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:45:09.759669+00
+464,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 07:45:49.698669+00
+465,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 07:46:36.084674+00
+466,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:49:02.162194+00
+467,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 07:49:11.261992+00
+468,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 07:49:39.978252+00
+469,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:49:41.192318+00
+470,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 07:50:08.346719+00
+471,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:50:12.765287+00
+472,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:50:22.388788+00
+473,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:50:45.859708+00
+474,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:50:46.533369+00
+475,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:51:05.914245+00
+476,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:51:11.38409+00
+477,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:51:48.96916+00
+478,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:51:51.042016+00
+479,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:51:51.478449+00
+480,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:52:17.515691+00
+481,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:52:26.435252+00
+482,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:52:27.327273+00
+483,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 07:52:28.024467+00
+484,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:52:28.91419+00
+485,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-09 07:53:10.356981+00
+486,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:53:12.487044+00
+487,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:54:28.153549+00
+488,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:57:07.238757+00
+489,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:57:17.727409+00
+490,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 07:58:59.776253+00
+491,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 07:59:00.582674+00
+492,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:02:39.354723+00
+493,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:02:41.304783+00
+494,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:03:23.207875+00
+495,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:03:23.817261+00
+496,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-09 08:03:47.47535+00
+497,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:04:09.79413+00
+498,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:04:13.459218+00
+499,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:04:14.009975+00
+500,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-09 08:04:21.110259+00
+501,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 08:04:27.086298+00
+502,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-09 08:04:31.75878+00
+503,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 08:04:38.721349+00
+504,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-09 08:04:46.205347+00
+505,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-09 08:04:47.644495+00
+506,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:04:48.132659+00
+507,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-09 08:04:50.188987+00
+508,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:04:51.399337+00
+509,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:04:52.457858+00
+510,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:13:15.025725+00
+511,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:13:23.533854+00
+512,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:13:24.161319+00
+513,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:13:31.313654+00
+514,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:14:07.520252+00
+515,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:14:08.084676+00
+516,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:14:36.24552+00
+517,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:14:36.719183+00
+518,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:18:21.380614+00
+519,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:18:34.346139+00
+520,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:24:31.276273+00
+521,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:24:34.157897+00
+522,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:26:59.959567+00
+523,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:27:01.705071+00
+524,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:27:16.68727+00
+525,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:27:23.380597+00
+526,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-09 08:27:28.819928+00
+527,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:27:33.61805+00
+528,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:27:37.232067+00
+529,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:27:46.881536+00
+530,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:27:51.92479+00
+531,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:27:52.453138+00
+532,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:27:57.442987+00
+533,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:27:59.361156+00
+534,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:28:13.08611+00
+535,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:28:13.491274+00
+536,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:28:18.473219+00
+537,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:28:19.061258+00
+538,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:32:13.468926+00
+539,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:32:14.078126+00
+540,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:32:32.276269+00
+541,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:32:32.8374+00
+542,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:32:42.128677+00
+543,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:32:42.47679+00
+544,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:32:58.711238+00
+545,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:32:59.111049+00
+546,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:33:06.268742+00
+547,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:33:06.786253+00
+548,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:34:17.476029+00
+549,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:36:55.230905+00
+550,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:36:56.376052+00
+551,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:37:35.654252+00
+552,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:37:36.237428+00
+553,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:37:42.818759+00
+554,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:37:44.602643+00
+555,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:37:46.326146+00
+556,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:37:47.211023+00
+557,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:38:12.253221+00
+558,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:38:12.971445+00
+559,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:38:22.919126+00
+560,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:38:29.131596+00
+561,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:38:45.045264+00
+562,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:38:45.554273+00
+563,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 08:38:51.377376+00
+564,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:38:51.722428+00
+565,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:39:04.194263+00
+566,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 08:39:07.122784+00
+567,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:39:12.161681+00
+568,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 08:39:19.266767+00
+569,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:39:46.832959+00
+570,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:39:48.24914+00
+571,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:42:36.395505+00
+572,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:42:37.178421+00
+573,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:42:44.610437+00
+574,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:42:45.127866+00
+575,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:42:46.792995+00
+576,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:42:47.183238+00
+577,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 08:42:58.625996+00
+578,,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-09 08:43:01.382047+00
+579,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 08:43:01.988285+00
+580,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 08:43:02.688473+00
+581,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:43:03.86177+00
+582,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 08:43:54.9661+00
+583,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:46:14.707106+00
+584,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:46:17.977243+00
+585,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:46:30.758322+00
+586,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:46:31.437093+00
+587,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:53:50.354873+00
+588,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:53:50.708969+00
+589,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:54:07.897712+00
+590,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:54:08.406768+00
+591,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:56:44.141288+00
+592,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:56:45.652343+00
+593,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 08:57:22.995575+00
+594,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 08:57:23.349315+00
+595,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:01:23.713258+00
+596,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:01:24.330663+00
+597,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:01:52.57631+00
+598,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:01:52.932187+00
+599,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:05:52.906708+00
+600,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:05:53.704671+00
+601,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:06:07.416312+00
+602,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:06:07.810336+00
+603,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:07:49.30857+00
+604,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:08:17.530022+00
+605,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:08:25.595454+00
+606,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:08:26.097567+00
+607,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:08:30.378267+00
+608,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:08:55.074148+00
+609,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:09:59.942629+00
+610,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:10:33.829556+00
+611,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:10:39.183235+00
+612,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:10:39.877257+00
+613,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:12:13.696451+00
+614,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:12:14.178686+00
+615,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:12:32.119029+00
+616,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:12:32.782795+00
+617,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:13:43.341024+00
+618,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:23:02.533406+00
+619,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 09:23:52.082103+00
+620,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 09:23:56.706332+00
+621,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 09:25:39.665253+00
+622,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:25:40.018403+00
+623,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 09:27:02.376867+00
+624,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:27:02.88279+00
+625,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 09:27:43.839601+00
+626,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:27:44.222801+00
+627,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-09 09:30:25.194132+00
+628,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:30:25.535719+00
+629,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:30:36.975638+00
+630,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:30:47.380822+00
+631,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:30:48.054561+00
+632,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:31:03.543273+00
+633,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:31:03.98692+00
+634,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 09:31:11.153524+00
+635,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:31:26.642334+00
+636,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 09:31:34.61462+00
+637,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:31:37.142445+00
+638,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 09:31:46.432872+00
+639,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:31:47.355201+00
+640,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:31:55.96042+00
+641,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:31:56.553988+00
+642,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:33:25.333725+00
+643,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:33:25.897022+00
+644,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:33:32.25243+00
+645,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:33:32.648191+00
+646,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:34:03.219013+00
+647,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:34:39.340332+00
+648,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:34:43.442647+00
+649,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:34:44.24108+00
+650,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:35:02.018602+00
+651,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:35:02.574614+00
+652,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:35:42.338288+00
+653,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:36:03.352141+00
+654,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:36:04.121273+00
+655,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:37:21.887486+00
+656,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:37:22.442271+00
+657,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:37:34.057739+00
+658,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:37:37.080478+00
+659,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:37:37.423674+00
+660,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:38:41.006256+00
+661,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:38:41.438049+00
+662,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:38:45.500254+00
+663,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:39:29.560652+00
+664,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:39:31.28807+00
+665,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:39:31.924548+00
+666,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:40:26.799314+00
+667,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:40:27.575897+00
+668,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:41:38.232032+00
+669,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:41:38.895293+00
+670,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:41:52.741803+00
+671,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:41:53.417819+00
+672,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:42:16.315282+00
+673,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:42:16.892354+00
+674,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:43:44.373839+00
+675,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:43:44.793843+00
+676,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 09:43:59.501613+00
+677,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:44:29.099664+00
+678,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:44:30.096674+00
+679,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:46:14.763872+00
+680,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:46:15.84326+00
+681,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:46:40.770362+00
+682,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:47:07.374352+00
+683,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:47:08.0793+00
+684,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:51:41.654035+00
+685,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:51:42.088433+00
+686,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:51:48.934711+00
+687,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 09:51:50.552513+00
+688,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:51:51.385837+00
+689,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 09:51:55.906625+00
+690,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 09:51:56.30301+00
+691,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 10:00:23.813622+00
+692,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 10:00:24.334254+00
+693,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 10:00:30.80407+00
+694,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-09 10:00:32.110855+00
+695,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-09 10:00:43.134433+00
+696,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 10:00:43.585502+00
+697,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-09 10:00:46.808968+00
+698,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 10:00:47.517368+00
+699,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 10:00:47.689274+00
+700,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 10:00:51.190063+00
+701,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-09"",""startDate"":""2025-12-01""}",2026-11-09 10:00:51.734165+00
+702,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 10:00:57.269604+00
+703,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 10:01:08.042693+00
+704,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 10:01:12.057928+00
+705,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 10:01:14.763408+00
+706,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 21:51:15.223297+00
+707,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 21:51:16.061772+00
+708,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 21:51:43.148384+00
+709,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 21:52:06.548478+00
+710,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 21:52:07.338572+00
+711,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 23:19:39.444411+00
+712,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 23:19:40.09222+00
+713,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 23:19:44.181774+00
+714,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 23:19:44.497299+00
+715,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 23:20:18.651746+00
+716,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 23:20:24.230654+00
+717,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 23:20:24.677386+00
+718,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 23:23:11.478571+00
+719,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 23:23:11.977387+00
+720,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-09 23:23:45.344073+00
+721,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 23:23:50.328401+00
+722,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-09 23:23:52.292893+00
+723,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-09 23:23:53.437886+00
+724,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-09 23:31:54.954243+00
+725,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-09 23:31:55.46037+00
+726,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-09 23:32:01.465128+00
+727,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-10 01:04:36.276652+00
+728,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-10 01:04:37.238326+00
+729,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-10 03:41:29.461507+00
+730,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-10"",""startDate"":""2025-12-01""}",2026-11-10 03:41:30.860428+00
+731,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-10 03:41:46.333533+00
+732,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-10 03:41:48.882439+00
+733,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-10 03:41:52.874652+00
+734,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 02:15:22.470824+00
+735,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-11"",""startDate"":""2025-12-01""}",2026-11-11 02:15:23.224223+00
+736,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 02:15:29.607282+00
+737,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 02:15:31.168315+00
+738,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-11"",""startDate"":""2025-12-01""}",2026-11-11 02:15:31.620253+00
+739,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-11 02:15:36.991199+00
+740,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-11 02:15:39.836533+00
+741,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-11 02:15:42.986257+00
+742,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:53:51.824489+00
+743,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:53:52.815445+00
+744,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:54:07.073261+00
+745,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:54:07.61532+00
+746,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:54:17.43761+00
+747,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:54:17.73479+00
+748,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:54:29.510291+00
+749,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:54:30.248355+00
+750,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-11 23:54:51.145997+00
+751,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-11 23:54:57.579683+00
+752,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:54:58.014799+00
+753,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:55:05.314082+00
+754,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-11 23:55:17.595146+00
+755,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-11 23:55:18.027679+00
+756,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 05:12:24.210926+00
+757,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 05:12:24.702163+00
+758,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 05:12:32.380396+00
+759,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 05:12:34.273123+00
+760,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 05:12:34.665714+00
+761,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 10:22:39.950101+00
+762,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 10:22:40.946892+00
+763,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 10:22:51.407621+00
+764,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 10:22:52.003072+00
+765,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:28:50.2525+00
+766,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:28:50.750642+00
+767,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:28:54.775022+00
+768,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:04.577281+00
+769,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:06.418532+00
+770,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:07.182589+00
+771,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:07.651923+00
+772,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:13.884203+00
+773,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:33:57.213073+00
+774,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:36:26.965833+00
+775,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:36:42.571668+00
+776,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:36:43.146942+00
+777,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:39:12.944462+00
+778,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:40:39.097133+00
+779,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:40:39.703825+00
+780,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:40:43.771768+00
+781,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:40:46.403783+00
+782,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:40:54.001461+00
+783,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:40:54.302356+00
+784,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:40:57.540367+00
+785,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:40:58.330748+00
+786,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-12 12:43:41.895473+00
+787,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:46:48.802162+00
+788,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:46:49.100737+00
+789,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:47:14.42341+00
+790,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:47:15.251764+00
+791,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:47:19.80927+00
+792,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:47:20.351338+00
+793,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:47:31.968993+00
+794,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:47:33.714944+00
+795,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:48:02.102973+00
+796,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:48:03.113565+00
+797,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:48:07.285973+00
+798,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:48:07.746133+00
+799,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:49:24.477082+00
+800,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:49:25.207249+00
+801,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:51:10.174255+00
+802,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:51:10.907837+00
+803,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-12 12:51:16.55216+00
+804,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:51:39.876465+00
+805,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:51:40.531584+00
+806,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:51:45.397265+00
+807,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:51:46.258288+00
+808,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-12 12:53:03.195566+00
+809,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-12"",""startDate"":""2025-12-01""}",2026-11-12 12:53:04.19912+00
+810,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:49:05.422132+00
+811,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:49:06.495609+00
+812,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-13 00:49:11.375263+00
+813,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-13 00:49:17.718988+00
+814,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:50:28.968653+00
+815,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:50:29.597119+00
+816,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-13 00:50:35.0562+00
+817,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:55:45.977946+00
+818,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:55:47.192638+00
+819,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:56:32.85746+00
+820,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:56:33.845401+00
+821,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:56:35.822371+00
+822,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:56:36.519313+00
+823,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:56:40.027749+00
+824,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:56:41.417554+00
+825,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 00:58:22.393723+00
+826,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 00:58:23.290241+00
+827,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:35:18.873539+00
+828,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:35:20.209434+00
+829,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 02:35:21.338188+00
+830,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:38:22.475312+00
+831,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 02:38:23.877683+00
+832,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:41:30.355331+00
+833,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 02:41:31.78826+00
+834,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:41:33.382158+00
+835,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 02:41:34.731561+00
+836,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 02:41:36.799029+00
+837,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 02:41:36.965929+00
+838,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 22:21:48.18525+00
+839,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-13 22:21:48.650647+00
+840,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 22:22:02.101589+00
+841,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-13 22:22:02.823273+00
+842,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 22:22:11.35303+00
+843,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-13"",""startDate"":""2025-12-01""}",2026-11-13 22:22:13.081118+00
+844,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-13 22:22:26.512736+00
+845,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-13 22:22:27.106266+00
+846,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-13 22:22:42.903107+00
+847,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-13 22:22:44.839115+00
+848,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-13 22:24:21.91906+00
+849,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-13 22:24:24.457607+00
+850,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 00:32:51.51175+00
+851,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 00:32:52.175638+00
+852,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:32:55.966914+00
+853,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:35:20.88366+00
+854,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 00:35:29.360117+00
+855,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:35:32.681759+00
+856,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 00:35:49.418455+00
+857,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 00:35:50.836336+00
+858,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 00:35:54.355861+00
+859,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:36:02.541049+00
+860,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 00:36:44.373573+00
+861,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 00:36:46.163797+00
+862,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:36:47.826072+00
+863,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 00:36:50.082769+00
+864,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 00:36:50.670342+00
+865,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 00:39:15.847042+00
+866,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 00:39:18.777858+00
+867,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 00:39:20.244554+00
+868,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 01:24:42.494832+00
+869,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 01:24:43.23488+00
+870,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 04:08:14.596174+00
+871,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 04:08:15.492011+00
+872,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 04:29:44.98908+00
+873,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 04:29:45.607787+00
+874,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 04:29:46.877657+00
+875,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 04:29:48.438558+00
+876,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 04:29:49.592684+00
+877,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 04:29:50.510718+00
+878,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 04:29:51.806931+00
+879,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 04:29:53.14441+00
+880,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 06:19:39.888372+00
+881,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 06:19:40.91154+00
+882,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 06:19:42.114485+00
+883,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 06:19:43.769127+00
+884,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 06:19:45.258295+00
+885,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 06:19:59.989424+00
+886,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 06:20:01.038374+00
+887,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 06:20:12.080843+00
+888,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 06:20:29.524818+00
+889,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 06:20:30.531791+00
+890,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 06:20:35.871029+00
+891,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 06:20:36.722724+00
+892,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:05:00.49641+00
+893,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:05:02.934477+00
+894,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 10:05:44.341274+00
+895,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:06:31.694755+00
+896,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:06:32.534266+00
+897,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:06:33.111744+00
+898,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:06:33.268318+00
+899,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 10:06:44.256241+00
+900,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 10:06:45.941734+00
+901,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 10:07:29.697837+00
+902,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 10:07:32.076855+00
+903,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 10:07:44.973407+00
+904,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 10:09:43.167257+00
+905,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:09:43.786484+00
+906,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:10:50.881716+00
+907,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:11:09.234249+00
+908,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:11:10.551042+00
+909,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:14:02.200851+00
+910,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:14:02.988837+00
+911,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:14:42.026248+00
+912,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:14:42.670771+00
+913,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:14:43.992085+00
+914,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:14:44.64125+00
+915,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:14:47.412261+00
+916,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:14:47.881497+00
+917,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 10:54:21.599244+00
+918,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 10:54:22.245394+00
+919,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 11:07:07.010254+00
+920,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:07:08.741576+00
+921,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 11:07:13.285857+00
+922,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 11:07:13.720284+00
+923,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 11:07:19.120294+00
+924,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 11:07:20.343844+00
+925,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 11:07:21.00322+00
+926,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-14 11:08:00.234272+00
+927,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 11:20:33.641735+00
+928,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:20:34.695149+00
+929,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 11:20:37.868992+00
+930,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 11:21:10.136075+00
+931,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:21:11.217077+00
+932,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 11:52:28.857437+00
+933,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 11:54:11.4483+00
+934,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:54:12.885461+00
+935,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 11:54:26.313467+00
+936,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:54:27.285786+00
+937,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 11:57:28.680505+00
+938,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 11:57:34.467409+00
+939,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 11:57:38.148771+00
+940,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:35:20.114203+00
+941,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:35:21.314856+00
+942,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:36:28.799408+00
+943,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:36:29.677999+00
+944,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 12:36:39.53668+00
+945,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:36:45.998172+00
+946,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:37:17.004742+00
+947,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:37:18.014908+00
+948,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:37:21.022694+00
+949,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:37:22.586928+00
+950,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:37:52.805054+00
+951,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:37:53.665268+00
+952,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 12:38:21.656872+00
+953,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:38:22.529547+00
+954,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:38:36.792315+00
+955,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:38:37.624726+00
+956,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 12:39:03.825624+00
+957,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 12:40:17.102859+00
+958,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:40:18.425056+00
+959,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 12:40:20.158887+00
+960,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-14 12:40:21.495516+00
+961,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:40:27.635048+00
+962,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 12:40:35.592471+00
+963,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-14 12:40:39.933149+00
+964,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:40:45.339674+00
+965,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:40:46.589325+00
+966,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 12:40:52.068811+00
+967,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-14 12:40:53.96035+00
+968,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:41:13.773285+00
+969,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:41:14.575616+00
+970,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 12:41:23.478479+00
+971,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-14 12:41:25.330304+00
+972,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 12:41:26.937696+00
+973,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:42:51.342641+00
+974,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:42:52.414291+00
+975,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:42:54.349262+00
+976,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:42:55.062253+00
+977,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-14 12:42:57.843854+00
+978,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-14 12:43:45.043831+00
+979,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 12:43:50.688756+00
+980,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 12:44:19.401547+00
+981,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:44:20.271283+00
+982,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:44:26.45933+00
+983,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-14 12:56:52.900323+00
+984,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-14 12:56:53.890266+00
+985,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-14 12:56:57.146121+00
+986,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-14 14:43:28.239634+00
+987,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 00:44:19.785384+00
+988,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 00:44:20.41348+00
+989,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:00:26.156989+00
+990,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:00:26.604459+00
+991,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:00:27.249248+00
+992,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:00:29.20368+00
+993,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:00:29.643247+00
+994,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:07:07.351451+00
+995,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:07:08.160474+00
+996,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:07:13.926331+00
+997,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:07:14.188435+00
+998,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:13:42.346814+00
+999,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:13:43.085963+00
+1000,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 04:16:52.330246+00
+1001,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 04:50:15.267523+00
+1002,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:50:28.644564+00
+1003,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:50:29.285442+00
+1004,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 04:51:32.775708+00
+1005,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 04:52:36.399176+00
+1006,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 04:58:40.396253+00
+1007,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 04:58:41.012552+00
+1008,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 05:03:32.157194+00
+1009,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:03:33.638827+00
+1010,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:07:09.77624+00
+1011,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:07:10.147244+00
+1012,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:07:14.013487+00
+1013,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 05:09:37.971464+00
+1014,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 05:09:38.103895+00
+1015,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-15 05:09:39.095505+00
+1016,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:09:39.461078+00
+1017,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:10:33.445477+00
+1018,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:10:33.980989+00
+1019,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:10:50.887344+00
+1020,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:10:51.591031+00
+1021,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 05:15:32.134499+00
+1022,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:16:40.646636+00
+1023,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:16:53.713454+00
+1024,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:16:54.349996+00
+1025,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:31:31.231703+00
+1026,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:31:31.598654+00
+1027,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:31:38.531758+00
+1028,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:31:38.903242+00
+1029,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 05:34:11.399254+00
+1030,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 05:34:33.800989+00
+1031,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 05:34:49.950719+00
+1032,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 05:35:06.005739+00
+1033,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:35:10.843812+00
+1034,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 05:35:24.524614+00
+1035,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:35:26.737034+00
+1036,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:38:13.656865+00
+1037,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:38:14.547262+00
+1038,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:50:00.168424+00
+1039,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:50:01.209498+00
+1040,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 05:56:40.676246+00
+1041,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 05:56:41.375028+00
+1042,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 06:00:42.160265+00
+1043,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:00:42.819195+00
+1044,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 06:01:36.908078+00
+1045,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:01:37.386569+00
+1046,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 06:08:17.244712+00
+1047,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 06:08:28.208451+00
+1048,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 06:08:33.725254+00
+1049,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:08:33.999928+00
+1050,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 06:08:37.078499+00
+1051,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:08:44.751269+00
+1052,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:09:09.284174+00
+1053,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:09:16.815175+00
+1054,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:09:17.407257+00
+1055,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:15:48.624528+00
+1056,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:15:49.265313+00
+1057,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 06:16:07.629051+00
+1058,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:16:41.90939+00
+1059,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 06:16:45.585229+00
+1060,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 06:16:46.113791+00
+1061,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 06:17:54.578774+00
+1062,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 06:17:56.566329+00
+1063,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 06:17:59.192274+00
+1064,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 06:18:04.435987+00
+1065,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:03:50.521422+00
+1066,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 07:05:04.487499+00
+1067,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 07:05:05.354733+00
+1068,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:05:34.781461+00
+1069,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:05:45.847498+00
+1070,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 07:05:46.557734+00
+1071,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:06:53.222956+00
+1072,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 07:06:53.944706+00
+1073,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:09:59.460296+00
+1074,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-14"",""startDate"":""2025-12-01""}",2026-11-15 07:10:00.195259+00
+1075,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:10:05.648431+00
+1076,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:10:05.820841+00
+1077,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 07:10:06.386822+00
+1078,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 07:10:43.863767+00
+1079,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 07:44:50.451466+00
+1080,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 07:44:51.005964+00
+1081,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 08:53:46.828599+00
+1082,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 08:53:47.596523+00
+1083,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 08:53:50.046322+00
+1084,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 08:53:51.538314+00
+1085,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 08:53:51.955256+00
+1086,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:06:13.656366+00
+1087,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 09:07:13.542347+00
+1088,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:07:17.430297+00
+1089,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:24:21.850518+00
+1090,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 09:24:22.563391+00
+1091,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:24:25.303256+00
+1092,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:39:47.549756+00
+1093,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 09:39:48.08716+00
+1094,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:43:24.468311+00
+1095,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 09:43:25.328295+00
+1096,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:44:01.353898+00
+1097,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 09:44:01.998395+00
+1098,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:44:09.640005+00
+1099,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:44:11.152087+00
+1100,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 09:44:19.188603+00
+1101,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:44:19.968485+00
+1102,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 09:44:20.997204+00
+1103,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:44:21.971982+00
+1104,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:46:11.785642+00
+1105,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 09:54:11.603263+00
+1106,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 09:54:11.89192+00
+1107,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 09:54:30.822108+00
+1108,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 09:54:38.543871+00
+1109,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 09:54:41.821151+00
+1110,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 10:01:23.933499+00
+1111,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 10:01:24.367509+00
+1112,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 10:02:33.160188+00
+1113,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 10:02:33.804302+00
+1114,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 10:02:36.55926+00
+1115,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 10:02:38.748829+00
+1116,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 10:02:42.265539+00
+1117,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 10:02:46.354225+00
+1118,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 10:02:49.447797+00
+1119,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 10:02:52.175032+00
+1120,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 10:18:44.871902+00
+1121,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 10:39:01.035546+00
+1122,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 10:39:01.733685+00
+1123,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 10:42:44.097988+00
+1124,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 10:42:44.913276+00
+1125,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 11:04:15.351654+00
+1126,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 11:04:18.913983+00
+1127,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 11:04:19.542184+00
+1128,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 11:06:59.283587+00
+1129,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 11:07:00.152649+00
+1130,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 11:52:49.024525+00
+1131,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 11:52:49.501877+00
+1132,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 11:54:39.657+00
+1133,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-15 11:54:40.765319+00
+1134,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 11:58:34.578837+00
+1135,,admin:NAVIGATE,"{""page"":""Masterlist""}",2026-11-15 11:58:39.438592+00
+1136,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 11:58:42.053938+00
+1137,,admin:NAVIGATE,"{""page"":""Reports""}",2026-11-15 11:58:42.741338+00
+1138,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 11:58:44.347484+00
+1139,,admin:NAVIGATE,"{""page"":""Statistics""}",2026-11-15 11:58:45.153653+00
+1140,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 11:58:46.905272+00
+1141,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 12:16:47.818245+00
+1142,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:16:48.269004+00
+1143,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:16:57.864257+00
+1144,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:18:46.925243+00
+1145,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:18:47.345459+00
+1146,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:20:14.040183+00
+1147,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:20:14.886782+00
+1148,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:31.40161+00
+1149,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:22:31.936704+00
+1150,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:37.445467+00
+1151,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:38.327348+00
+1152,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:38.629955+00
+1153,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:41.648045+00
+1154,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:22:42.111369+00
+1155,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:22:46.998086+00
+1156,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:23:16.626253+00
+1157,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:23:17.192182+00
+1158,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 12:26:37.936973+00
+1159,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:26:38.829238+00
+1160,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:26:45.154305+00
+1161,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:27:07.837551+00
+1162,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:27:08.283266+00
+1163,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 12:36:29.753548+00
+1164,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:36:30.235907+00
+1165,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:36:34.374687+00
+1166,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:43:08.71011+00
+1167,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:43:09.242272+00
+1168,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:45:17.463693+00
+1169,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:45:18.01331+00
+1170,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:45:26.229543+00
+1171,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:49:24.694919+00
+1172,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:49:25.286113+00
+1173,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:50:03.800892+00
+1174,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:50:04.196646+00
+1175,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:52:06.689255+00
+1176,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:54:24.89601+00
+1177,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:54:25.686267+00
+1178,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 12:55:27.551554+00
+1179,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:55:28.34125+00
+1180,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:55:31.188157+00
+1181,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:56:47.567657+00
+1182,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:56:47.941266+00
+1183,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:56:48.700851+00
+1184,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 12:57:40.419413+00
+1185,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 12:57:41.016258+00
+1186,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 13:00:20.303322+00
+1187,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 13:00:20.753384+00
+1188,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 13:06:43.606937+00
+1189,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-15"",""startDate"":""2025-12-01""}",2026-11-15 13:06:44.423273+00
+1190,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 22:25:49.682245+00
+1191,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 22:25:51.295125+00
+1192,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 22:39:03.781297+00
+1193,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 22:39:04.616474+00
+1194,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 22:46:48.64453+00
+1195,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 22:46:49.159284+00
+1196,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 22:49:50.98912+00
+1197,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 22:49:51.537271+00
+1198,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 22:53:32.620537+00
+1199,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 22:53:33.008305+00
+1200,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:08:05.509488+00
+1201,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:08:06.170256+00
+1202,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:10:39.288937+00
+1203,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:10:39.721086+00
+1204,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:10:40.554271+00
+1205,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:11:01.560612+00
+1206,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:11:01.986444+00
+1207,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:12:05.8253+00
+1208,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:12:06.520197+00
+1209,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:12:08.794652+00
+1210,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:27:11.837686+00
+1211,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:27:12.293844+00
+1212,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:27:15.193448+00
+1213,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:27:15.786723+00
+1214,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:28:09.526007+00
+1215,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:28:09.946085+00
+1216,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:36:51.833987+00
+1217,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:36:52.312456+00
+1218,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 23:40:30.38179+00
+1219,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 23:40:32.268872+00
+1220,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 23:40:33.525975+00
+1221,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-15 23:40:34.979651+00
+1222,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-15 23:40:36.269665+00
+1223,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-15 23:40:36.814451+00
+1224,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 23:40:37.890408+00
+1225,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-15 23:48:24.65905+00
+1226,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-15 23:48:25.08717+00
+1227,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-15 23:48:27.945802+00
+1228,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-15 23:48:33.841972+00
+1229,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 01:25:05.455792+00
+1230,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 01:31:22.442107+00
+1231,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 01:31:22.857757+00
+1232,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 01:31:25.676127+00
+1233,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 01:45:44.238774+00
+1234,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 01:45:44.775588+00
+1235,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 01:52:47.392012+00
+1236,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 01:52:49.691259+00
+1237,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 01:54:45.656842+00
+1238,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 01:54:46.212881+00
+1239,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 01:56:31.991797+00
+1240,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:30:08.865273+00
+1241,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 02:30:09.375386+00
+1242,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:32:23.104249+00
+1243,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:35:49.322532+00
+1244,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 02:35:49.99025+00
+1245,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-16 02:37:19.93388+00
+1246,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:38:26.866806+00
+1247,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:43:46.812819+00
+1248,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 02:43:47.585713+00
+1249,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 02:43:50.98493+00
+1250,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 03:10:32.904987+00
+1251,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 03:10:33.55179+00
+1252,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 06:58:32.089247+00
+1253,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:58:32.717525+00
+1254,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 06:58:45.961704+00
+1255,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:58:46.529184+00
+1256,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 06:59:22.477652+00
+1257,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:59:22.957137+00
+1258,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 06:59:39.563404+00
+1259,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:59:40.079469+00
+1260,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 06:59:44.493461+00
+1261,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:59:45.053157+00
+1262,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 06:59:47.363429+00
+1263,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 06:59:54.857623+00
+1264,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 06:59:55.554062+00
+1265,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:10.346683+00
+1266,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 07:00:11.221052+00
+1267,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:17.891237+00
+1268,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:18.508422+00
+1269,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:18.757704+00
+1270,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:19.064386+00
+1271,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:00:58.276261+00
+1272,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 07:00:58.850793+00
+1273,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:03:52.712654+00
+1274,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 07:03:53.34187+00
+1275,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:04:16.919225+00
+1276,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 07:04:17.507953+00
+1277,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 07:05:10.301859+00
+1278,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 07:05:11.026783+00
+1279,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-16 07:54:28.807828+00
+1280,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 07:54:30.304555+00
+1281,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:15:56.058048+00
+1282,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:37:47.15913+00
+1283,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 08:37:47.774053+00
+1284,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:40:05.947752+00
+1285,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 08:40:06.570863+00
+1286,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 08:41:44.618501+00
+1287,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:41:56.530603+00
+1288,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:49:22.733062+00
+1289,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 08:49:23.361434+00
+1290,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-16 08:49:26.123648+00
+1291,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 08:49:29.390097+00
+1292,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:19:53.517158+00
+1293,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:19:55.125097+00
+1294,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:20:20.161102+00
+1295,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 09:20:20.769851+00
+1296,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 09:21:10.253022+00
+1297,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:41:36.267201+00
+1298,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:41:40.275026+00
+1299,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 09:41:40.695268+00
+1300,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:53:46.031984+00
+1301,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 09:53:46.544045+00
+1302,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:53:48.710139+00
+1303,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 09:56:45.358731+00
+1304,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 09:56:46.122977+00
+1305,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 10:03:06.764318+00
+1306,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 10:03:07.320082+00
+1307,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 10:15:42.581715+00
+1308,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 10:15:43.848931+00
+1309,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 10:24:22.42526+00
+1310,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 10:24:22.822952+00
+1311,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 10:24:23.284613+00
+1312,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 10:24:23.824493+00
+1313,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 11:03:25.021507+00
+1314,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 11:03:25.784688+00
+1315,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 11:03:28.575275+00
+1316,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 11:36:10.616188+00
+1317,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 11:36:11.236278+00
+1318,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 12:45:11.622715+00
+1319,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 12:45:43.997331+00
+1320,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 12:45:44.412899+00
+1321,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 12:46:43.214757+00
+1322,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 13:31:01.355977+00
+1323,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 13:31:01.893909+00
+1324,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 14:58:40.173786+00
+1325,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 14:58:40.947697+00
+1326,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-16 14:58:46.179888+00
+1327,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 14:58:56.998263+00
+1328,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:02:49.964661+00
+1329,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:02:50.456201+00
+1330,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:03:48.419078+00
+1331,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:03:48.949592+00
+1332,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:04:40.89268+00
+1333,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:04:41.519134+00
+1334,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:10:47.003262+00
+1335,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:10:47.377617+00
+1336,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-16 15:10:49.819544+00
+1337,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 15:10:52.835339+00
+1338,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:10:53.198339+00
+1339,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-16 15:10:56.176311+00
+1340,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:10:57.029384+00
+1341,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:11:37.509919+00
+1342,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:11:37.810852+00
+1343,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:12:03.771327+00
+1344,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:12:04.461336+00
+1345,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-16 15:12:06.560708+00
+1346,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:12:08.15964+00
+1347,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:12:39.502011+00
+1348,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:12:40.023675+00
+1349,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:41:34.865547+00
+1350,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:41:35.316916+00
+1351,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:42:09.068262+00
+1352,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:42:09.562274+00
+1353,,admin:NAVIGATE,"{""page"":""Weekly Schedule""}",2026-11-16 15:43:48.891462+00
+1354,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:43:52.726226+00
+1355,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:53:54.305294+00
+1356,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:53:54.86704+00
+1357,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 15:56:32.944449+00
+1358,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 15:56:33.619251+00
+1359,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:03:07.236826+00
+1360,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:03:07.793372+00
+1361,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:03:52.585272+00
+1362,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:03:52.943274+00
+1363,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 16:23:35.601718+00
+1364,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 16:23:35.777269+00
+1365,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:23:36.436194+00
+1366,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:23:38.958254+00
+1367,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:23:39.435629+00
+1368,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:24:03.194275+00
+1369,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:24:03.634268+00
+1370,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:24:10.288292+00
+1371,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:24:10.805632+00
+1372,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 16:24:29.325465+00
+1373,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:24:29.751309+00
+1374,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 16:24:33.22593+00
+1375,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 16:38:22.480321+00
+1376,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 16:38:22.994862+00
+1377,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 17:03:23.136618+00
+1378,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 17:03:23.719306+00
+1379,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 17:03:28.086947+00
+1380,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-16"",""startDate"":""2025-12-01""}",2026-11-16 17:03:28.604079+00
+1381,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 17:03:29.524377+00
+1382,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 17:03:29.907322+00
+1383,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-16 17:19:06.160589+00
+1384,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 17:19:06.943278+00
+1385,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 17:20:02.778678+00
+1386,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-16 17:55:07.436771+00
+1387,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-16 17:55:07.948803+00
+1388,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 01:59:41.467874+00
+1389,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 01:59:42.464464+00
+1390,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-17 01:59:50.002233+00
+1391,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 01:59:53.197806+00
+1392,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:03:42.069311+00
+1393,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:03:42.533384+00
+1394,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:03:47.429267+00
+1395,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:03:48.95327+00
+1396,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:03:49.422997+00
+1397,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:03:52.575132+00
+1398,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:05:08.109121+00
+1399,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:05:08.791116+00
+1400,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:20:58.139052+00
+1401,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:20:58.63042+00
+1402,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 02:34:57.028687+00
+1403,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:34:57.50624+00
+1404,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 02:42:46.061024+00
+1405,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 02:42:46.62962+00
+1406,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 03:15:02.791584+00
+1407,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 03:15:03.383274+00
+1408,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 03:15:04.383123+00
+1409,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 03:15:05.087052+00
+1410,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 03:28:17.729358+00
+1411,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 03:28:18.304533+00
+1412,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 03:56:50.827489+00
+1413,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 03:56:51.550746+00
+1414,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 03:56:53.766811+00
+1415,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 04:05:04.341705+00
+1416,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 04:13:59.318253+00
+1417,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 04:14:00.083633+00
+1418,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-17 04:14:08.460954+00
+1419,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 04:14:12.688412+00
+1420,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 04:17:00.041686+00
+1421,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 04:42:19.646028+00
+1422,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 04:42:20.296345+00
+1423,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 04:42:25.677227+00
+1424,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 04:42:26.369262+00
+1425,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 04:42:38.772808+00
+1426,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 04:42:39.385497+00
+1427,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 05:16:14.851299+00
+1428,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-17 05:18:10.883357+00
+1429,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 05:18:12.352506+00
+1430,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 05:36:34.012265+00
+1431,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 05:37:31.266786+00
+1432,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 05:37:58.367704+00
+1433,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 05:37:58.877275+00
+1434,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 05:38:02.345275+00
+1435,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 05:52:31.889423+00
+1436,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 05:52:32.462698+00
+1437,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-17 06:05:32.575603+00
+1438,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:06:50.400638+00
+1439,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:06:50.996283+00
+1440,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:06:54.041886+00
+1441,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:22:35.03015+00
+1442,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:22:35.616432+00
+1443,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:22:37.686318+00
+1444,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:23:07.042416+00
+1445,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:23:16.701006+00
+1446,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:23:17.443616+00
+1447,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:23:19.782854+00
+1448,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 06:23:54.193606+00
+1449,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:38:22.846092+00
+1450,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:38:23.166771+00
+1451,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:40:12.625081+00
+1452,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-17 06:40:15.225751+00
+1453,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 06:40:18.21788+00
+1454,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:40:18.718581+00
+1455,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:40:21.302127+00
+1456,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:40:29.718671+00
+1457,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:40:29.959722+00
+1458,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 06:43:30.738871+00
+1459,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 06:43:31.101402+00
+1460,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:06:32.594863+00
+1461,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:06:33.148921+00
+1462,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:06:35.375873+00
+1463,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 07:06:57.481931+00
+1464,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:06:58.196465+00
+1465,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:07:04.526969+00
+1466,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:37:26.95746+00
+1467,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:37:27.389249+00
+1468,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:37:48.184703+00
+1469,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:37:48.74137+00
+1470,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:37:51.516927+00
+1471,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:37:51.978732+00
+1472,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:38:12.189389+00
+1473,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:38:12.733619+00
+1474,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:39:15.500419+00
+1475,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:39:16.042753+00
+1476,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:53:31.408031+00
+1477,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:53:31.902274+00
+1478,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:53:34.851145+00
+1479,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 07:54:09.456127+00
+1480,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 07:54:10.052283+00
+1481,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 11:41:38.690701+00
+1482,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 11:41:39.048117+00
+1483,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 11:41:41.836125+00
+1484,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:32:01.830357+00
+1485,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:32:01.853281+00
+1486,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 12:32:04.075459+00
+1487,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:41:44.877667+00
+1488,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:41:45.220589+00
+1489,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:41:48.515399+00
+1490,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:41:56.794766+00
+1491,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:42:23.271302+00
+1492,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:42:24.63002+00
+1493,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-17 12:42:43.945824+00
+1494,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-17 12:42:45.364517+00
+1495,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-17 12:43:09.010161+00
+1496,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:43:09.536549+00
+1497,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:44:08.918932+00
+1498,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-17 12:47:27.573128+00
+1499,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:47:40.38727+00
+1500,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 12:47:43.11583+00
+1501,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 12:47:43.787532+00
+1502,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 13:23:30.315915+00
+1503,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 13:23:31.058462+00
+1504,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 13:23:43.751841+00
+1505,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 13:23:54.731269+00
+1506,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 13:23:55.078556+00
+1507,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-17"",""startDate"":""2025-12-01""}",2026-11-17 13:23:56.28975+00
+1508,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 16:40:14.921431+00
+1509,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 16:44:49.708057+00
+1510,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-17 16:44:51.020023+00
+1511,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-17 16:44:57.88675+00
+1512,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 17:12:12.844863+00
+1513,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-17 17:12:13.402695+00
+1514,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-17 17:12:19.437253+00
+1515,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-17 17:12:19.74824+00
+1516,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-17 17:12:21.131009+00
+1517,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 00:21:06.271149+00
+1518,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 00:21:07.780602+00
+1519,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 00:28:03.582073+00
+1520,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 02:29:58.385144+00
+1521,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 05:55:54.800705+00
+1522,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 07:06:11.768964+00
+1523,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 07:06:12.55759+00
+1524,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-18 07:06:14.35704+00
+1525,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 07:36:34.748558+00
+1526,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 07:36:35.216477+00
+1527,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 07:36:36.415357+00
+1528,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-18 07:36:39.822925+00
+1529,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 07:36:40.405012+00
+1530,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 07:58:32.377783+00
+1531,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 07:58:32.985667+00
+1532,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 07:58:34.994936+00
+1533,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 11:29:51.855453+00
+1534,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 11:29:52.381192+00
+1535,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 11:29:55.683268+00
+1536,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 11:39:59.053816+00
+1537,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 11:39:59.827382+00
+1538,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-18 14:19:05.261715+00
+1539,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 14:19:05.85699+00
+1540,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 14:19:08.613239+00
+1541,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-18 14:22:39.552942+00
+1542,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-18"",""startDate"":""2025-12-01""}",2026-11-18 14:22:40.225532+00
+1543,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-19 03:22:45.168267+00
+1544,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 03:22:45.711883+00
+1545,,admin:NAVIGATE,"{""page"":""Members""}",2026-11-19 03:23:04.248004+00
+1546,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-19 03:23:09.802786+00
+1547,,admin:NAVIGATE,"{""page"":""Event History""}",2026-11-19 03:23:16.492776+00
+1548,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 07:24:32.475322+00
+1549,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 07:24:33.568262+00
+1550,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 11:25:51.204967+00
+1551,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 11:25:51.207598+00
+1552,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 11:25:53.297373+00
+1553,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-19 11:27:59.790516+00
+1554,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 12:55:39.668798+00
+1555,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 12:55:44.194269+00
+1556,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 12:55:45.310737+00
+1557,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 12:55:46.363738+00
+1558,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-19 12:56:11.57877+00
+1559,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 12:56:35.137487+00
+1560,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 13:10:37.705241+00
+1561,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 13:10:38.684106+00
+1562,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-19 13:11:02.878247+00
+1563,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-19 13:14:10.292567+00
+1564,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 13:14:12.769403+00
+1565,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 13:14:14.14864+00
+1566,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 13:14:15.061041+00
+1567,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-19 13:15:49.851346+00
+1568,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-19 13:16:37.203129+00
+1569,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 13:16:37.661699+00
+1570,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-19 13:16:39.149015+00
+1571,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-19"",""startDate"":""2025-12-01""}",2026-11-19 13:16:39.983276+00
+1572,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-20 13:27:33.652184+00
+1573,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-20"",""startDate"":""2025-12-01""}",2026-11-20 13:27:34.420897+00
+1574,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-20 13:27:35.997961+00
+1575,,admin:NAVIGATE,"{""page"":""Settings""}",2026-11-20 13:27:44.930884+00
+1576,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 08:40:18.966861+00
+1577,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 08:40:19.862573+00
+1578,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 10:27:08.871708+00
+1579,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 10:27:09.507317+00
+1580,,admin:NAVIGATE,"{""page"":""Fast Attendance""}",2026-11-21 10:27:12.500711+00
+1581,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 10:51:02.809371+00
+1582,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 10:51:02.872862+00
+1583,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-21 10:51:04.710126+00
+1584,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 12:06:45.751268+00
+1585,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 12:06:45.750962+00
+1586,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 12:06:48.248956+00
+1587,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-21 12:06:48.304639+00
+1588,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 12:06:55.432218+00
+1589,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 12:06:56.463177+00
+1590,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-21 12:07:03.850483+00
+1591,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-21 12:16:30.240668+00
+1592,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 12:16:30.982309+00
+1593,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 12:19:57.726252+00
+1594,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 12:19:58.623712+00
+1595,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-21 12:20:04.955131+00
+1596,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 13:58:05.108844+00
+1597,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 13:58:06.049702+00
+1598,,admin:NAVIGATE,"{""page"":""Auditing""}",2026-11-21 13:58:08.735733+00
+1599,,admin:NAVIGATE,"{""page"":""Dashboard""}",2026-11-21 15:12:23.809301+00
+1600,,admin:REFRESH_DASHBOARD,"{""endDate"":""2026-11-21"",""startDate"":""2025-12-01""}",2026-11-21 15:12:25.125247+00
+1601,,admin:NAVIGATE,"{""page"":""Cleaners""}",2026-11-21 15:12:25.723819+00

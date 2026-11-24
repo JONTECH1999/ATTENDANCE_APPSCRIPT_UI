@@ -1,0 +1,356 @@
+<section id="masterlist-page" class="module-view" hidden>
+  <style>
+    #masterlist-page { display: grid; gap: 12px; }
+    .masterlist-panel { min-width: 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+    .masterlist-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .masterlist-heading h2 { margin: 0; font: 800 17px "Manrope", sans-serif; }
+    .masterlist-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .masterlist-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .masterlist-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .masterlist-summary-card { min-width: 0; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .masterlist-summary-card h3 { margin: 0 0 8px; font: 750 11px "Manrope", sans-serif; }
+    .masterlist-summary-table { width: 100%; border-collapse: collapse; }
+    .masterlist-summary-table th, .masterlist-summary-table td { padding: 5px 6px; border: 1px solid var(--line); font-size: 9px; text-align: left; }
+    .masterlist-summary-table th { color: var(--ink); background: var(--canvas); font-weight: 750; }
+    .masterlist-summary-table .masterlist-summary-number { text-align: right; font-variant-numeric: tabular-nums; }
+    .masterlist-summary-table td.masterlist-summary-names { max-width: 240px; overflow-wrap: anywhere; }
+    .masterlist-toolbar { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    .masterlist-toolbar .module-search { min-width: 180px; flex: 1; }
+    .masterlist-privacy-toggle { display: inline-flex; min-width: 38px; min-height: 38px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; }
+    .masterlist-privacy-toggle .material-symbols-rounded { font-size: 18px; }
+    .masterlist-table-wrap { display: none; }
+    .masterlist-table { width: 100%; border-collapse: collapse; }
+    .masterlist-table th, .masterlist-table td { padding: 7px 8px; border: 1px solid var(--line); color: var(--ink); font-size: 10px; text-align: left; }
+    .masterlist-table th { position: sticky; top: 0; z-index: 1; color: #fff; background: #174f87; font-size: 9px; text-transform: uppercase; }
+    .masterlist-table tbody tr:nth-child(even) { background: var(--canvas); }
+    .masterlist-member-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .masterlist-member-card { padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .masterlist-member-card-heading { margin: 0 0 8px; color: var(--ink); font: 750 12px "Manrope", sans-serif; overflow-wrap: anywhere; }
+    .masterlist-member-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; }
+    .masterlist-member-field { min-width: 0; }
+    .masterlist-member-field-label { display: block; margin-bottom: 2px; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .masterlist-member-field-value { color: var(--ink); font-size: 11px; overflow-wrap: anywhere; }
+    .masterlist-member-field-wide { grid-column: 1 / -1; }
+    .masterlist-connect-status { margin: 7px 0 0; color: var(--muted); font-size: 9px; }
+    @media (max-width: 760px) {
+      .masterlist-summary-grid { grid-template-columns: 1fr; }
+      .masterlist-heading { flex-direction: column; }
+      .masterlist-actions { width: 100%; }
+      .masterlist-actions .module-button { flex: 1; }
+      .masterlist-member-card-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1100px) {
+      .masterlist-member-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <section class="masterlist-panel">
+    <div class="masterlist-heading">
+      <div>
+        <h2>Masterlist</h2>
+        <p>Download a filled Excel workbook in the Masterlist template layout.</p>
+      </div>
+      <div class="masterlist-actions">
+        <button id="masterlist-refresh" class="module-button" type="button"><span class="material-symbols-rounded" aria-hidden="true">refresh</span>Refresh</button>
+        <button id="masterlist-download" class="module-button primary" type="button"><span class="material-symbols-rounded" aria-hidden="true">download</span>Download complete spreadsheet</button>
+      </div>
+    </div>
+    <p class="masterlist-connect-status">The complete download includes confidential member details and requires Secretary authorization. It is generated as an Excel workbook on your device.</p>
+  </section>
+
+  <div id="masterlist-content">
+    <div id="masterlist-summaries" class="masterlist-summary-grid"></div>
+    <section class="masterlist-panel">
+      <div class="masterlist-heading">
+        <div><h2>Member records</h2><p id="masterlist-count">Loading member records…</p></div>
+        <button id="masterlist-privacy-toggle" class="module-button masterlist-privacy-toggle" type="button" aria-label="Show confidential member details" aria-pressed="false" title="Secretary access required to see confidential details">
+          <span id="masterlist-privacy-icon" class="material-symbols-rounded" aria-hidden="true">visibility</span>
+          <span id="masterlist-privacy-label">Show more</span>
+        </button>
+      </div>
+      <div class="masterlist-toolbar">
+        <label class="module-search"><span class="material-symbols-rounded" aria-hidden="true">search</span><input id="masterlist-search" type="search" autocomplete="off" placeholder="Search name, Member ID, status, or committee" aria-label="Search masterlist"></label>
+      </div>
+      <div class="masterlist-table-wrap">
+        <table class="masterlist-table">
+          <thead><tr id="masterlist-header"></tr></thead>
+          <tbody id="masterlist-rows"><tr><td class="module-empty">Loading masterlist…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="masterlist-member-cards" class="masterlist-member-cards" aria-live="polite"></div>
+    </section>
+  </div>
+</section>
+
+<script>
+  const masterlistState = { members: [], unlocked: false, privateVisible: false, bound: false };
+  const masterlistPublicColumns = [
+    ['Member ID', member => member.memberId],
+    ['Name', member => member.name], ['Junior / Senior', member => member.category],
+    ['Church Status', member => member.membershipStatus], ['Committee', member => member.committees]
+  ];
+  const masterlistColumns = [
+    ['No.', member => member.number], ['Member ID', member => member.memberId],
+    ['Church Status', member => member.membershipStatus],
+    ['Last Name', member => member.lastName], ['First Name', member => member.firstName],
+    ['Middle Name', member => member.middleName], ['Name', member => member.name],
+    ['Contact Number', member => member.contactNumber], ['Gender', member => member.gender],
+    ['Baptismal Date', member => member.baptismalDate], ['Years in Church', member => member.yearsInChurch],
+    ['Socio-Economic Status', member => member.socioEconomicStatus], ['Condition', member => member.condition],
+    ['Church Committee', member => member.committees], ['Multiple Committee', member => member.multipleCommittee],
+    ['Former KNC / MCGI Teens Before Baptized?', member => member.formerKnc], ['Birth Date', member => member.birthday],
+    ['Age', member => member.age], ['Full Address', member => member.address],
+    ['Youth with Baptized Parent/s', member => member.parentBaptismStatus],
+    ['MCGI FB Online Community', member => member.fbOnlineCommunity], ['MCGI.TV', member => member.mcgiTv],
+    ['Account Remarks', member => member.accountRemarks]
+  ];
+
+  function masterlistText(value) {
+    return value === null || value === undefined ? '' : String(value);
+  }
+
+  function masterlistDate(value) {
+    const match = masterlistText(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return match ? `${Number(match[2])}/${Number(match[3])}/${match[1]}` : masterlistText(value);
+  }
+
+  function masterlistCountBy(field, labels) {
+    const valueFor = member => masterlistText(member[field]).trim() || 'Not specified';
+    if (!labels) {
+      labels = [...new Set(masterlistState.members.map(valueFor))]
+        .sort((left, right) => left.localeCompare(right));
+    }
+    const counts = new Map(labels.map(label => [label, 0]));
+    masterlistState.members.forEach(member => {
+      const value = valueFor(member);
+      const key = labels.find(label => label.toLowerCase() === value.toLowerCase());
+      if (key) counts.set(key, counts.get(key) + 1);
+    });
+    return [...counts.entries()];
+  }
+
+  function masterlistRenderSummaryTable(title, headers, rows) {
+    const card = document.createElement('article');
+    card.className = 'masterlist-summary-card';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    card.appendChild(heading);
+    const table = document.createElement('table');
+    table.className = 'masterlist-summary-table';
+    const thead = table.createTHead();
+    const headerRow = thead.insertRow();
+    headers.forEach(label => {
+      const cell = document.createElement('th');
+      cell.textContent = label;
+      headerRow.appendChild(cell);
+    });
+    const tbody = table.createTBody();
+    rows.forEach(values => {
+      const row = tbody.insertRow();
+      values.forEach((value, index) => {
+        const cell = row.insertCell();
+        cell.textContent = masterlistText(value);
+        if (typeof value === 'number') cell.className = 'masterlist-summary-number';
+        if (headers[index] === 'Name') cell.classList.add('masterlist-summary-names');
+      });
+    });
+    card.appendChild(table);
+    return card;
+  }
+
+  function masterlistRenderSummaries() {
+    const root = document.getElementById('masterlist-summaries');
+    root.replaceChildren();
+    const statuses = masterlistCountBy('membershipStatus').map(([label]) => label);
+    const statusRows = masterlistCountBy('membershipStatus', statuses).map(([label, count]) => {
+      const withCommittee = masterlistState.members.filter(member =>
+        (masterlistText(member.membershipStatus).trim() || 'Not specified').toLowerCase() === label.toLowerCase() &&
+        masterlistText(member.committees).trim() && !/^none$/i.test(masterlistText(member.committees).trim())
+      ).length;
+      return [label, count, withCommittee, count - withCommittee];
+    });
+    root.appendChild(masterlistRenderSummaryTable('Church Status', ['Church Status', 'Total Number', 'With Committee', 'Non-Committee'],
+      [...statusRows, ['Total', masterlistState.members.length,
+        masterlistState.members.filter(member => masterlistText(member.committees).trim() &&
+          !/^none$/i.test(masterlistText(member.committees).trim())).length,
+        masterlistState.members.filter(member => !masterlistText(member.committees).trim() ||
+          /^none$/i.test(masterlistText(member.committees).trim())).length]]));
+    if (!masterlistState.privateVisible) return;
+    root.appendChild(masterlistRenderSummaryTable('Socio-Economic Status', ['Status', 'Total Number'],
+      [...masterlistCountBy('socioEconomicStatus'), ['Total', masterlistState.members.length]]));
+    root.appendChild(masterlistRenderSummaryTable('Youth with Baptized Parent/s', ['Status', 'Total Number'],
+      [...masterlistCountBy('parentBaptismStatus'), ['Total', masterlistState.members.length]]));
+
+    const officerRoles = ['President', 'Vice President (Internal)', 'Vice President (External)', 'Admin Records',
+      'Admin Membership', 'Admin Communication', 'Finance Treasurer', 'Finance Auditor', 'Project Coordinator',
+      'Operations - Events', 'Operations - Media Tech.', 'Operations - Socmed', 'Operations - Editor'];
+    const officerRows = officerRoles.map(role => {
+      const assigned = masterlistState.members.filter(member =>
+        masterlistText(member.committees).toLowerCase().includes(role.toLowerCase())
+      );
+      return [role, assigned.length, assigned.map(member => member.name).join(', ') || ''];
+    });
+    root.appendChild(masterlistRenderSummaryTable('Officers Line Up', ['Officer Role', 'Total', 'Name'], officerRows));
+  }
+
+  function masterlistRenderRows() {
+    const header = document.getElementById('masterlist-header');
+    const body = document.getElementById('masterlist-rows');
+    const query = document.getElementById('masterlist-search').value.trim().toLowerCase();
+    const columns = masterlistState.privateVisible ? masterlistColumns : masterlistPublicColumns;
+    header.replaceChildren();
+    columns.forEach(([label]) => {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = label;
+      header.appendChild(cell);
+    });
+    const members = masterlistState.members.filter(member =>
+      columns.map(([, getValue]) => masterlistText(getValue(member))).join(' ').toLowerCase().includes(query)
+    );
+    body.replaceChildren();
+    const cards = document.getElementById('masterlist-member-cards');
+    cards.replaceChildren();
+    if (!members.length) {
+      const row = body.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = columns.length;
+      cell.className = 'module-empty';
+      cell.textContent = masterlistState.members.length ? 'No members match your search.' : 'No member records found.';
+      const empty = document.createElement('p');
+      empty.className = 'module-empty';
+      empty.textContent = cell.textContent;
+      cards.appendChild(empty);
+    } else {
+      members.forEach((member, index) => {
+        const row = body.insertRow();
+        columns.forEach(([label, getValue]) => {
+          const cell = row.insertCell();
+          const value = label === 'No.' ? (member.number || index + 1) : getValue(member);
+          cell.textContent = /date/i.test(label) ? masterlistDate(value) : masterlistText(value);
+        });
+        const card = document.createElement('article');
+        card.className = 'masterlist-member-card';
+        const name = document.createElement('h3');
+        name.className = 'masterlist-member-card-heading';
+        name.textContent = masterlistText(member.name) || `Member ${index + 1}`;
+        card.appendChild(name);
+        const grid = document.createElement('div');
+        grid.className = 'masterlist-member-card-grid';
+        columns.forEach(([label, getValue]) => {
+          if (label === 'Name') return;
+          const field = document.createElement('div');
+          field.className = 'masterlist-member-field';
+          if (['Full Address', 'Account Remarks', 'Multiple Committee',
+            'Former KNC / MCGI Teens Before Baptized?', 'MCGI FB Online Community'].includes(label)) {
+            field.classList.add('masterlist-member-field-wide');
+          }
+          const fieldLabel = document.createElement('span');
+          fieldLabel.className = 'masterlist-member-field-label';
+          fieldLabel.textContent = label;
+          const fieldValue = document.createElement('span');
+          fieldValue.className = 'masterlist-member-field-value';
+          const value = label === 'No.' ? (member.number || index + 1) : getValue(member);
+          fieldValue.textContent = /date/i.test(label) ? masterlistDate(value) : masterlistText(value) || '—';
+          field.append(fieldLabel, fieldValue);
+          grid.appendChild(field);
+        });
+        card.appendChild(grid);
+        cards.appendChild(card);
+      });
+    }
+    document.getElementById('masterlist-count').textContent =
+      `${members.length} of ${masterlistState.members.length} member records`;
+  }
+
+  function masterlistSetUnlocked(unlocked) {
+    masterlistState.unlocked = unlocked;
+    const privacyToggle = document.getElementById('masterlist-privacy-toggle');
+    privacyToggle.setAttribute('aria-pressed', String(masterlistState.privateVisible));
+    privacyToggle.setAttribute('aria-label', masterlistState.privateVisible
+      ? 'Hide confidential member details' : 'Show confidential member details');
+    privacyToggle.title = masterlistState.privateVisible
+      ? 'Hide confidential member details' : 'Members access required to see confidential details';
+    document.getElementById('masterlist-privacy-icon').textContent = masterlistState.privateVisible ? 'visibility_off' : 'visibility';
+    document.getElementById('masterlist-privacy-label').textContent = masterlistState.privateVisible ? 'Hide details' : 'Show more';
+    masterlistRenderSummaries();
+    masterlistRenderRows();
+  }
+
+  async function loadMasterlistModule() {
+    if (!masterlistState.bound) {
+      masterlistState.bound = true;
+      document.getElementById('masterlist-refresh').addEventListener('click', () =>
+        masterlistLoadData().catch(error => showToast(error.message || 'Unable to refresh the Masterlist.', 'error')));
+      document.getElementById('masterlist-search').addEventListener('input', masterlistRenderRows);
+      document.getElementById('masterlist-privacy-toggle').addEventListener('click', masterlistTogglePrivateDetails);
+      document.getElementById('masterlist-download').addEventListener('click', masterlistDownload);
+    }
+    return masterlistLoadData();
+  }
+
+  async function masterlistLoadData() {
+    masterlistState.privateVisible = false;
+    masterlistSetUnlocked(false);
+    const access = await apiCall('getMembersAccess');
+    masterlistSetUnlocked(Boolean(access.membersUnlocked));
+    const members = await apiCall('getMembersDirectory');
+    masterlistState.members = members || [];
+    masterlistRenderSummaries();
+    masterlistRenderRows();
+  }
+
+  async function masterlistTogglePrivateDetails() {
+    if (masterlistState.privateVisible) {
+      masterlistState.privateVisible = false;
+      masterlistRenderSummaries();
+      masterlistRenderRows();
+      masterlistSetUnlocked(masterlistState.unlocked);
+      return;
+    }
+    if (!await window.attendanceUnlock('members')) return;
+    clearApiResponseCache();
+    const access = await apiCall('getMembersAccess');
+    if (!access.membersUnlocked) {
+      masterlistSetUnlocked(false);
+      showToast('Members access is still locked. Please try again.', 'error');
+      return;
+    }
+    masterlistState.unlocked = true;
+    masterlistState.members = await apiCall('getMembersDirectory');
+    masterlistState.privateVisible = true;
+    masterlistSetUnlocked(true);
+    masterlistRenderSummaries();
+    masterlistRenderRows();
+  }
+
+  async function masterlistDownload() {
+    if (!await window.attendanceUnlock('members')) return;
+    const button = document.getElementById('masterlist-download');
+    await window.runButtonAction(button, async () => {
+      try {
+        clearApiResponseCache();
+        const access = await apiCall('getMembersAccess');
+        if (!access.membersUnlocked) throw new Error('Members access is required to download confidential member details.');
+        const members = await apiCall('getMembersDirectory');
+        if (!Array.isArray(members) || !members.length) throw new Error('No member records are available to download.');
+        masterlistState.members = members;
+        masterlistState.privateVisible = true;
+        masterlistSetUnlocked(true);
+        const result = await window.downloadMasterlistWorkbook(members);
+        showToast(`Downloaded the complete Masterlist workbook with ${result.recordCount} member records.`, 'success');
+      } catch (error) {
+        showToast(error.message || 'Unable to download the complete Masterlist.', 'error');
+      }
+    }, 'Preparing download...');
+  }
+
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (event.detail?.role !== 'members' || state.page !== 'Masterlist') return;
+      if (eventName === 'attendance-role-unlocked') return;
+      clearApiResponseCache();
+      masterlistLoadData().catch(error => showToast(error.message || 'Unable to refresh the Masterlist.', 'error'));
+    });
+  });
+</script>

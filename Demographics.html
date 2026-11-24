@@ -260,4 +260,10 @@
     updateCard(3, [{ count: voters }, { count: Math.max(0, total - voters) }]);
     updateCard(4, [{ count: bothParents }, { count: motherOnly }, { count: fatherOnly }, { count: unbaptized }]);
   }
+
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (event.detail?.role === 'secretary' && state.page === 'Demographics') loadDemographicsPage();
+    });
+  });
 </script>

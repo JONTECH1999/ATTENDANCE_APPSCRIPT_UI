@@ -1,0 +1,1191 @@
+<section id="auditing-page" class="module-view" hidden>
+  <style>
+    .audit-shell { display: grid; gap: 14px; max-width: 1500px; margin: 0 auto; }
+    .audit-panel { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+    .audit-toolbar, .audit-panel-heading, .audit-actions, .audit-transaction-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .audit-panel-heading { margin-bottom: 12px; }
+    .audit-panel-heading h2 { margin: 0; font: 800 15px "Manrope", sans-serif; }
+    .audit-panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .audit-toolbar { flex-wrap: wrap; }
+    .audit-toolbar label, .audit-form-field { display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 650; }
+    .audit-toolbar input, .audit-form-field input, .audit-form-field select, .audit-form-field textarea,
+    .audit-member-field input, .audit-member-field select, .audit-member-field textarea {
+      width: 100%; min-width: 0; min-height: 36px; padding: 7px 9px; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font: inherit;
+    }
+    .audit-toolbar input { min-width: 145px; }
+    .audit-primary-button, .audit-secondary-button {
+      display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 6px;
+      padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .audit-primary-button { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .audit-secondary-button { color: var(--ink); background: var(--surface); }
+    .audit-primary-button:hover { filter: brightness(.96); }
+    .audit-secondary-button:hover { background: var(--canvas); }
+    .audit-primary-button .material-symbols-rounded, .audit-secondary-button .material-symbols-rounded { font-size: 16px; }
+    .audit-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 7px; }
+    .audit-summary-card { position: relative; min-width: 0; padding: 8px 38px 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .audit-summary-card-heading { display: flex; min-height: 15px; align-items: center; }
+    .audit-summary-card-heading span { display: block; overflow: hidden; color: var(--muted); font-size: 9px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .audit-summary-card-eye { position: absolute; top: 5px; right: 6px; display: inline-grid; width: 26px; height: 26px; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 5px; cursor: pointer; }
+    .audit-summary-card-eye:hover, .audit-summary-card-eye:focus-visible { color: var(--primary); background: var(--canvas); border-color: var(--line); outline: none; }
+    .audit-summary-card-eye .material-symbols-rounded { font-size: 17px; }
+    .audit-summary-card strong { display: block; overflow: hidden; margin-top: 3px; color: var(--ink); font: 800 16px "Manrope", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+    .audit-summary-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; line-height: 1.25; }
+    .audit-skeleton { display: block; min-height: 10px; background: linear-gradient(90deg, var(--canvas) 25%, var(--line) 50%, var(--canvas) 75%); background-size: 200% 100%; border-radius: 4px; animation: audit-skeleton-shimmer 1.25s ease-in-out infinite; }
+    .audit-summary-card strong.audit-skeleton { width: 82px; height: 17px; margin-top: 3px; font-size: 0; }
+    .audit-summary-card small.audit-skeleton { width: 88%; height: 9px; margin-top: 4px; font-size: 0; }
+    .audit-skeleton-row { display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(135px, .8fr) minmax(95px, .55fr) minmax(95px, .55fr) minmax(70px, .45fr) minmax(74px, .55fr); align-items: center; gap: 8px; min-height: 52px; padding: 9px; background: var(--canvas); border: 1px solid var(--line); border-radius: 7px; }
+    .audit-skeleton-row span { height: 12px; }
+    @keyframes audit-skeleton-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .audit-skeleton { animation: none; } }
+    .audit-history-dialog { width: min(620px, calc(100vw - 28px)); max-height: min(75vh, 680px); padding: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .audit-history-dialog::backdrop { background: rgb(15 23 42 / 45%); }
+    .audit-confirm-dialog { width: min(420px, calc(100vw - 28px)); padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 70px rgb(15 23 42 / 24%); overflow: hidden; animation: audit-modal-in .22s ease-out; }
+    .audit-confirm-dialog::backdrop { background: rgb(15 23 42 / 52%); backdrop-filter: blur(4px); animation: audit-backdrop-in .2s ease-out; }
+    .audit-confirm-dialog[closing] { animation: audit-modal-out .16s ease-in forwards; }
+    .audit-confirm-content { padding: 22px; }
+    .audit-confirm-icon { display: grid; width: 42px; height: 42px; margin-bottom: 14px; place-items: center; color: #fff; background: linear-gradient(135deg, var(--primary), #b87845); border-radius: 12px; box-shadow: 0 8px 18px rgb(139 94 60 / 22%); }
+    .audit-confirm-icon .material-symbols-rounded { font-size: 22px; }
+    .audit-confirm-dialog h2 { margin: 0; font: 800 17px "Manrope", sans-serif; letter-spacing: -.02em; }
+    .audit-confirm-dialog p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .audit-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px; background: var(--canvas); border-top: 1px solid var(--line); }
+    .audit-confirm-actions button { min-width: 82px; }
+    @keyframes audit-modal-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes audit-modal-out { to { opacity: 0; transform: translateY(6px) scale(.98); } }
+    @keyframes audit-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .audit-confirm-dialog, .audit-confirm-dialog::backdrop { animation: none; } }
+    .audit-history-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .audit-history-dialog-header h2 { margin: 0; font: 800 15px "Manrope", sans-serif; }
+    .audit-history-dialog-header p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .audit-history-dialog-close { flex: 0 0 auto; }
+    .audit-card-history-list { display: grid; max-height: 55vh; gap: 7px; overflow-y: auto; }
+    .audit-card-history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 9px 10px; background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; }
+    .audit-card-history-row strong, .audit-card-history-row span { display: block; }
+    .audit-card-history-row strong { color: var(--ink); font-size: 10px; }
+    .audit-card-history-row span, .audit-card-history-row time { margin-top: 3px; color: var(--muted); font-size: 9px; overflow-wrap: anywhere; }
+    .audit-card-history-row time { display: block; }
+    .audit-card-history-amount { white-space: nowrap; font-size: 10px !important; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .audit-card-history-balance { display: block; margin-top: 4px; color: var(--muted); text-align: right; font-size: 8px; white-space: nowrap; }
+    .audit-fund-history-balance { margin: 0 0 10px; padding: 9px 10px; color: var(--muted); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; font-size: 10px; }
+    .audit-fund-history-balance strong { margin-left: 5px; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .audit-weekly-income { display: grid; gap: 7px; margin-bottom: 12px; }
+    .audit-weekly-income h3 { margin: 0; color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+    .audit-weekly-income-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; }
+    .audit-weekly-income-row span { color: var(--muted); font-size: 10px; }
+    .audit-weekly-income-row strong { color: var(--ink); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .audit-transaction-history-dialog { width: min(720px, calc(100vw - 28px)); }
+    .audit-transaction-history-toolbar { display: grid; grid-template-columns: minmax(180px, 1fr) auto; align-items: end; gap: 10px; margin-bottom: 10px; }
+    .audit-transaction-history-toolbar label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 650; }
+    .audit-transaction-history-toolbar select { min-height: 36px; padding: 7px 9px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+    .audit-transaction-history-count { margin: 0 0 8px; color: var(--muted); font-size: 9px; }
+    @media (max-width: 560px) {
+      .audit-transaction-history-toolbar { grid-template-columns: minmax(0, 1fr); }
+    }
+    .audit-note { margin: 0 0 12px; padding: 9px 11px; color: var(--muted); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; font-size: 10px; line-height: 1.5; }
+    .audit-member-list { display: grid; gap: 8px; }
+    .audit-member-row { display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(95px, .55fr) minmax(95px, .55fr) minmax(135px, .8fr) minmax(70px, .45fr) minmax(74px, .55fr); align-items: center; gap: 8px; padding: 9px; background: var(--canvas); border: 1px solid var(--line); border-radius: 7px; }
+    .audit-member-row[hidden] { display: none; }
+    .audit-member-name { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; }
+    .audit-member-identity { min-width: 0; }
+    .audit-member-name strong, .audit-member-name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .audit-member-name strong { color: var(--ink); font-size: 10px; }
+    .audit-member-name span { margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .audit-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; margin-top: 0; }
+    .audit-row-button { display: inline-flex; min-height: 26px; align-items: center; justify-content: center; gap: 4px; padding: 0 7px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; font-size: 9px; font-weight: 700; cursor: pointer; }
+    .audit-row-button:hover:not(:disabled) { background: var(--canvas); }
+    .audit-row-button:disabled { opacity: .55; cursor: not-allowed; }
+    .audit-row-button .material-symbols-rounded { font-size: 14px; }
+    .audit-row-save { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .audit-row-save:hover:not(:disabled) { filter: brightness(.96); }
+    .audit-member-field { display: grid; min-width: 0; gap: 4px; color: var(--muted); font-size: 9px; font-weight: 650; }
+    .audit-member-field input, .audit-member-field select { min-height: 34px; padding: 5px 7px; font-size: 10px; }
+    .audit-member-field textarea { min-height: 34px; max-height: 70px; resize: vertical; font-size: 10px; }
+    .audit-member-field input[type="checkbox"] { width: 18px; min-height: 18px; padding: 0; accent-color: var(--primary); cursor: pointer; }
+    .audit-collection-header { display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(95px, .55fr) minmax(95px, .55fr) minmax(135px, .8fr) minmax(112px, .65fr); gap: 8px; padding: 0 9px 6px; color: var(--muted); font-size: 9px; font-weight: 750; text-transform: uppercase; }
+    .audit-collection-search { display: flex; align-items: center; gap: 8px; margin: 14px 0 12px; }
+    .audit-collection-search label { position: relative; display: flex; align-items: center; flex: 1; max-width: 430px; }
+    .audit-collection-search .material-symbols-rounded { position: absolute; left: 11px; color: var(--muted); font-size: 18px; pointer-events: none; }
+    .audit-collection-search input { width: 100%; min-height: 38px; padding: 8px 12px 8px 36px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; outline: 0; font-size: 11px; }
+    .audit-collection-search input:focus { border-color: #8eabf7; outline: 2px solid #2563eb20; }
+    .audit-collection-search input::placeholder { color: var(--muted); }
+    .audit-collection-search-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .audit-list-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 11px; }
+    .audit-followup-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: -4px 0 11px 2px; }
+    .audit-followup-filters[hidden] { display: none; }
+    .audit-eligibility-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 9px; }
+    .audit-filter-button { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .audit-filter-button:hover { background: var(--canvas); }
+    .audit-filter-button[aria-pressed="true"] { color: var(--primary); background: var(--primary-soft); border-color: var(--primary); }
+    .audit-filter-button[data-audit-filter="today"] { color: #8a641c; background: #fff7df; border-color: #c79a3b; }
+    .audit-filter-button[data-audit-filter="today"][aria-pressed="true"] { color: #fff; background: var(--primary); border-color: var(--primary); box-shadow: 0 3px 8px rgb(139 94 60 / 18%); }
+    .audit-filter-count { display: inline-grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; background: var(--canvas); border-radius: 9px; font-size: 9px; font-variant-numeric: tabular-nums; }
+    .audit-actions { justify-content: flex-end; margin-top: 12px; }
+    .audit-transaction-form { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(145px, .9fr) minmax(130px, .8fr) minmax(180px, 1.2fr) auto; align-items: end; gap: 10px; margin-top: 14px; }
+    .audit-form-field textarea { min-height: 36px; resize: vertical; }
+    .audit-form-field.audit-description-field[hidden] { display: none; }
+    .audit-transaction-actions { justify-content: flex-end; }
+    .audit-transaction-panel { position: relative; }
+    .audit-transaction-panel .audit-panel-heading { padding-right: 48px; }
+    .audit-transaction-history-button { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; min-height: 32px; justify-content: center; padding: 0; color: var(--muted); background: transparent; border-color: transparent; border-radius: 50%; }
+    .audit-transaction-history-button:hover { color: var(--primary); background: var(--primary-soft); border-color: transparent; }
+    .audit-empty { padding: 18px 10px; color: var(--muted); text-align: center; font-size: 10px; }
+    .audit-validation-error { border-color: #dc2626 !important; }
+    @media (max-width: 1000px) {
+      .audit-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .audit-collection-header { display: none; }
+      .audit-member-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 8px; }
+      .audit-member-name { grid-column: 1 / -1; }
+      .audit-row-actions { flex: 0 0 auto; margin-top: 0; }
+      .audit-member-field input[type="checkbox"] { width: 22px; height: 22px; min-height: 22px; }
+      .audit-transaction-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .audit-transaction-actions { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .audit-panel { padding: 10px; }
+      .audit-summary { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+      .audit-summary-card { padding: 5px 28px 5px 8px; border-radius: 6px; }
+      .audit-summary-card-heading { min-height: 12px; }
+      .audit-summary-card-heading span { font-size: 8px; }
+      .audit-summary-card-eye { top: 3px; right: 4px; width: 21px; height: 21px; }
+      .audit-summary-card-eye .material-symbols-rounded { font-size: 14px; }
+      .audit-summary-card strong { margin-top: 1px; font-size: 12px; }
+      .audit-summary-card small { margin-top: 1px; font-size: 7px; line-height: 1.15; }
+      .audit-transaction-panel .audit-panel-heading { margin-bottom: 4px; }
+      .audit-transaction-panel .audit-panel-heading h2 { font-size: 14px; }
+      .audit-toolbar { align-items: stretch; }
+      .audit-toolbar label { flex: 1 1 100%; }
+      .audit-toolbar input { width: 100%; }
+      .audit-transaction-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+      .audit-transaction-form .audit-description-field { grid-column: auto; }
+      .audit-transaction-actions { grid-column: 1 / -1; width: 100%; }
+      .audit-transaction-form .audit-form-field input,
+      .audit-transaction-form .audit-form-field select { min-height: 30px; height: 30px; padding: 4px 6px; font-size: 9px; }
+      .audit-transaction-form .audit-form-field { gap: 3px; font-size: 9px; }
+      .audit-transaction-actions .audit-primary-button { width: 100%; min-height: 30px; height: 30px; }
+      .audit-shell > .audit-panel:first-child { padding: 10px; }
+      .audit-shell > .audit-panel:first-child .audit-panel-heading { margin-top: 0 !important; margin-bottom: 7px; }
+      .audit-member-list { gap: 6px; }
+      .audit-member-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(28px, .45fr) minmax(44px, .7fr); gap: 5px; padding: 7px; border-radius: 6px; }
+      .audit-skeleton-row { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 74px; gap: 5px; padding: 7px; }
+      .audit-skeleton-row span:first-child { grid-column: 1 / -1; }
+      .audit-member-name { grid-column: 1 / -1; }
+      .audit-member-field { gap: 2px; font-size: 8px; }
+      .audit-member-field input, .audit-member-field select { box-sizing: border-box; min-height: 28px; height: 28px; padding: 3px 5px; font-size: 9px; }
+      .audit-member-field input[type="checkbox"] { width: 21px; height: 21px; min-height: 21px; justify-self: start; }
+      .audit-row-actions { align-self: end; }
+      .audit-row-button { width: 100%; min-height: 28px; height: 28px; padding: 0 5px; }
+      .audit-row-button .material-symbols-rounded { font-size: 12px; }
+      .audit-list-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: stretch; }
+      .audit-followup-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: -2px 0 10px; }
+      .audit-followup-filters .audit-filter-button { width: 100%; justify-content: space-between; padding: 0 9px; }
+      .audit-filter-button { width: 100%; justify-content: space-between; padding: 0 9px; }
+      .audit-transaction-history-button { top: 8px; width: 32px; height: 32px; min-height: 32px; justify-content: center; padding: 0; }
+      .audit-filter-button[data-audit-filter="today"] { order: 1; }
+      .audit-filter-button[data-audit-filter="all"] { order: 2; }
+      .audit-filter-button[data-audit-filter="follow-up"] { order: 3; }
+      .audit-filter-button[data-audit-filter="paid"] { order: 4; }
+    }
+  </style>
+
+  <div class="audit-shell">
+    <section class="audit-panel audit-transaction-panel" aria-label="Auditing month controls">
+      <div class="audit-panel-heading" style="margin:14px 0 0">
+        <div><h2>Record fund transaction</h2></div>
+      </div>
+      <button id="audit-open-transaction-history" class="audit-filter-button audit-transaction-history-button" type="button" aria-label="Transaction history" title="Transaction history"><span class="material-symbols-rounded" aria-hidden="true">history</span></button>
+      <form id="audit-transaction-form" class="audit-transaction-form">
+        <label class="audit-form-field">Fund category
+          <select id="audit-transaction-category" required>
+            <option value="Other Income">Other received money</option>
+            <option value="City Youth Fund">City Youth Fund</option>
+            <option value="Other">Other Expenses</option>
+            <option value="Treasurer Handover">Treasurer Handover</option>
+          </select>
+        </label>
+        <label class="audit-form-field">Transaction date<input id="audit-transaction-date" type="date" required></label>
+        <label class="audit-form-field">Price (PHP)<input id="audit-transaction-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+        <label id="audit-payment-method-field" class="audit-form-field" hidden>Handover method
+          <select id="audit-transaction-payment-method">
+            <option value="">Choose method</option>
+            <option value="Envelope">Envelope</option>
+            <option value="GCash">GCash</option>
+          </select>
+        </label>
+        <label id="audit-description-field" class="audit-form-field audit-description-field" hidden>Source or expense details
+          <input id="audit-transaction-description" type="text" maxlength="500" placeholder="e.g. Candy or DSWD expenses">
+        </label>
+        <div class="audit-transaction-actions">
+          <button id="audit-record-transaction" class="audit-primary-button" type="submit"><span class="material-symbols-rounded" aria-hidden="true">save</span>Save</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="audit-summary" aria-label="Fund summary">
+      <article class="audit-summary-card">
+        <div class="audit-summary-card-heading"><span id="audit-city-fund-label">City Youth Fund</span></div>
+        <button class="audit-summary-card-eye" type="button" data-audit-history="city" aria-label="View City Youth Fund transaction history" title="View transaction history"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button>
+        <strong id="audit-city-fund-total">—</strong><small>Shared with City Youth Fund for the selected month</small>
+      </article>
+      <article class="audit-summary-card">
+        <div class="audit-summary-card-heading"><span>Local Youth Fund</span></div>
+        <button class="audit-summary-card-eye" type="button" data-audit-history="emergency" aria-label="View Local Youth Fund transaction history" title="View transaction history"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button>
+        <strong id="audit-current-balance">—</strong><small>Local Youth Fund balance through the selected month</small>
+      </article>
+      <article class="audit-summary-card">
+        <div class="audit-summary-card-heading"><span>Other Expenses</span></div>
+        <button class="audit-summary-card-eye" type="button" data-audit-history="other" aria-label="View other expense history" title="View transaction history"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button>
+        <strong id="audit-other-expenses">—</strong><small>Other expenses for the selected month</small>
+      </article>
+    </section>
+    <dialog id="audit-history-dialog" class="audit-history-dialog" aria-labelledby="audit-history-title">
+      <div class="audit-history-dialog-header">
+        <div><h2 id="audit-history-title">Transaction history</h2><p id="audit-history-subtitle"></p></div>
+        <button class="audit-secondary-button audit-history-dialog-close" type="button" aria-label="Close transaction history"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+      </div>
+      <div id="audit-card-history-list" class="audit-card-history-list"></div>
+    </dialog>
+    <dialog id="audit-transaction-history-dialog" class="audit-history-dialog audit-transaction-history-dialog" aria-labelledby="audit-transaction-history-title">
+      <div class="audit-history-dialog-header">
+        <div><h2 id="audit-transaction-history-title">Local Youth Fund history</h2><p id="audit-transaction-history-month"></p></div>
+        <button class="audit-secondary-button audit-transaction-history-close" type="button" aria-label="Close transaction history"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+      </div>
+      <div class="audit-transaction-history-toolbar">
+        <label for="audit-transaction-history-category">Filter by category
+          <select id="audit-transaction-history-category">
+            <option value="all">All transactions</option>
+            <option value="Other Income">Other received money</option>
+            <option value="Sharing">Sharing contributions</option>
+            <option value="Emergency Fund">Local Youth Fund remittances</option>
+            <option value="City Youth Fund">City Youth Fund allocations</option>
+            <option value="Other">Other Expenses</option>
+            <option value="Treasurer Handover">Treasurer handovers</option>
+          </select>
+        </label>
+      </div>
+      <p id="audit-transaction-history-count" class="audit-transaction-history-count" aria-live="polite"></p>
+      <p id="audit-transaction-history-balance" class="audit-fund-history-balance"></p>
+      <div id="audit-transaction-history-list" class="audit-card-history-list"></div>
+    </dialog>
+    <dialog id="audit-confirm-dialog" class="audit-confirm-dialog" aria-labelledby="audit-confirm-title" aria-describedby="audit-confirm-message">
+      <div class="audit-confirm-content">
+        <div class="audit-confirm-icon"><span class="material-symbols-rounded" aria-hidden="true">priority_high</span></div>
+        <h2 id="audit-confirm-title">Confirm changes</h2>
+        <p id="audit-confirm-message"></p>
+      </div>
+      <div class="audit-confirm-actions">
+        <button id="audit-confirm-cancel" class="audit-secondary-button" type="button">Cancel</button>
+        <button id="audit-confirm-accept" class="audit-primary-button" type="button">Continue</button>
+      </div>
+    </dialog>
+
+    <section class="audit-panel" aria-labelledby="audit-collections-title">
+      <div class="audit-panel-heading">
+        <div><h2 id="audit-collections-title">Youth monthly collections</h2></div>
+      </div>
+        <div class="audit-eligibility-filters" role="group" aria-label="Filter members by sharing eligibility">
+          <button class="audit-filter-button" type="button" data-audit-eligibility="applicable" aria-pressed="true">Applicable to Share <span id="audit-count-applicable" class="audit-filter-count">0</span></button>
+          <button class="audit-filter-button" type="button" data-audit-eligibility="not-applicable" aria-pressed="false">Not Applicable <span id="audit-count-not-applicable" class="audit-filter-count">0</span></button>
+        </div>
+        <div class="audit-list-filters" role="group" aria-label="Filter youth collection records">
+        <button class="audit-filter-button" type="button" data-audit-filter="all" aria-pressed="true">All active youth <span id="audit-count-all" class="audit-filter-count">0</span></button>
+        <button class="audit-filter-button" type="button" data-audit-filter="today" aria-pressed="false">Assigned today + overdue <span id="audit-count-today" class="audit-filter-count">0</span></button>
+        <button class="audit-filter-button" type="button" data-audit-filter="follow-up" aria-pressed="false">Needs follow-up <span id="audit-count-follow-up" class="audit-filter-count">0</span></button>
+        <button class="audit-filter-button" type="button" data-audit-filter="paid" aria-pressed="false">Paid <span id="audit-count-paid" class="audit-filter-count">0</span></button>
+      </div>
+      <div class="audit-followup-filters" role="group" aria-label="Separate follow-up members by commitment" hidden>
+        <button class="audit-filter-button" type="button" data-audit-commitment="committed" aria-pressed="false">Has commitment <span id="audit-count-committed" class="audit-filter-count">—</span></button>
+        <button class="audit-filter-button" type="button" data-audit-commitment="uncommitted" aria-pressed="false">No commitment <span id="audit-count-uncommitted" class="audit-filter-count">—</span></button>
+      </div>
+      <div class="audit-collection-search">
+        <label for="audit-collection-search-input">
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          <input id="audit-collection-search-input" type="search" autocomplete="off" placeholder="Search youth member name or ID…" aria-label="Search youth member name or ID">
+        </label>
+        <span id="audit-collection-search-count" class="audit-collection-search-count" aria-live="polite"></span>
+      </div>
+      <div class="audit-collection-header" aria-hidden="true"><span>Youth member · actions</span><span>Planned (PHP)</span><span>Received (PHP)</span><span>Collection Saturday</span><span>Paid</span></div>
+      <div id="audit-collection-list" class="audit-member-list"><div class="audit-empty">Loading the youth collection register…</div></div>
+    </section>
+
+  </div>
+</section>
+
+<script>
+  var auditingState = { month: '', today: '', data: null, dirty: false, transactionDirty: false, eventsBound: false, requestId: 0, historyRequestId: 0, transactionHistoryRequestId: 0, transactionHistory: [], filter: 'today', followUpCommitment: 'all', eligibilityView: 'applicable', notApplicableMemberIds: new Set(), search: '', auditorUnlocked: false, unlockPending: false };
+
+  function auditingEscape(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  }
+
+  async function auditingClearCollection(memberId, button) {
+    return window.runButtonAction(button, async () => {
+      if (auditingState.dirty) {
+        if (!await auditingConfirm('Unsaved collection changes will be discarded before clearing this saved share.', 'Discard unsaved changes')) return;
+        await auditingLoadData();
+      }
+      const wasLocked = !auditingState.auditorUnlocked;
+      if (wasLocked) {
+        auditingState.unlockPending = true;
+        let unlocked;
+        try {
+          unlocked = await window.attendanceUnlock('auditor');
+        } finally {
+          auditingState.unlockPending = false;
+        }
+        if (!unlocked) return;
+        await auditingLoadData();
+        if (!auditingState.auditorUnlocked) {
+          showToast('Auditor access is still locked. Please try again.', 'error');
+          return;
+        }
+      }
+      const row = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'))
+        .find(item => item.dataset.memberId === memberId);
+      if (!row) throw new Error('The collection record is no longer available. Reload the month and try again.');
+      const name = auditingReadRow(row).name;
+      if (!await auditingConfirm(
+        `Clear the saved share for ${name}? Its contribution will be removed from the fund total, and the correction will remain in collection history.`,
+        'Clear saved share'
+      )) return;
+      const month = document.getElementById('audit-month').value;
+      const result = await apiCall('saveAuditingCollections', month, [{ memberId, name, clear: true }]);
+      await auditingLoadData();
+      showToast(result.message, 'success');
+    }, 'Clearing...').catch(error => {
+      showToast(error.message || 'Unable to clear the saved share.', 'error');
+      throw error;
+    });
+  }
+
+  function auditingMoney(value) {
+    return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(Number(value) || 0);
+  }
+
+  function auditingToday() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function auditingMonthEnd(month) {
+    const [year, monthNumber] = month.split('-').map(Number);
+    return `${month}-${String(new Date(year, monthNumber, 0).getDate()).padStart(2, '0')}`;
+  }
+
+  function auditingShowLoadingSkeleton() {
+    document.querySelectorAll('#audit-city-fund-total, #audit-current-balance, #audit-other-expenses').forEach(element => {
+      element.classList.add('audit-skeleton');
+    });
+    document.querySelectorAll('.audit-summary-card small').forEach(element => {
+      element.classList.add('audit-skeleton');
+    });
+    document.getElementById('audit-collection-list').innerHTML = Array.from({ length: 5 }, () =>
+      '<div class="audit-skeleton-row" aria-hidden="true">' +
+        '<span class="audit-skeleton"></span><span class="audit-skeleton"></span>' +
+        '<span class="audit-skeleton"></span><span class="audit-skeleton"></span>' +
+        '<span class="audit-skeleton"></span><span class="audit-skeleton"></span>' +
+      '</div>'
+    ).join('');
+  }
+
+  function auditingClearLoadingSkeleton() {
+    document.querySelectorAll('.audit-skeleton').forEach(element => element.classList.remove('audit-skeleton'));
+  }
+
+  function loadAuditingModule() {
+    auditingState.filter = 'today';
+    const monthInput = document.getElementById('audit-month');
+    if (!monthInput.value) monthInput.value = auditingToday().slice(0, 7);
+    document.getElementById('audit-transaction-category').value = 'Other';
+    document.getElementById('audit-transaction-date').value = auditingToday();
+    auditingSetTransactionDateRange();
+    auditingBindEvents();
+    return auditingLoadData().then(() => { state.loadedPages.Auditing = true; });
+  }
+
+  function auditingLoadData() {
+    const month = document.getElementById('audit-month').value;
+    if (!month) return Promise.reject(new Error('Choose a month to load Auditing.'));
+    const requestId = ++auditingState.requestId;
+    auditingShowLoadingSkeleton();
+    return apiCall('getAuditingData', month).then(data => {
+      if (requestId !== auditingState.requestId) return data;
+      auditingState.month = month;
+      auditingState.today = data.today || auditingToday();
+      auditingState.data = data;
+      auditingState.auditorUnlocked = Boolean(data.auditorUnlocked);
+      if (!auditingState.auditorUnlocked) auditingState.followUpCommitment = 'all';
+      auditingState.notApplicableMemberIds = new Set((data.notApplicableMemberIds || []).map(String));
+      auditingState.dirty = false;
+      auditingRender(data);
+      auditingUpdateCollectionFilters();
+      return data;
+    }).catch(error => {
+      if (requestId !== auditingState.requestId) return null;
+      auditingClearLoadingSkeleton();
+      document.getElementById('audit-collection-list').innerHTML = '<div class="audit-empty">Unable to load the youth collection register.</div>';
+      throw error;
+    });
+  }
+
+  function auditingRender(data) {
+    auditingClearLoadingSkeleton();
+    const summary = data.summary;
+    const monthLabel = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' })
+      .format(new Date(`${data.month}-01T12:00:00`));
+    document.getElementById('audit-city-fund-label').textContent = `City Youth Fund · ${monthLabel}`;
+    const cityFundAllocated = Number(summary.cityFundBalance !== undefined
+      ? summary.cityFundBalance
+      : summary.cityFundAllocated !== undefined ? summary.cityFundAllocated : summary.cityFundExpenses) || 0;
+    document.getElementById('audit-city-fund-total').textContent = auditingMoney(cityFundAllocated);
+    document.getElementById('audit-current-balance').textContent = auditingMoney(summary.currentBalance);
+    document.getElementById('audit-other-expenses').textContent = auditingMoney(summary.otherExpenses);
+    auditingRenderCollections(data);
+  }
+
+  function auditingFormatDate(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return String(date || '');
+    return new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' })
+      .format(new Date(`${date}T12:00:00`));
+  }
+
+  function auditingShowCardHistory(type) {
+    const month = document.getElementById('audit-month').value;
+    const monthLabel = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' })
+      .format(new Date(`${month}-01T12:00:00`));
+    const settings = {
+      city: { title: `City Youth Fund · ${monthLabel}`, subtitle: 'City Youth Fund allocations recorded for the selected month.' },
+      emergency: { title: 'Local Youth Fund · Transaction History', subtitle: 'Received money, remittances, expenses, and Treasurer handovers recorded across all months.' },
+      other: { title: `Other Expenses · ${monthLabel}`, subtitle: 'Other expenses recorded for the selected month.' }
+    };
+    const selected = settings[type];
+    if (!selected) return;
+    const dialog = document.getElementById('audit-history-dialog');
+    const list = document.getElementById('audit-card-history-list');
+    const requestId = ++auditingState.historyRequestId;
+    document.getElementById('audit-history-title').textContent = selected.title;
+    document.getElementById('audit-history-subtitle').textContent = selected.subtitle;
+    list.innerHTML = '<div class="audit-empty">Loading transaction history…</div>';
+    if (!dialog.open) dialog.showModal();
+    apiCall('getAuditingFundHistory', month, type).then(transactions => {
+      if (requestId !== auditingState.historyRequestId || !dialog.open) return;
+      if (!transactions.length) {
+        list.innerHTML = '<div class="audit-empty">No transactions recorded for this card.</div>';
+        return;
+      }
+      const weeklyIncome = new Map();
+      let hiddenSharingDates = [];
+      if (type === 'emergency') {
+        const sharingRows = transactions.filter(transaction => transaction.type === 'Sharing');
+        if (sharingRows.some(transaction => transaction.amount === null)) {
+          hiddenSharingDates = [...new Set(sharingRows.map(transaction => transaction.date))];
+        } else {
+          sharingRows.forEach(transaction => {
+            weeklyIncome.set(transaction.date, (weeklyIncome.get(transaction.date) || 0) + Number(transaction.amount || 0));
+          });
+        }
+      }
+      const weeklySummary = hiddenSharingDates.length
+        ? hiddenSharingDates.sort((dateA, dateB) => dateB.localeCompare(dateA))
+          .map(date => `<div class="audit-weekly-income-row"><span>${auditingEscape(auditingFormatDate(date))}</span><strong>Hidden</strong></div>`).join('')
+        : [...weeklyIncome.entries()]
+        .sort(([dateA], [dateB]) => dateB.localeCompare(dateA))
+        .map(([date, amount]) => `<div class="audit-weekly-income-row">
+          <span>${auditingEscape(new Intl.DateTimeFormat('en-US', {
+            month: '2-digit', day: '2-digit', year: 'numeric'
+          }).format(new Date(`${date}T12:00:00`)))}</span>
+          <strong>${auditingMoney(amount)}</strong>
+        </div>`).join('');
+      const historyRows = transactions.filter(transaction =>
+        type !== 'emergency' || !['Sharing', 'Sharing Summary'].includes(transaction.type)
+      ).map(transaction => {
+        const label = transaction.type === 'Income'
+          ? 'Other received money'
+          : transaction.type === 'Remittance'
+          ? 'Remittance to Local Youth Fund'
+          : transaction.type === 'Treasurer Handover'
+            ? 'Handover to Treasurer'
+          : transaction.category === 'City Youth Fund'
+            ? 'Transfer to City Youth Fund'
+            : transaction.type === 'Expense'
+            ? `${transaction.category} expense`
+            : transaction.type;
+        const sign = transaction.type === 'Expense' ? '−' : transaction.type === 'Treasurer Handover' ? '' : '+';
+        const details = transaction.type === 'Treasurer Handover'
+          ? `Method: ${transaction.paymentMethod || 'Not recorded'}`
+          : transaction.description || transaction.category || 'No description';
+        const recorded = [transaction.createdAt && `Recorded ${transaction.createdAt}`,
+          transaction.createdBy && `By ${transaction.createdBy}`].filter(Boolean).join(' · ');
+        return `<article class="audit-card-history-row">
+          <div><strong>${auditingEscape(label)}</strong><time>${auditingEscape(auditingFormatDate(transaction.date))}</time>
+            <span>${auditingEscape(details)}</span>
+            ${recorded ? `<span>${auditingEscape(recorded)}</span>` : ''}
+          </div>
+          <strong class="audit-card-history-amount">${sign}${auditingMoney(transaction.amount)}</strong>
+        </article>`;
+      }).join('');
+      list.innerHTML = `${weeklySummary ? `<section class="audit-weekly-income"><h3>Received shares by Saturday</h3>${weeklySummary}</section>` : ''}${historyRows || (weeklySummary ? '' : '<div class="audit-empty">No transactions recorded for this card.</div>')}`;
+    }).catch(error => {
+      if (requestId !== auditingState.historyRequestId || !dialog.open) return;
+      list.innerHTML = '<div class="audit-empty">Unable to load transaction history.</div>';
+      showToast(error.message || 'Unable to load transaction history.', 'error');
+    });
+  }
+
+  function auditingShowTransactionHistory() {
+    const month = document.getElementById('audit-month').value;
+    const dialog = document.getElementById('audit-transaction-history-dialog');
+    const list = document.getElementById('audit-transaction-history-list');
+    const requestId = ++auditingState.transactionHistoryRequestId;
+    const monthLabel = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' })
+      .format(new Date(`${month}-01T12:00:00`));
+    document.getElementById('audit-transaction-history-month').textContent =
+      `Fund history through ${monthLabel} · running balance at month-end`;
+    document.getElementById('audit-transaction-history-category').value = 'all';
+    document.getElementById('audit-transaction-history-count').textContent = '';
+    document.getElementById('audit-transaction-history-balance').textContent = '';
+    list.innerHTML = '<div class="audit-empty">Loading transaction history…</div>';
+    if (!dialog.open) dialog.showModal();
+    apiCall('getAuditingFundHistory', month, 'fund').then(transactions => {
+      if (requestId !== auditingState.transactionHistoryRequestId || !dialog.open) return;
+      auditingState.transactionHistory = transactions;
+      auditingRenderTransactionHistory();
+    }).catch(error => {
+      if (requestId !== auditingState.transactionHistoryRequestId || !dialog.open) return;
+      list.innerHTML = '<div class="audit-empty">Unable to load transaction history.</div>';
+      showToast(error.message || 'Unable to load transaction history.', 'error');
+    });
+  }
+
+  function auditingRenderTransactionHistory() {
+    const filter = document.getElementById('audit-transaction-history-category').value;
+    let runningBalance = 0;
+    const ledger = auditingState.transactionHistory.slice().sort((a, b) => {
+      const dateA = String(a.date || `${a.month}-01`);
+      const dateB = String(b.date || `${b.month}-01`);
+      return dateA.localeCompare(dateB) ||
+        String(a.createdAt || '').localeCompare(String(b.createdAt || '')) ||
+        String(a.transactionId || '').localeCompare(String(b.transactionId || ''));
+    }).map(transaction => {
+      const amount = Number(transaction.amount) || 0;
+      const isDeduction = ['Remittance', 'Expense', 'Allocation'].includes(transaction.type);
+      const change = transaction.type === 'Treasurer Handover' ? 0 : isDeduction ? -amount : amount;
+      runningBalance += change;
+      return Object.assign({}, transaction, { balanceChange: change, balanceAfter: runningBalance });
+    });
+    const transactions = ledger.filter(transaction =>
+      filter === 'all' || transaction.category === filter
+    );
+    const list = document.getElementById('audit-transaction-history-list');
+    const displayedBalance = auditingState.auditorUnlocked
+      ? runningBalance
+      : Number(auditingState.data?.summary?.currentBalance) || 0;
+    document.getElementById('audit-transaction-history-count').textContent =
+      `${transactions.length} history entr${transactions.length === 1 ? 'y' : 'ies'} shown`;
+    document.getElementById('audit-transaction-history-balance').innerHTML =
+      `Local Youth Fund balance through the selected month <strong>${auditingEscape(auditingMoney(displayedBalance))}</strong>`;
+    if (!transactions.length) {
+      list.innerHTML = '<div class="audit-empty">No fund history entries found for this category.</div>';
+      return;
+    }
+    list.innerHTML = transactions.slice().reverse().map(transaction => {
+      const label = transaction.type === 'Income'
+        ? 'Other received money'
+        : transaction.type === 'Sharing'
+        ? 'Youth sharing contribution'
+        : transaction.type === 'Opening Balance'
+          ? 'Opening balance'
+        : transaction.type === 'Remittance'
+          ? 'Remittance to Emergency Fund'
+        : transaction.type === 'Treasurer Handover'
+          ? 'Handover to Treasurer'
+        : transaction.category === 'City Youth Fund'
+          ? 'Transfer to City Youth Fund'
+          : `${transaction.category} expense`;
+      const recorded = [transaction.createdAt && `Recorded ${transaction.createdAt}`,
+        transaction.createdBy && `By ${transaction.createdBy}`].filter(Boolean).join(' · ');
+      const dateLabel = transaction.date
+        ? auditingFormatDate(transaction.date)
+        : `Date not recorded · ${new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' })
+          .format(new Date(`${transaction.month}-01T12:00:00`))}`;
+      const sign = transaction.balanceChange < 0 ? '−' : '+';
+      const amountLabel = transaction.type === 'Sharing' && transaction.amount === null
+        ? 'Hidden'
+        : transaction.type === 'Treasurer Handover'
+          ? auditingMoney(transaction.amount)
+        : `${sign}${auditingMoney(Math.abs(transaction.balanceChange))}`;
+      const details = transaction.type === 'Treasurer Handover'
+        ? `Method: ${transaction.paymentMethod || 'Not recorded'}`
+        : transaction.description || 'No description';
+      return `<article class="audit-card-history-row">
+        <div><strong>${auditingEscape(label)}</strong>
+          <time>${auditingEscape(dateLabel)}</time>
+          <span>${auditingEscape(details)}</span>
+          ${recorded ? `<span>${auditingEscape(recorded)}</span>` : ''}
+        </div>
+        <div>
+          <strong class="audit-card-history-amount">${auditingEscape(amountLabel)}</strong>
+          ${auditingState.auditorUnlocked ? `<span class="audit-card-history-balance">Balance ${auditingMoney(transaction.balanceAfter)}</span>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function auditingRenderCollections(data) {
+    const list = document.getElementById('audit-collection-list');
+    const savedById = Object.create(null);
+    data.collections.forEach(record => { savedById[record.memberId] = record; });
+    const visible = data.roster.map(member => {
+      const saved = savedById[member.memberId];
+      return saved
+        ? Object.assign({}, saved, {
+          name: member.name || saved.name,
+          hasSavedCollection: Boolean(saved.collectionDate || saved.status === 'Paid')
+        })
+        : {
+          memberId: member.memberId, name: member.name, collectionDate: '',
+          plannedAmount: '', paidAmount: '', status: 'Pending', hasSavedCollection: false
+        };
+    });
+    visible.sort((a, b) => String(a.name).localeCompare(String(b.name)) || a.memberId.localeCompare(b.memberId));
+    if (!visible.length) {
+      list.innerHTML = '<div class="audit-empty">No active Youth members were found in MEMBERS and there are no saved records for this month.</div>';
+      auditingUpdateDirtyState();
+      auditingUpdateCollectionFilters();
+      return;
+    }
+    const monthStart = `${data.month}-01`;
+    const monthEnd = auditingMonthEnd(data.month);
+    list.innerHTML = visible.map(record => {
+      const notApplicable = auditingState.notApplicableMemberIds.has(String(record.memberId));
+      const disabled = notApplicable ? 'disabled' : '';
+      return `
+      <div class="audit-member-row" data-member-id="${auditingEscape(record.memberId)}">
+        <div class="audit-member-name">
+        <div class="audit-member-identity">
+          <strong>${auditingEscape(record.name)}</strong>
+          ${notApplicable ? '<span>Not applicable to share</span>' : ''}
+        </div>
+        <div class="audit-row-actions">
+          <button class="audit-row-button audit-row-eligibility" type="button" aria-label="${notApplicable ? 'Make ' + auditingEscape(record.name) + ' applicable to share' : 'Mark ' + auditingEscape(record.name) + ' not applicable to share'}">
+            <span class="material-symbols-rounded" aria-hidden="true">${notApplicable ? 'person_add' : 'person_off'}</span>
+            ${notApplicable ? 'Include' : 'Not applicable'}
+          </button>
+        </div>
+      </div>
+      <label class="audit-member-field">Planned PHP
+        <input data-audit-field="plannedAmount" ${auditingState.auditorUnlocked ? 'type="number"' : 'type="text" readonly placeholder="Hidden" data-audit-price-unlock'} min="0" step="0.01" inputmode="decimal" value="${record.plannedAmount ? auditingEscape(record.plannedAmount) : ''}" aria-label="${auditingState.auditorUnlocked ? 'Planned amount' : 'Click to unlock planned amount'} for ${auditingEscape(record.name)}" ${disabled}>
+      </label>
+      <label class="audit-member-field">Received PHP
+        <input data-audit-field="paidAmount" ${auditingState.auditorUnlocked ? 'type="number"' : 'type="text" readonly placeholder="Hidden" data-audit-price-unlock'} min="0" step="0.01" inputmode="decimal" value="${record.paidAmount ? auditingEscape(record.paidAmount) : ''}" aria-label="${auditingState.auditorUnlocked ? 'Amount received' : 'Click to unlock received amount'} from ${auditingEscape(record.name)}" ${disabled}>
+      </label>
+      <label class="audit-member-field">Saturday only
+        <input data-audit-field="collectionDate" type="date" min="${monthStart}" max="${monthEnd}" value="${auditingEscape(record.collectionDate)}" aria-label="Collection Saturday for ${auditingEscape(record.name)}" ${disabled}>
+      </label>
+      <label class="audit-member-field">Paid
+        <input data-audit-field="status" type="checkbox" ${record.status === 'Paid' ? 'checked' : ''} aria-label="Mark ${auditingEscape(record.name)} as paid" ${disabled}>
+      </label>
+      <div class="audit-row-actions">
+        ${record.hasSavedCollection ? `<button class="audit-row-button audit-row-clear" type="button" aria-label="Clear saved share for ${auditingEscape(record.name)}">Clear</button>` : ''}
+        <button class="audit-row-button audit-row-save" type="button" aria-label="Save collection for ${auditingEscape(record.name)}" disabled><span class="material-symbols-rounded" aria-hidden="true">save</span>Save</button>
+      </div>
+      </div>
+    `;
+    }).join('');
+    Array.from(list.querySelectorAll('.audit-member-row')).forEach(row => {
+      row.auditOriginal = auditingReadRow(row);
+    });
+    auditingUpdateDirtyState();
+    auditingUpdateCollectionFilters();
+  }
+
+  function auditingReadRow(row) {
+    const field = name => row.querySelector(`[data-audit-field="${name}"]`);
+    return {
+      memberId: row.dataset.memberId,
+      name: row.querySelector('.audit-member-name strong').textContent,
+      collectionDate: field('collectionDate').value,
+      plannedAmount: field('plannedAmount').value,
+      paidAmount: field('paidAmount').value,
+      status: field('status').checked ? 'Paid' : 'Not paid'
+    };
+  }
+
+  function auditingUpdateDirtyState() {
+    const rows = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'));
+    auditingState.dirty = rows.some(row => JSON.stringify(auditingReadRow(row)) !== JSON.stringify(row.auditOriginal));
+    rows.forEach(row => {
+      row.querySelector('.audit-row-save').disabled =
+      JSON.stringify(auditingReadRow(row)) === JSON.stringify(row.auditOriginal);
+    });
+  }
+
+  function auditingConfirm(message, title) {
+    const dialog = document.getElementById('audit-confirm-dialog');
+    document.getElementById('audit-confirm-title').textContent = title || 'Confirm changes';
+    document.getElementById('audit-confirm-message').textContent = message;
+    if (!dialog.open) dialog.showModal();
+    return new Promise(resolve => {
+      const finish = result => {
+        dialog.close();
+        resolve(result);
+      };
+      document.getElementById('audit-confirm-accept').onclick = () => finish(true);
+      document.getElementById('audit-confirm-cancel').onclick = () => finish(false);
+      dialog.oncancel = event => {
+        event.preventDefault();
+        finish(false);
+      };
+    });
+  }
+
+  async function auditingConfirmPaymentChange(row) {
+    const original = row.auditOriginal;
+    const current = auditingReadRow(row);
+    const paymentChanged = String(original.paidAmount || '') !== String(current.paidAmount || '') ||
+      original.status !== current.status;
+    if (!paymentChanged) return true;
+    const action = current.status === 'Paid' ? 'mark this collection as Paid' : 'mark this collection as Not paid';
+    return auditingConfirm(`You are about to ${action} for ${current.name} with received amount PHP ${Number(current.paidAmount) || 0}. This will update the fund totals and payment history.`, 'Review payment change');
+  }
+
+  function auditingCaptureLockedDrafts() {
+    return Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'))
+      .map(row => {
+        const original = row.auditOriginal;
+        const current = auditingReadRow(row);
+        const draft = { memberId: current.memberId };
+        ['collectionDate', 'status'].forEach(field => {
+          if (current[field] !== original[field]) draft[field] = current[field];
+        });
+        return draft;
+      })
+      .filter(draft => Object.keys(draft).length > 1);
+  }
+
+  function auditingRestoreLockedDrafts(drafts) {
+    drafts.forEach(draft => {
+      const row = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'))
+        .find(item => item.dataset.memberId === draft.memberId);
+      if (!row) return;
+      ['collectionDate', 'status'].forEach(field => {
+        if (draft[field] === undefined) return;
+        const input = row.querySelector(`[data-audit-field="${field}"]`);
+        if (field === 'status') input.checked = draft[field] === 'Paid';
+        else input.value = draft[field];
+      });
+    });
+    auditingUpdateDirtyState();
+    auditingUpdateCollectionFilters();
+  }
+
+  function auditingRestoreDrafts(drafts) {
+    drafts.forEach(draft => {
+      const row = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'))
+      .find(item => item.dataset.memberId === draft.memberId);
+      if (!row) return;
+      Object.keys(draft).forEach(key => {
+      const field = row.querySelector(`[data-audit-field="${key}"]`);
+      if (field) {
+        if (field.type === 'checkbox') field.checked = draft[key] === 'Paid';
+        else field.value = draft[key];
+      }
+      });
+    });
+    auditingUpdateDirtyState();
+    auditingUpdateCollectionFilters();
+  }
+
+  async function auditingSaveRows(rows, button, loadingLabel) {
+    const wasLocked = !auditingState.auditorUnlocked;
+    const lockedDrafts = wasLocked ? auditingCaptureLockedDrafts() : [];
+    auditingState.unlockPending = wasLocked;
+    let unlocked;
+    try {
+      unlocked = await window.attendanceUnlock('auditor');
+    } finally {
+      auditingState.unlockPending = false;
+    }
+    if (!unlocked) return;
+    if (wasLocked) {
+      await auditingLoadData();
+      if (!auditingState.auditorUnlocked) {
+        showToast('Auditor access is still locked. Please try again.', 'error');
+        return;
+      }
+      auditingRestoreLockedDrafts(lockedDrafts);
+      const currentRows = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'));
+      rows = rows.map(row => currentRows.find(item => item.dataset.memberId === row.dataset.memberId))
+        .filter(Boolean);
+    }
+    for (const row of rows) {
+      if (!await auditingConfirmPaymentChange(row)) return;
+    }
+    const records = rows.map(auditingReadRow);
+    const savedIds = new Set(records.map(record => record.memberId));
+    const drafts = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'))
+      .filter(row => !savedIds.has(row.dataset.memberId) &&
+        JSON.stringify(auditingReadRow(row)) !== JSON.stringify(row.auditOriginal))
+      .map(auditingReadRow);
+    const month = document.getElementById('audit-month').value;
+    return window.runButtonAction(button, async () => {
+      const result = await apiCall('saveAuditingCollections', month, records);
+      const data = await apiCall('getAuditingData', month);
+      auditingState.month = month;
+      auditingState.today = data.today || auditingToday();
+      auditingState.data = data;
+      if (records.length && records.every(record => record.status === 'Paid')) {
+        auditingState.filter = 'paid';
+      }
+      auditingRender(data);
+      auditingRestoreDrafts(drafts);
+      showToast(result.message, 'success');
+    }, loadingLabel).catch(error => {
+      showToast(error.message || 'Unable to save collection records.', 'error');
+      throw error;
+    });
+  }
+
+  function auditingRowMatchesFilter(row, filter) {
+    const record = auditingFilterRecord(row);
+    const date = record.collectionDate;
+    const planned = Number(record.plannedAmount) || 0;
+    const isPaid = record.status === 'Paid';
+    if (filter === 'today') return date === auditingState.today || (date && date < auditingState.today && !isPaid);
+    if (filter === 'follow-up') return !isPaid || !date || planned <= 0;
+    if (filter === 'paid') return isPaid;
+    return true;
+  }
+
+  function auditingFilterRecord(row) {
+    const current = auditingReadRow(row);
+    return row.auditOriginal && JSON.stringify(current) !== JSON.stringify(row.auditOriginal)
+      ? row.auditOriginal
+      : current;
+  }
+
+  function auditingCompareTodayRows(a, b) {
+    const aRecord = auditingFilterRecord(a);
+    const bRecord = auditingFilterRecord(b);
+    const aDate = aRecord.collectionDate;
+    const bDate = bRecord.collectionDate;
+    const aOverdue = aDate < auditingState.today && aRecord.status !== 'Paid';
+    const bOverdue = bDate < auditingState.today && bRecord.status !== 'Paid';
+    if (aOverdue !== bOverdue) return aOverdue ? 1 : -1;
+    if (aOverdue && aDate !== bDate) return aDate.localeCompare(bDate);
+    const aName = a.querySelector('.audit-member-name strong').textContent;
+    const bName = b.querySelector('.audit-member-name strong').textContent;
+    return aName.localeCompare(bName) || a.dataset.memberId.localeCompare(b.dataset.memberId);
+  }
+
+  function auditingUpdateCollectionFilters() {
+    const rows = Array.from(document.querySelectorAll('#audit-collection-list .audit-member-row'));
+    const search = String(auditingState.search || '').trim().toLowerCase();
+    const applicableRows = rows.filter(row => !auditingState.notApplicableMemberIds.has(String(row.dataset.memberId)));
+    const notApplicableRows = rows.filter(row => auditingState.notApplicableMemberIds.has(String(row.dataset.memberId)));
+    const counts = {
+      all: applicableRows.length,
+      today: applicableRows.filter(row => auditingRowMatchesFilter(row, 'today')).length,
+      'follow-up': applicableRows.filter(row => auditingRowMatchesFilter(row, 'follow-up')).length,
+      paid: applicableRows.filter(row => auditingRowMatchesFilter(row, 'paid')).length
+    };
+    const followUpRows = applicableRows.filter(row => auditingRowMatchesFilter(row, 'follow-up'));
+    const committedRows = auditingState.auditorUnlocked
+      ? followUpRows.filter(row => String(row.querySelector('[data-audit-field="plannedAmount"]').value).trim() !== '')
+      : [];
+    const uncommittedRows = auditingState.auditorUnlocked
+      ? followUpRows.filter(row => String(row.querySelector('[data-audit-field="plannedAmount"]').value).trim() === '')
+      : [];
+    document.getElementById('audit-count-applicable').textContent = applicableRows.length;
+    document.getElementById('audit-count-not-applicable').textContent = notApplicableRows.length;
+    document.getElementById('audit-count-all').textContent = counts.all;
+    document.getElementById('audit-count-today').textContent = counts.today;
+    document.getElementById('audit-count-follow-up').textContent = counts['follow-up'];
+    document.getElementById('audit-count-paid').textContent = counts.paid;
+    document.getElementById('audit-count-committed').textContent = auditingState.auditorUnlocked ? committedRows.length : '—';
+    document.getElementById('audit-count-uncommitted').textContent = auditingState.auditorUnlocked ? uncommittedRows.length : '—';
+    document.querySelectorAll('[data-audit-commitment]').forEach(button => {
+      button.disabled = !auditingState.auditorUnlocked;
+      button.setAttribute('aria-pressed', String(button.dataset.auditCommitment === auditingState.followUpCommitment));
+    });
+    document.querySelector('.audit-followup-filters').hidden = auditingState.filter !== 'follow-up';
+    const matchingRows = rows.filter(row => {
+      const name = row.querySelector('.audit-member-name strong').textContent.toLowerCase();
+      const memberId = String(row.dataset.memberId || '').toLowerCase();
+      const plannedAmount = String(auditingFilterRecord(row).plannedAmount).trim();
+      const matchesCommitment = auditingState.followUpCommitment === 'all' ||
+        (auditingState.followUpCommitment === 'committed' ? plannedAmount !== '' : plannedAmount === '');
+      const hasUnsavedChanges = JSON.stringify(auditingReadRow(row)) !== JSON.stringify(row.auditOriginal);
+      return (!search || name.includes(search) || memberId.includes(search)) &&
+        auditingState.notApplicableMemberIds.has(String(row.dataset.memberId)) === (auditingState.eligibilityView === 'not-applicable') &&
+        (Boolean(search) || hasUnsavedChanges || auditingRowMatchesFilter(row, auditingState.filter)) &&
+        (auditingState.filter !== 'follow-up' || matchesCommitment);
+    });
+    if (auditingState.filter === 'today') matchingRows.sort(auditingCompareTodayRows);
+    rows.forEach(row => { row.hidden = matchingRows.indexOf(row) === -1; });
+    document.getElementById('audit-collection-search-count').textContent =
+      search ? `${matchingRows.length} matching member${matchingRows.length === 1 ? '' : 's'} across this month` : '';
+    document.querySelectorAll('[data-audit-filter]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.auditFilter === auditingState.filter));
+    });
+    document.querySelectorAll('[data-audit-eligibility]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.auditEligibility === auditingState.eligibilityView));
+    });
+    let empty = document.querySelector('#audit-collection-list .audit-filter-empty');
+    if (!matchingRows.length) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'audit-empty audit-filter-empty';
+        document.getElementById('audit-collection-list').appendChild(empty);
+      }
+      empty.textContent = search
+        ? 'No youth members match your search in this month.'
+        : auditingState.eligibilityView === 'not-applicable'
+        ? 'No members are marked Not Applicable to Share.'
+        : auditingState.filter === 'today'
+        ? 'No youth are scheduled to set money aside on this date.'
+        : 'No youth match this filter.';
+    } else if (empty) empty.remove();
+    matchingRows.forEach(row => document.getElementById('audit-collection-list').appendChild(row));
+    if (empty && !matchingRows.length) document.getElementById('audit-collection-list').appendChild(empty);
+  }
+
+  function auditingSetTransactionDateRange() {
+    const month = document.getElementById('audit-month').value;
+    if (!month) return;
+    const dateInput = document.getElementById('audit-transaction-date');
+    const monthStart = `${month}-01`;
+    const monthEnd = auditingMonthEnd(month);
+    const currentMonth = auditingToday().slice(0, 7);
+    const canRecord = month <= currentMonth;
+    dateInput.min = monthStart;
+    dateInput.max = month === currentMonth && auditingToday() < monthEnd
+      ? auditingToday()
+      : monthEnd;
+    document.getElementById('audit-transaction-form').querySelectorAll('input, select, button').forEach(field => {
+      field.disabled = !canRecord;
+    });
+  }
+
+  function auditingUpdateTransactionFields() {
+    const category = document.getElementById('audit-transaction-category');
+    const description = document.getElementById('audit-transaction-description');
+    const descriptionField = document.getElementById('audit-description-field');
+    const paymentMethod = document.getElementById('audit-transaction-payment-method');
+    const paymentMethodField = document.getElementById('audit-payment-method-field');
+    const otherExpense = category.value === 'Other';
+    const otherIncome = category.value === 'Other Income';
+    const treasurerHandover = category.value === 'Treasurer Handover';
+    descriptionField.hidden = !otherExpense && !otherIncome;
+    descriptionField.firstChild.nodeValue = otherIncome ? 'Source of received money' : 'Specific expense';
+    description.placeholder = otherIncome ? 'e.g. Donation from ABC group' : 'e.g. Candy or DSWD expenses';
+    description.required = otherExpense || otherIncome;
+    paymentMethodField.hidden = !treasurerHandover;
+    paymentMethod.required = treasurerHandover;
+  }
+
+  function auditingBindEvents() {
+    if (auditingState.eventsBound) return;
+    auditingState.eventsBound = true;
+    document.querySelectorAll('[data-audit-history]').forEach(button => {
+      button.addEventListener('click', () => auditingShowCardHistory(button.dataset.auditHistory));
+    });
+    document.querySelector('.audit-history-dialog-close').addEventListener('click', () => {
+      document.getElementById('audit-history-dialog').close();
+    });
+    document.getElementById('audit-open-transaction-history').addEventListener('click', auditingShowTransactionHistory);
+    document.querySelector('.audit-transaction-history-close').addEventListener('click', () => {
+      document.getElementById('audit-transaction-history-dialog').close();
+    });
+    document.getElementById('audit-transaction-history-category').addEventListener('change', auditingRenderTransactionHistory);
+    document.getElementById('audit-month').addEventListener('change', async event => {
+      if ((auditingState.dirty || auditingState.transactionDirty) &&
+          !await auditingConfirm('Unsaved collection or transaction details will be discarded when you change month.', 'Discard unsaved changes')) {
+        event.target.value = auditingState.month;
+        return;
+      }
+      if (auditingState.transactionDirty) {
+        document.getElementById('audit-transaction-form').reset();
+        auditingState.transactionDirty = false;
+        auditingUpdateTransactionFields();
+      }
+      const dateInput = document.getElementById('audit-transaction-date');
+      dateInput.value = event.target.value === auditingToday().slice(0, 7) ? auditingToday() : `${event.target.value}-01`;
+      auditingSetTransactionDateRange();
+      auditingLoadData().catch(error => showToast(error.message || 'Unable to load this month.', 'error'));
+    });
+    document.getElementById('audit-collection-list').addEventListener('input', event => {
+      auditingUpdateDirtyState();
+      if (event.target.matches('[data-audit-field="plannedAmount"], [data-audit-field="paidAmount"]')) return;
+      auditingUpdateCollectionFilters();
+    });
+    document.getElementById('audit-collection-search-input').addEventListener('input', event => {
+      auditingState.search = event.target.value;
+      auditingUpdateCollectionFilters();
+    });
+    document.getElementById('audit-collection-list').addEventListener('change', async event => {
+      const input = event.target.closest('[data-audit-field="collectionDate"]');
+      const statusInput = event.target.closest('[data-audit-field="status"]');
+      const row = event.target.closest('.audit-member-row');
+      if (statusInput && row && row.auditOriginal.status === 'Paid' && !statusInput.checked) {
+        if (!await auditingConfirm(`Mark ${auditingReadRow(row).name} as Not paid? This removes the paid status when saved and updates the fund totals.`, 'Change payment status')) {
+          statusInput.checked = true;
+        }
+      }
+      if (input && input.value && new Date(`${input.value}T12:00:00`).getDay() !== 6) {
+        input.classList.add('audit-validation-error');
+        showToast('Collection dates must fall on a Saturday.', 'error');
+      } else if (input) input.classList.remove('audit-validation-error');
+      auditingUpdateDirtyState();
+      auditingUpdateCollectionFilters();
+    });
+    document.getElementById('audit-collection-list').addEventListener('click', async event => {
+      const field = event.target.closest('[data-audit-price-unlock]');
+      if (!field || field.dataset.unlocking === 'true') return;
+      field.dataset.unlocking = 'true';
+      auditingState.unlockPending = true;
+      try {
+        if (await window.attendanceUnlock('auditor')) await auditingLoadData();
+      } catch (error) {
+        showToast(error.message || 'Unable to unlock collection amounts.', 'error');
+      } finally {
+        auditingState.unlockPending = false;
+        delete field.dataset.unlocking;
+      }
+    });
+    document.getElementById('audit-collection-list').addEventListener('click', async event => {
+      const row = event.target.closest('.audit-member-row');
+      const button = event.target.closest('.audit-row-button');
+      if (!row || !button) return;
+      if (button.classList.contains('audit-row-eligibility')) {
+        const memberId = String(row.dataset.memberId || '');
+        const currentlyNotApplicable = auditingState.notApplicableMemberIds.has(memberId);
+        const memberName = row.querySelector('.audit-member-name strong').textContent;
+        const action = currentlyNotApplicable ? 'include' : 'mark as not applicable';
+        if (auditingState.dirty &&
+            !await auditingConfirm('Unsaved collection changes will be discarded when changing sharing eligibility.', 'Discard unsaved changes')) return;
+        if (!await auditingConfirm(`Are you sure you want to ${action} ${memberName} ${currentlyNotApplicable ? 'for sharing' : 'from sharing'}? Existing saved collection history will be kept.`, 'Update sharing eligibility')) return;
+        if (!await window.attendanceUnlock('auditor')) return;
+        button.disabled = true;
+        try {
+          await apiCall('saveAuditingMemberEligibility', memberId, !currentlyNotApplicable);
+          if (currentlyNotApplicable) auditingState.notApplicableMemberIds.delete(memberId);
+          else auditingState.notApplicableMemberIds.add(memberId);
+          auditingState.dirty = false;
+          auditingRenderCollections(auditingState.data);
+          showToast(`${memberName} ${currentlyNotApplicable ? 'included for' : 'marked not applicable to'} sharing.`, 'success');
+        } catch (error) {
+          button.disabled = false;
+          showToast(error.message || 'Unable to update sharing eligibility.', 'error');
+        }
+        return;
+      }
+      if (button.classList.contains('audit-row-save')) {
+        auditingSaveRows([row], button, 'Saving...').catch(() => {});
+      } else if (button.classList.contains('audit-row-clear')) {
+        auditingClearCollection(String(row.dataset.memberId), button).catch(() => {});
+      }
+    });
+    document.querySelectorAll('[data-audit-filter]').forEach(button => {
+      button.addEventListener('click', () => {
+        auditingState.filter = button.dataset.auditFilter;
+      auditingState.followUpCommitment = 'all';
+        auditingUpdateCollectionFilters();
+      });
+    });
+    document.querySelectorAll('[data-audit-commitment]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!auditingState.auditorUnlocked) return;
+      auditingState.filter = 'follow-up';
+      auditingState.followUpCommitment = button.dataset.auditCommitment;
+      auditingUpdateCollectionFilters();
+    });
+    });
+    document.querySelectorAll('[data-audit-eligibility]').forEach(button => {
+      button.addEventListener('click', () => {
+        auditingState.eligibilityView = button.dataset.auditEligibility;
+        auditingState.filter = 'all';
+      auditingState.followUpCommitment = 'all';
+        auditingUpdateCollectionFilters();
+      });
+    });
+    document.getElementById('audit-transaction-category').addEventListener('change', event => {
+      if (event.currentTarget.value !== 'Other') {
+        document.getElementById('audit-transaction-description').value = '';
+      }
+      auditingUpdateTransactionFields();
+    });
+    document.getElementById('audit-transaction-form').addEventListener('input', () => { auditingState.transactionDirty = true; });
+    document.getElementById('audit-transaction-form').addEventListener('change', () => { auditingState.transactionDirty = true; });
+    document.getElementById('audit-transaction-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      if (!await window.attendanceUnlock('auditor')) return;
+      const transaction = {
+        month: document.getElementById('audit-month').value,
+        type: document.getElementById('audit-transaction-category').value === 'Other Income'
+          ? 'Income'
+          : document.getElementById('audit-transaction-category').value === 'City Youth Fund'
+            ? 'Allocation'
+            : document.getElementById('audit-transaction-category').value === 'Treasurer Handover'
+              ? 'Treasurer Handover'
+              : document.getElementById('audit-transaction-category').value === 'Emergency Fund' ? 'Remittance' : 'Expense',
+        date: document.getElementById('audit-transaction-date').value,
+        category: document.getElementById('audit-transaction-category').value,
+        amount: document.getElementById('audit-transaction-amount').value,
+        description: document.getElementById('audit-transaction-description').value,
+        paymentMethod: document.getElementById('audit-transaction-payment-method').value
+      };
+      window.runButtonAction(document.getElementById('audit-record-transaction'), async () => {
+        const result = await apiCall('recordAuditingFundTransaction', transaction);
+        showToast(result.message, 'success');
+        form.reset();
+        auditingState.transactionDirty = false;
+        const month = document.getElementById('audit-month').value;
+        document.getElementById('audit-transaction-date').value =
+          month === auditingToday().slice(0, 7) ? auditingToday() : `${month}-01`;
+        auditingSetTransactionDateRange();
+        auditingUpdateTransactionFields();
+        await auditingLoadData();
+      }, 'Recording...').catch(error => showToast(error.message || 'Unable to record the fund transaction.', 'error'));
+    });
+    auditingUpdateTransactionFields();
+  }
+
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (event.detail?.role !== 'auditor') return;
+      if (eventName === 'attendance-role-unlocked') {
+        if (auditingState.unlockPending || state.page !== 'Auditing') return;
+      } else {
+        auditingState.auditorUnlocked = false;
+        if (auditingState.data) {
+          auditingState.data.collections = auditingState.data.collections.map(record => ({
+            ...record, plannedAmount: null, paidAmount: null
+          }));
+          auditingState.data.history = auditingState.data.history.map(record => ({
+            ...record, previousPlanned: null, planned: null, previousPaid: null, paid: null
+          }));
+        }
+        document.querySelectorAll('#audit-collection-list .audit-member-row').forEach(row => {
+          ['plannedAmount', 'paidAmount'].forEach(fieldName => {
+            const field = row.querySelector(`[data-audit-field="${fieldName}"]`);
+            field.value = '';
+            field.type = 'text';
+            field.readOnly = true;
+            field.placeholder = 'Hidden';
+            field.setAttribute('data-audit-price-unlock', '');
+            field.setAttribute('aria-label', `Click to unlock ${fieldName === 'plannedAmount' ? 'planned amount' : 'received amount'} for ${auditingReadRow(row).name}`);
+            row.auditOriginal[fieldName] = '';
+          });
+        });
+        auditingState.followUpCommitment = 'all';
+        auditingUpdateCollectionFilters();
+        return;
+      }
+      auditingLoadData().catch(error => showToast(error.message || 'Unable to refresh Auditor access.', 'error'));
+    });
+  });
+</script>

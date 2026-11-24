@@ -1,4 +1,4 @@
-<section id="weekly-schedule-page" class="module-view" hidden>
+﻿<section id="weekly-schedule-page" class="module-view" hidden>
   <div class="module-titlebar schedule-titlebar">
     <div><p class="eyebrow">Events calendar</p><h2>Weekly Schedule</h2><p id="schedule-week-label" class="module-caption">Loading events and schedules...</p></div>
     <div style="display:flex;align-items:center;gap:8px;">
@@ -140,16 +140,16 @@
   }
 
   async function submitScheduleForm(event) {
-    event.preventDefault();const data=Object.fromEntries(new FormData(event.currentTarget).entries());
+    event.preventDefault();if (!await window.attendanceUnlock('admin')) return;const data=Object.fromEntries(new FormData(event.currentTarget).entries());
     const button=event.submitter||document.getElementById('schedule-editor-submit');
     await window.runButtonAction(button,async()=>{
-      try{const result=await apiCall(data.scheduleId?'updateAttendanceSchedule':'addAttendanceSchedule',data);document.getElementById('schedule-editor').close();showToast(result.message,'success');await loadWeeklySchedule();await refreshLiveGatheringEvents();}
+      try{const result=await apiCall(data.scheduleId?'updateAttendanceSchedule':'addAttendanceSchedule',data);window.animatedDialogClose(document.getElementById('schedule-editor'));showToast(result.message,'success');await loadWeeklySchedule();await refreshLiveGatheringEvents();}
       catch(error){showToast(error.message||'Unable to save schedule.','error');}
     },data.scheduleId?'Updating...':'Saving...');
   }
 
   async function archiveGatheringFromWeekly(event, triggerButton) {
-    if (!window.confirm(`Move gathering "${event.name}" (${event.eventId}) and all its schedules to Archive Trash?\n\nIt will be retained for 30 days before permanent deletion.`)) return;
+    if (!await window.appConfirm(`Move gathering "${event.name}" (${event.eventId}) and all its schedules to Archive Trash?\n\nIt will be retained for 30 days before permanent deletion.`, 'Archive gathering')) return;
     const action = async () => {
       try {
         const result = await apiCall('moveEventToTrash', event.eventId);
@@ -169,7 +169,7 @@
 
   async function archiveScheduleFromWeekly(event, schedule, triggerButton) {
     const sName = schedule.name || `${schedule.dayOfWeek || ''} ${schedule.time || ''}`.trim() || 'Schedule';
-    if (!window.confirm(`Move schedule "${sName}" (${schedule.scheduleId}) of "${event.name}" to Archive Trash?\n\nIt will be retained for 30 days before permanent deletion.`)) return;
+    if (!await window.appConfirm(`Move schedule "${sName}" (${schedule.scheduleId}) of "${event.name}" to Archive Trash?\n\nIt will be retained for 30 days before permanent deletion.`, 'Archive schedule')) return;
     const action = async () => {
       try {
         const result = await apiCall('moveScheduleToTrash', schedule.scheduleId);

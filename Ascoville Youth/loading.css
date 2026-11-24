@@ -1,0 +1,60 @@
+.youth-loading-screen {
+  position: fixed;
+  z-index: 20000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #fffefa 0, #faf6ef 34%, #f3eee5 76%),
+    #f3eee5;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+.youth-loading-screen::before,
+.youth-loading-screen::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vmin, 520px);
+  aspect-ratio: 1;
+  border: 1px solid #bca77d18;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.youth-loading-screen::after { width: min(59vmin, 400px); border-color: #bca77d12; }
+.youth-loading-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.youth-loader-content { position: relative; z-index: 1; display: grid; justify-items: center; animation: youth-loader-enter 560ms cubic-bezier(.2,.7,.25,1) both; }
+.youth-loader-art { position: relative; width: 96px; height: 96px; margin-bottom: 23px; }
+.youth-loader-orbit { position: absolute; border: 1px solid #d6cbb9; border-radius: 50%; }
+.youth-loader-orbit-outer { inset: 2px; border-top-color: #a98249; animation: youth-loader-spin 7s linear infinite; }
+.youth-loader-orbit-inner { inset: 10px; border-color: transparent #d6cbb9 #d6cbb9 #d6cbb9; animation: youth-loader-spin 9s linear infinite reverse; }
+.youth-loader-garden { position: absolute; inset: 9px; width: 78px; height: 78px; overflow: visible; }
+.youth-loader-book { fill: none; stroke: #544d41; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.youth-loader-stem { fill: none; stroke: #75816a; stroke-linecap: round; stroke-width: 1.7; }
+.youth-loader-leaf { stroke: #f7f3eb; stroke-width: .8; transform-box: fill-box; }
+.youth-loader-leaf-left { fill: #8c997b; transform-origin: right bottom; animation: youth-loader-grow-left 1.8s ease-in-out infinite alternate; }
+.youth-loader-leaf-right { fill: #b68b50; transform-origin: left bottom; animation: youth-loader-grow-right 1.8s ease-in-out infinite alternate; }
+.youth-loader-spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #b68b50; box-shadow: 0 0 0 3px #b68b501c; }
+.youth-loader-spark-top { top: 17px; right: 12px; }
+.youth-loader-spark-bottom { bottom: 17px; left: 11px; width: 4px; height: 4px; background: #889579; box-shadow: 0 0 0 3px #8895791c; }
+.youth-loader-name { display: grid; justify-items: center; gap: 3px; color: #807766; font-family: "DM Sans", sans-serif; }
+.youth-loader-name span { font-size: 8px; font-weight: 700; letter-spacing: 3px; }
+.youth-loader-name strong { color: #211d18; font: 800 21px/1 Manrope, sans-serif; letter-spacing: 1.4px; }
+.youth-loader-message { margin: 10px 0 22px; color: #82796d; font: 500 10px/1.4 "DM Sans", sans-serif; letter-spacing: .3px; }
+.youth-loader-progress { position: relative; width: 104px; height: 2px; overflow: hidden; border-radius: 999px; background: #ded5c7; }
+.youth-loader-progress span { display: block; width: 32%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9aa187, #ad8147); animation: youth-loader-progress 1.35s cubic-bezier(.4,0,.2,1) infinite; }
+.youth-loader-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@keyframes youth-loader-spin { to { transform: rotate(360deg); } }
+@keyframes youth-loader-grow-left { to { transform: rotate(-7deg) scale(1.05); } }
+@keyframes youth-loader-grow-right { to { transform: rotate(7deg) scale(1.05); } }
+@keyframes youth-loader-progress { from { transform: translateX(-120%); } to { transform: translateX(350%); } }
+@keyframes youth-loader-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .youth-loader-content, .youth-loader-orbit, .youth-loader-leaf, .youth-loader-progress span { animation: none; }
+  .youth-loading-screen { transition: none; }
+}

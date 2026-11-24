@@ -26,6 +26,13 @@
     font-size: 11px;
     color: var(--ink);
   }
+  .event-history-date,
+  .gathering-batch-date {
+    display: block;
+    color: var(--muted);
+    font-size: 8px;
+    font-variant-numeric: tabular-nums;
+  }
   .gathering-batch-count {
     font-size: 11px;
     font-weight: 700;
@@ -125,6 +132,16 @@
 <script>
   const eventHistoryState = { occurrences: [], selectedKey: '', pendingSelection: null };
 
+  function formatEventHistoryDate(value) {
+    const raw = String(value || '').trim();
+    const dates = raw.match(/\d{4}-\d{2}-\d{2}/g);
+    if (!dates) return raw || 'Date not recorded';
+    const formatter = new Intl.DateTimeFormat(undefined, {
+      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+    });
+    return dates.map(date => formatter.format(new Date(`${date}T12:00:00Z`))).join(' – ');
+  }
+
   async function loadEventHistory() {
     if (state.page !== 'Event History') return;
     try {
@@ -143,6 +160,12 @@
       showToast(error.message || 'Unable to load gathering history.', 'error');
     }
   }
+
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (event.detail?.role === 'secretary' && state.page === 'Event History') loadEventHistory();
+    });
+  });
 
   function renderEventHistoryList() {
     const list = document.getElementById('event-history-list');
@@ -172,13 +195,17 @@
       const title = document.createElement('strong');
       title.textContent = item.eventName;
 
+      const date = document.createElement('small');
+      date.className = 'event-history-date';
+      date.textContent = formatEventHistoryDate(item.dateRange || item.eventDate || item.startDate);
+
       const subtitle = document.createElement('span');
-      subtitle.textContent = `${item.dateRange || item.eventDate} · ${formatScheduleName(item.scheduleName)}`;
+      subtitle.textContent = formatScheduleName(item.scheduleName) || 'Gathering';
 
       const count = document.createElement('small');
-      count.textContent = `${formatNumber(item.attendanceCount)} unique attendee(s)${item.totalMarks && item.totalMarks !== item.attendanceCount ? ` · ${item.totalMarks} marks` : ''}`;
+      count.textContent = `${formatNumber(item.attendanceCount)} member(s) with saved marks${item.totalMarks && item.totalMarks !== item.attendanceCount ? ` · ${item.totalMarks} marks` : ''}`;
 
-      button.append(title, subtitle, count);
+      button.append(title, date, subtitle, count);
       button.addEventListener('click', event => window.runButtonAction(event.currentTarget, () => selectEventHistory(item.key), 'Loading...'));
 
       const delBtn = document.createElement('button');
@@ -239,9 +266,13 @@
     const titleGroup = document.createElement('div');
     const title = document.createElement('h3');
     title.textContent = event.eventName;
+    const date = document.createElement('time');
+    date.className = 'event-history-date';
+    date.dateTime = event.eventDate || event.startDate || '';
+    date.textContent = formatEventHistoryDate(event.dateRange || event.eventDate || event.startDate);
     const meta = document.createElement('p');
-    meta.textContent = [event.category, event.dateRange || event.eventDate, event.scheduleName ? formatScheduleName(event.scheduleName) : '', event.location].filter(Boolean).join(' · ');
-    titleGroup.append(title, meta);
+    meta.textContent = [event.category, event.scheduleName ? formatScheduleName(event.scheduleName) : '', event.location].filter(Boolean).join(' · ');
+    titleGroup.append(title, date, meta);
 
     const archiveBtn = document.createElement('button');
     archiveBtn.type = 'button';
@@ -255,10 +286,10 @@
     const summary = document.createElement('div');
     summary.className = 'event-history-summary';
     [
-      ['Unique Attendees', event.attendanceCount],
+      ['Saved Members', event.attendanceCount],
       ['Present', event.present],
-      ['Late', event.late],
       ['Absent', event.absent],
+      ['Active Members', event.activeMemberCount],
       ['Total Marks', event.totalMarks || event.attendanceCount],
       ['Batches', batches.length]
     ].forEach(([label, value]) => {
@@ -291,6 +322,11 @@
       bCount.textContent = `${formatNumber(batch.attendanceCount || 0)} attendees`;
       cardHead.append(bTitle, bCount);
 
+      const batchDate = document.createElement('time');
+      batchDate.className = 'gathering-batch-date';
+      batchDate.dateTime = batch.date || '';
+      batchDate.textContent = formatEventHistoryDate(batch.date);
+
       const mpro = document.createElement('p');
       mpro.className = 'gathering-batch-meta';
       mpro.innerHTML = `<strong>MPRO:</strong> ${escapeHtml(batch.mproIncharge || 'Not assigned')}`;
@@ -299,7 +335,7 @@
       officers.className = 'gathering-batch-meta';
       officers.innerHTML = `<strong>Officers:</strong> ${escapeHtml(batch.officersAssigned || 'Not assigned')}`;
 
-      card.append(cardHead, mpro, officers);
+      card.append(cardHead, batchDate, mpro, officers);
       batchGrid.appendChild(card);
     });
 
@@ -351,14 +387,14 @@
         cell.colSpan = 10;
         cell.className = 'module-empty';
         cell.textContent = filter === 'ALL'
-          ? 'No attendance records were saved for this gathering.'
+          ? 'No active members or saved attendance marks were found for this gathering.'
           : `No members attended in batch "${formatScheduleName(filter)}".`;
         return;
       }
 
       filtered.forEach(attendee => {
         const row = body.insertRow();
-        const statusTone = /present/i.test(attendee.status) ? 'green' : /late/i.test(attendee.status) ? 'amber' : /absent/i.test(attendee.status) ? 'red' : 'blue';
+        const statusTone = /present/i.test(attendee.status) ? 'green' : 'red';
         const mStatus = attendee.membershipStatus || (attendee.member && attendee.member.membershipStatus) || '—';
         const mCategory = attendee.category || (attendee.member && attendee.member.category) || '—';
         const sStatus = attendee.studentStatus || (attendee.member && attendee.member.studentStatus) || '—';
@@ -433,18 +469,19 @@
 
     const footnote = document.createElement('p');
     footnote.className = 'module-help';
-    footnote.textContent = 'Each gathering cycle accumulates all attendee marks across its batches into one consolidated gathering record. Members are counted once per gathering cycle towards their attendance rate.';
+    footnote.textContent = 'Each gathering cycle combines saved marks across its batches. Active members without a Present mark are counted as absent; inactive and On & Off members are excluded from absence totals.';
 
     panel.append(heading, summary, batchesTitle, batchGrid, description, programTitle, program, attendeeHeadingGroup, pillBar, tableWrap, footnote);
   }
 
   async function archivePastEventAttendance(item, triggerButton) {
     if (!item) return;
+    if (!await window.attendanceUnlock('secretary')) return;
     const eventName = item.eventName || item.name || 'Gathering';
     const dateLabel = item.dateRange || item.eventDate || item.startDate || '';
-    const count = item.attendanceCount !== undefined ? item.attendanceCount : (item.present || 0) + (item.absent || 0) + (item.late || 0) + (item.excused || 0);
+    const count = item.attendanceCount !== undefined ? item.attendanceCount : (item.present || 0) + (item.absent || 0);
 
-    if (!window.confirm(`Move gathering "${eventName}" (${dateLabel}) with ${formatNumber(count)} unique attendee(s) to Archive Trash?\n\nAll batches in this gathering cycle will be archived with 30-day retention. Member attendance statistics and percentages will be recalculated automatically.`)) {
+    if (!await window.appConfirm(`Move gathering "${eventName}" (${dateLabel}) with ${formatNumber(count)} member(s) with saved marks to Archive Trash?\n\nAll batches in this gathering cycle will be archived with 30-day retention. Member attendance statistics and percentages will be recalculated automatically.`, 'Archive attendance history')) {
       return;
     }
 
@@ -492,7 +529,7 @@
       trashList.forEach(item => {
         const tr = document.createElement('tr');
         const tdName = document.createElement('td'); tdName.innerHTML = `<strong>${escapeHtml(item.eventName)}</strong>`;
-        const tdDate = document.createElement('td'); tdDate.textContent = item.eventDate;
+        const tdDate = document.createElement('td'); tdDate.textContent = formatEventHistoryDate(item.eventDate);
         const tdSched = document.createElement('td'); tdSched.textContent = formatScheduleName(item.scheduleName) || 'All Batches';
         const tdCount = document.createElement('td'); tdCount.textContent = `${formatNumber(item.recordCount)} marks`;
         const tdDel = document.createElement('td'); tdDel.textContent = item.deletedAt ? item.deletedAt : 'Recently';
@@ -502,6 +539,7 @@
         restoreBtn.innerHTML = '<span class="material-symbols-rounded">restore_from_trash</span>Restore';
         restoreBtn.onclick = (e) => {
           window.runButtonAction(e.currentTarget, async () => {
+            if (!await window.attendanceUnlock('secretary')) return;
             try {
               const res = await apiCall('restoreDeletedEventHistory', item.archiveId);
               showToast(res.message, 'success');

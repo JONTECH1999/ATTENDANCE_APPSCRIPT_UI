@@ -1,0 +1,9 @@
+serviceAccountKey.json
+functions/node_modules/
+functions/lib/
+web-app/.env*.local
+cloudflare/node_modules/
+cloudflare/.wrangler/
+cloudflare/.build/
+/.wrangler/
+/.build/

@@ -49,23 +49,6 @@
 #cleaners-page .cl-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 480px) { #cleaners-page .cl-row2 { grid-template-columns: 1fr; } }
 
-/* ── slot counter ── */
-#cleaners-page .cl-slot-bar {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; padding: 8px 12px;
-  background: var(--canvas); border-radius: 6px;
-  border: 1px solid var(--line);
-  font-size: 11px;
-}
-#cleaners-page .cl-slot-fill  { font: 700 13px "Manrope",sans-serif; }
-#cleaners-page .cl-slot-fill.full   { color: var(--cl-high); }
-#cleaners-page .cl-slot-fill.over   { color: var(--danger); }
-#cleaners-page .cl-slot-fill.under  { color: var(--cl-warn); }
-#cleaners-page .cl-progress { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
-#cleaners-page .cl-progress-bar { height: 100%; border-radius: 99px; background: var(--cl-rec); transition: width .25s; }
-#cleaners-page .cl-progress-bar.full { background: var(--cl-high); }
-#cleaners-page .cl-progress-bar.over { background: var(--danger); }
-
 /* ── member picker ── */
 #cleaners-page .cl-search-wrap { position: relative; margin-bottom: 10px; }
 #cleaners-page .cl-search-icon { position: absolute; top: 9px; left: 10px; color: var(--muted); font-size: 16px; pointer-events: none; }
@@ -82,9 +65,57 @@
 
 /* ── member list ── */
 #cleaners-page .cl-member-list { max-height: 54dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+#cleaners-page .cl-scroll-hint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 4px 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 650;
+  text-align: center;
+}
+#cleaners-page .cl-scroll-hint:not([hidden]) { display: flex; }
+#cleaners-page .cl-scroll-hint .material-symbols-rounded { font-size: 13px; }
+#cleaners-page .cl-skeleton-block {
+  display: block;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 45%, var(--surface)) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: cl-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+@keyframes cl-skeleton-shimmer {
+  100% { background-position: -200% 0; }
+}
+#cleaners-page .cl-skeleton-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  min-height: 50px;
+  border-bottom: 1px solid var(--line);
+}
+#cleaners-page .cl-skeleton-check { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 4px; }
+#cleaners-page .cl-skeleton-avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; }
+#cleaners-page .cl-skeleton-content { flex: 1; min-width: 0; display: grid; gap: 7px; }
+#cleaners-page .cl-skeleton-name { width: 48%; height: 10px; }
+#cleaners-page .cl-skeleton-meta { display: flex; align-items: center; gap: 6px; }
+#cleaners-page .cl-skeleton-id { width: 44px; height: 8px; }
+#cleaners-page .cl-skeleton-badge { width: 88px; height: 13px; border-radius: 99px; }
+#cleaners-page .cl-skeleton-age { width: 52px; height: 8px; }
+#cleaners-page .cl-skeleton-action { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; }
+@media (max-width: 700px) {
+  #cleaners-page .cl-skeleton-member { padding: 7px 10px; gap: 8px; min-height: 45px; }
+  #cleaners-page .cl-skeleton-check { width: 16px; height: 16px; flex-basis: 16px; }
+  #cleaners-page .cl-skeleton-avatar { width: 28px; height: 28px; flex-basis: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cleaners-page .cl-skeleton-block { animation: none; }
+}
 #cleaners-page .cl-member-item {
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px; border-bottom: 1px solid var(--line);
+  min-height: 50px; padding: 9px 12px; border-bottom: 1px solid var(--line);
   cursor: pointer; transition: background .1s;
   user-select: none;
 }
@@ -124,6 +155,153 @@
 #cleaners-page .cl-rec-none { background: var(--canvas); color: var(--cl-none); border: 1px solid var(--line); } /* <14 days */
 
 #cleaners-page .cl-days-ago { font-size: 9px; color: var(--muted); }
+#cleaners-page button.cl-days-ago {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+#cleaners-page button.cl-days-ago:hover { color: var(--primary); text-decoration: underline; }
+#cleaners-page button.cl-days-ago:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+
+/* ── view filter tabs (Applicable vs Not Applicable vs All) ── */
+#cleaners-page .cl-view-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--canvas);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  #cleaners-page .cl-view-tabs { grid-template-columns: 1fr; }
+}
+#cleaners-page .cl-view-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 11px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: all .14s ease;
+  white-space: nowrap;
+}
+#cleaners-page .cl-view-tab:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+#cleaners-page .cl-view-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--line);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+#cleaners-page .cl-tab-label-short { display: none; }
+#cleaners-page .cl-view-tab[data-view="not_applicable"].active {
+  color: #b45309;
+}
+#cleaners-page .cl-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--primary) 12%, var(--canvas));
+  color: var(--primary);
+  min-width: 18px;
+}
+#cleaners-page .cl-tab-badge.na {
+  background: #fef3c7;
+  color: #b45309;
+}
+#cleaners-page .cl-tab-badge.muted {
+  background: var(--line);
+  color: var(--muted);
+}
+#cleaners-page .cl-view-tab.active .cl-tab-badge {
+  background: var(--primary);
+  color: white;
+}
+#cleaners-page .cl-view-tab.active .cl-tab-badge.na {
+  background: #d97706;
+  color: white;
+}
+#cleaners-page .cl-view-tab.active .cl-tab-badge.muted {
+  background: var(--muted);
+  color: white;
+}
+
+/* ── Not-Applicable (N/A) members ── */
+#cleaners-page .cl-member-item.na-member {
+  background: var(--canvas) !important;
+  border-left: 3px solid #f59e0b;
+}
+#cleaners-page .cl-member-item.na-member:hover {
+  background: color-mix(in srgb, var(--canvas) 90%, #fef3c7) !important;
+}
+#cleaners-page .cl-member-item.na-member .cl-member-name { color: var(--muted); }
+#cleaners-page .cl-member-item.na-member .cl-member-avatar {
+  background: #f3f4f6; color: #9ca3af;
+  border-color: #e5e7eb;
+}
+#cleaners-page .cl-check.na-disabled {
+  background: var(--canvas);
+  border-color: var(--line);
+  opacity: .8;
+}
+#cleaners-page .cl-na-btn {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+  transition: all .12s;
+  margin-left: auto;
+}
+#cleaners-page .cl-na-btn .material-symbols-rounded { font-size: 15px; }
+#cleaners-page .cl-na-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+#cleaners-page .cl-member-item.na-member .cl-na-btn {
+  background: #ecfdf5; border-color: #a7f3d0; color: #047857;
+}
+#cleaners-page .cl-member-item.na-member .cl-na-btn:hover {
+  background: #d1fae5; border-color: #6ee7b7; color: #065f46;
+}
+#cleaners-page .cl-na-divider {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; background: #fef9ec;
+  border-bottom: 1px solid var(--line); border-top: 1px solid #fde68a;
+  font-size: 9.5px; font-weight: 750; color: #92400e;
+  cursor: pointer; user-select: none;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+#cleaners-page .cl-na-divider:hover { background: #fef3c7; }
+#cleaners-page .cl-na-divider .material-symbols-rounded { font-size: 15px; }
+#cleaners-page .cl-na-count-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 99px; background: #d97706; color: white;
+  font-size: 9px; font-weight: 750;
+}
+#cleaners-page .cl-na-manage-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 9px; font-weight: 700; color: #92400e;
+  border: 1px solid #fde68a; background: transparent; cursor: pointer;
+  transition: all .12s;
+}
+#cleaners-page .cl-na-manage-btn:hover { background: #fffbeb; border-color: #d97706; }
 
 /* ── selected roster on right panel ── */
 #cleaners-page .cl-roster-list { display: grid; gap: 5px; min-height: 60px; }
@@ -144,25 +322,370 @@
 #cleaners-page .cl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 6px; font: 700 11px "DM Sans",sans-serif; border: 1px solid var(--line); cursor: pointer; transition: all .12s; white-space: nowrap; }
 #cleaners-page .cl-btn-primary { background: var(--primary); border-color: var(--primary); color: white; }
 #cleaners-page .cl-btn-primary:hover { background: #1d4ed8; }
+#cleaners-page .cl-btn-primary:disabled { opacity: .8; cursor: wait; }
+#cleaners-page .cl-save-spinner { width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: cl-save-spin .7s linear infinite; }
+@keyframes cl-save-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #cleaners-page .cl-save-spinner { animation: none; } }
 #cleaners-page .cl-btn-danger  { color: var(--danger); }
 #cleaners-page .cl-btn-danger:hover  { background: #fef2f2; border-color: var(--danger); }
 #cleaners-page .cl-btn .material-symbols-rounded { font-size: 16px; }
 
-/* ── history table ── */
-#cleaners-page .cl-history-wrap { overflow-x: auto; }
-#cleaners-page .cl-history-table { width: 100%; border-collapse: collapse; font-size: 10px; }
-#cleaners-page .cl-history-table th { padding: 8px 10px; background: var(--canvas); color: var(--muted); font-size: 9px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; }
-#cleaners-page .cl-history-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-#cleaners-page .cl-history-table tr:last-child td { border-bottom: none; }
-#cleaners-page .cl-history-table tr:hover td { background: var(--canvas); }
-#cleaners-page .cl-history-date { font-weight: 700; white-space: nowrap; color: var(--ink); }
-#cleaners-page .cl-history-label { font-size: 9px; color: var(--muted); }
-#cleaners-page .cl-history-names { line-height: 1.7; }
-#cleaners-page .cl-history-badge { display: inline-block; padding: 1px 6px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 9px; font-weight: 700; margin: 1px 2px; }
+#cleaners-page .cl-history-shell { display: grid; gap: 12px; }
+#cleaners-page .cl-history-list { display: grid; gap: 8px; }
+#cleaners-page .cl-history-event {
+  display: grid; gap: 8px; padding: 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--canvas);
+}
+#cleaners-page .cl-history-event-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#cleaners-page .cl-history-event-info { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+#cleaners-page .cl-history-date { color: var(--ink); font-size: 9px; font-weight: 750; white-space: nowrap; }
+#cleaners-page .cl-history-label { color: var(--ink); font-size: 10px; font-weight: 700; }
+#cleaners-page .cl-history-member-list { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px; }
+#cleaners-page .cl-history-chip {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 3px 5px 3px 6px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--surface); color: var(--ink); font-size: 9px; font-weight: 650;
+}
+#cleaners-page .cl-history-chip.is-latest-assignee { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+#cleaners-page .cl-history-chip-name { overflow-wrap: anywhere; }
+#cleaners-page .cl-history-chip-task { color: var(--muted); font-size: 8px; font-weight: 500; overflow-wrap: anywhere; }
+#cleaners-page .cl-history-chip.is-latest-assignee .cl-history-chip-task { color: inherit; opacity: .78; }
+#cleaners-page .cl-history-actions { display: flex; gap: 5px; flex: 0 0 auto; }
+#cleaners-page .cl-history-actions .cl-btn { min-height: 28px; padding: 0 8px; font-size: 9px; }
+#cleaners-page .cl-history-member-edit { width: 16px; min-height: 16px; flex: 0 0 16px; padding: 0; gap: 0; border: 0; background: transparent; color: inherit; }
+#cleaners-page .cl-history-member-edit .material-symbols-rounded { font-size: 13px !important; }
+#cleaners-page .cl-history-member-edit:hover { background: transparent; color: var(--primary); }
+#cleaners-page .cl-history-member-edit:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+#cleaners-page .cl-main-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 24px 14px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+#cleaners-page .cl-main-tab { min-height: 36px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font: 700 11px "DM Sans",sans-serif; cursor: pointer; }
+#cleaners-page .cl-main-tab.active { border-color: var(--line); background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px #0001; }
+#cleaners-page .cl-material-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#cleaners-page .cl-material-month { width: min(220px, 100%); }
+#cleaners-page .cl-material-rows { display: grid; gap: 8px; }
+#cleaners-page .cl-material-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; gap: 6px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+#cleaners-page .cl-material-details { display: grid; gap: 3px; min-width: 0; }
+#cleaners-page .cl-material-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+#cleaners-page .cl-material-details span { color: var(--ink); font-size: 10px; }
+#cleaners-page .cl-material-details small { color: var(--muted); font-size: 9px; }
+#cleaners-page .cl-material-edit,
+#cleaners-page .cl-material-remove { width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+#cleaners-page .cl-material-edit:hover { background: var(--canvas); color: var(--primary); }
+#cleaners-page .cl-material-remove:hover { background: #fef2f2; color: var(--danger); }
+#cleaners-page .cl-material-empty { padding: 16px; text-align: center; color: var(--muted); font-size: 11px; }
+#cleaners-page .cl-material-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+#cleaners-page .cl-material-dialog { width: min(460px, calc(100vw - 32px)); max-height: min(90vh, 720px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px #0003; }
+#cleaners-page .cl-material-dialog::backdrop { background: #11182788; }
+#cleaners-page .cl-material-dialog-form { display: grid; gap: 12px; padding: 18px; }
+#cleaners-page .cl-material-dialog-form h3 { margin: 0; font-size: 15px; }
+#cleaners-page .cl-material-dialog-form label { display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
+#cleaners-page .cl-material-dialog-form input { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: 11px "DM Sans",sans-serif; }
+#cleaners-page .cl-material-selected-member { padding: 7px 9px; border-radius: 6px; background: var(--canvas); color: var(--ink); font-size: 10px; }
+#cleaners-page .cl-material-search-results { display: grid; gap: 4px; max-height: 210px; overflow-y: auto; }
+#cleaners-page .cl-material-search-results button { width: 100%; padding: 8px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); text-align: left; font: 10px "DM Sans",sans-serif; cursor: pointer; }
+#cleaners-page .cl-material-search-results button:hover { border-color: var(--primary); background: var(--canvas); }
+#cleaners-page .cl-material-search-hint { padding: 8px 2px; color: var(--muted); font-size: 10px; }
+#cleaners-page .cl-material-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#cleaners-page .cl-material-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+#cleaners-page .cl-member-edit-dialog { width: min(420px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px #0003; }
+#cleaners-page .cl-member-edit-dialog::backdrop { background: #11182788; }
+#cleaners-page .cl-member-edit-form { display: grid; gap: 14px; padding: 20px; }
+#cleaners-page .cl-member-edit-form h3 { margin: 0; font-size: 15px; }
+#cleaners-page .cl-member-edit-form label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+#cleaners-page .cl-member-edit-form input { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; }
+#cleaners-page .cl-member-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* ── empty ── */
 #cleaners-page .cl-empty { padding: 28px; text-align: center; color: var(--muted); font-size: 11px; }
 #cleaners-page .cl-empty .material-symbols-rounded { font-size: 32px; display: block; margin: 0 auto 8px; opacity: .35; }
+
+/* ═══════════════════════════════════════════════════════════
+   CLEANERS PAGE — MOBILE REDESIGN (≤700px)
+   Goals:
+   · Denser, more data visible per screen
+   · Cleaner visual hierarchy — easier to scan
+   · Compact but still touch-friendly
+   · Logical flow: Event → Counter → Tabs → List → Roster → Actions
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+
+  /* ── Shell: tighter padding ── */
+  #cleaners-page .cl-shell {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 4px 0 28px !important;
+    gap: 6px !important;
+  }
+  #cleaners-page .cl-shell > div {
+    gap: 6px !important;
+  }
+
+  /* ── Panel: reduce internal spacing ── */
+  #cleaners-page .cl-panel-head {
+    padding: 6px 10px 5px !important;
+    gap: 5px !important;
+  }
+  #cleaners-page .cl-panel-head h3 {
+    font-size: 12px !important;
+  }
+  #cleaners-page .cl-panel-head p {
+    display: none;
+  }
+  #cleaners-page .cl-panel-body {
+    padding: 6px 9px !important;
+  }
+
+  /* ── Event Details: single compact row ── */
+  #cleaners-page .cl-event-form {
+    gap: 4px !important;
+  }
+  #cleaners-page .cl-row2 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+  }
+  #cleaners-page .cl-label {
+    font-size: 9px !important;
+    letter-spacing: .05em !important;
+  }
+  #cleaners-page .cl-input,
+  #cleaners-page .cl-select {
+    min-height: 28px !important;
+    font-size: 12px !important;
+    padding: 0 7px !important;
+  }
+
+  /* ── View tabs: compact single-line controls ── */
+  #cleaners-page .cl-view-tabs {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2px !important;
+    padding: 2px !important;
+    margin-bottom: 5px !important;
+    border-radius: 7px !important;
+  }
+  #cleaners-page .cl-main-tabs { margin: 0 calc(50% - 50vw) 10px; }
+  #cleaners-page .cl-material-date-fields { grid-template-columns: 1fr; }
+  #cleaners-page .cl-view-tab {
+    min-height: 29px !important;
+    padding: 3px 2px !important;
+    font-size: 9.5px !important;
+    gap: 3px !important;
+    flex-direction: row !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+  #cleaners-page .cl-view-tab .material-symbols-rounded {
+    display: none;
+  }
+  #cleaners-page .cl-view-tab .cl-tab-label-full {
+    display: none;
+  }
+  #cleaners-page .cl-view-tab .cl-tab-label-short {
+    display: inline;
+  }
+  #cleaners-page .cl-tab-badge {
+    font-size: 8.5px !important;
+    padding: 0 3px !important;
+    min-width: 15px !important;
+  }
+
+  /* ── Search: tighter ── */
+  #cleaners-page .cl-search-wrap {
+    margin-bottom: 5px !important;
+  }
+  #cleaners-page .cl-search {
+    min-height: 30px !important;
+    font-size: 12px !important;
+  }
+
+  /* ── Sort row: compact pill buttons ── */
+  #cleaners-page .cl-sort-row {
+    margin-bottom: 0 !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  #cleaners-page .cl-sort-row > span {
+    font-size: 9.5px !important;
+  }
+  #cleaners-page .cl-sort-btn {
+    padding: 2px 6px !important;
+    font-size: 9.5px !important;
+  }
+
+  /* ── Member list: denser rows ── */
+  #cleaners-page .cl-member-list {
+    max-height: 225px !important;
+    border-radius: 7px !important;
+  }
+  #cleaners-page .cl-member-item {
+    padding: 7px 10px !important;
+    gap: 8px !important;
+    min-height: 45px !important;
+  }
+  #cleaners-page .cl-member-avatar {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 9px !important;
+    flex-shrink: 0 !important;
+  }
+  #cleaners-page .cl-check {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  #cleaners-page .cl-check-tick {
+    font-size: 11px !important;
+  }
+  #cleaners-page .cl-member-name {
+    font-size: 10.5px !important;
+  }
+  #cleaners-page .cl-member-id {
+    font-size: 8.5px !important;
+  }
+  #cleaners-page .cl-member-meta {
+    margin-top: 1px !important;
+    gap: 4px !important;
+  }
+  #cleaners-page .cl-rec-badge {
+    font-size: 7.5px !important;
+    padding: 1px 5px !important;
+  }
+  #cleaners-page .cl-days-ago {
+    font-size: 8.5px !important;
+  }
+  #cleaners-page .cl-na-btn {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+  }
+
+  /* ── Roster panel: compact items ── */
+  #cleaners-page .cl-roster-list {
+    gap: 4px !important;
+  }
+  #cleaners-page .cl-roster-item {
+    padding: 5px 8px !important;
+    gap: 6px !important;
+  }
+  #cleaners-page .cl-roster-num {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 8px !important;
+  }
+  #cleaners-page .cl-roster-name {
+    font-size: 10px !important;
+  }
+  #cleaners-page .cl-roster-id {
+    font-size: 8px !important;
+  }
+  #cleaners-page .cl-roster-rm {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  #cleaners-page .cl-roster-empty {
+    padding: 14px !important;
+    font-size: 9.5px !important;
+  }
+
+  /* ── Actions: full-width grid ── */
+  #cleaners-page .cl-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    padding-top: 10px !important;
+  }
+  #cleaners-page .cl-btn {
+    min-height: 33px !important;
+    font-size: 10px !important;
+    padding: 0 10px !important;
+    gap: 4px !important;
+    justify-content: center !important;
+  }
+  #cleaners-page .cl-btn .material-symbols-rounded {
+    font-size: 14px !important;
+  }
+  /* ── Legend: compact horizontal wrap ── */
+  #cleaners-page .cl-legend-body {
+    gap: 5px !important;
+  }
+
+  /* ── History cards: full-width layout ── */
+  #cleaners-page .cl-history-shell {
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 0 0 24px !important;
+    gap: 8px;
+  }
+
+  #cleaners-page .cl-history-shell .cl-panel-head p {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+  }
+  #cleaners-page .cl-history-event {
+    padding: 7px;
+    gap: 6px;
+  }
+  #cleaners-page .cl-history-event-heading {
+    gap: 5px;
+  }
+  #cleaners-page .cl-history-actions {
+    gap: 3px;
+  }
+  #cleaners-page .cl-history-actions .cl-btn {
+    min-height: 25px;
+    padding: 0 6px;
+  }
+
+
+  /* -- History filter controls (mobile grid) -- */
+  .cl-hist-controls {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    gap: 5px !important;
+    align-items: center !important;
+    width: 100%;
+    flex-wrap: nowrap !important;
+  }
+  .cl-hist-controls .cl-input { width: 100% !important; min-height: 30px !important; font-size: 10px !important; }
+  .cl-hist-controls span { text-align: center; font-size: 9px !important; }
+  .cl-hist-controls .cl-btn { min-height: 30px !important; padding: 0 8px !important; font-size: 9.5px !important; }
+  /* -- Sort + hint row -- */
+  .cl-sort-hint-row { margin-bottom: 6px !important; gap: 5px !important; }
+  #cl-view-hint { font-size: 8.5px !important; }
+
+
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  #cleaners-page > .module-titlebar {
+    display: none;
+  }
+  #cleaners-page .cl-shell {
+    gap: 8px;
+    padding: 6px 16px 28px;
+  }
+  #cleaners-page .cl-shell > div {
+    gap: 8px !important;
+  }
+  #cleaners-page .cl-panel-head {
+    padding: 11px 14px 9px;
+    gap: 8px;
+  }
+  #cleaners-page .cl-panel-body {
+    padding: 10px 14px;
+  }
+  #cleaners-page .cl-member-item {
+    padding: 9px 12px;
+    gap: 10px;
+  }
+  #cleaners-page .cl-member-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+  #cleaners-page .cl-member-list {
+    max-height: 250px;
+  }
+}
 </style>
 
   <div class="module-titlebar">
@@ -173,6 +696,12 @@
     </div>
   </div>
 
+  <div class="cl-main-tabs" role="tablist" aria-label="Cleaner assignment category">
+    <button class="cl-main-tab active" id="cl-tab-cleaning" type="button" role="tab" aria-controls="cl-cleaning-view" aria-selected="true">Cleaning Assignments</button>
+    <button class="cl-main-tab" id="cl-tab-materials" type="button" role="tab" aria-controls="cl-materials-view" aria-selected="false">Bring Materials</button>
+  </div>
+
+  <div id="cl-cleaning-view" role="tabpanel" aria-labelledby="cl-tab-cleaning">
   <div class="cl-shell">
     <!-- ── LEFT: Picker + Member List ── -->
     <div style="display:grid;gap:16px;">
@@ -189,24 +718,13 @@
           <div class="cl-event-form">
             <div class="cl-row2">
               <div class="cl-field">
-                <label class="cl-label" for="cl-event-date">Event Date</label>
+                <label class="cl-label" for="cl-event-date">Cleaning Date</label>
                 <input class="cl-input" id="cl-event-date" type="date">
               </div>
               <div class="cl-field">
                 <label class="cl-label" for="cl-event-label">Event Label</label>
                 <input class="cl-input" id="cl-event-label" type="text" placeholder="e.g. Thanksgiving, SPBB Day 1" value="Thanksgiving">
               </div>
-            </div>
-            <div class="cl-field">
-              <label class="cl-label" for="cl-target-count">Target Cleaners</label>
-              <select class="cl-select" id="cl-target-count">
-                <option value="6">6 cleaners</option>
-                <option value="7">7 cleaners</option>
-                <option value="8">8 cleaners</option>
-                <option value="9" selected>9 cleaners (recommended)</option>
-                <option value="10">10 cleaners</option>
-                <option value="12">12 cleaners</option>
-              </select>
             </div>
           </div>
         </div>
@@ -217,27 +735,54 @@
         <div class="cl-panel-head">
           <div>
             <h3><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px;">manage_accounts</span>Select Cleaners</h3>
-            <p>Active members ranked by priority — longest unassigned first.</p>
-          </div>
-          <div id="cl-slot-bar" class="cl-slot-bar" style="align-self:flex-start;min-width:140px;">
-            <span class="cl-slot-fill under" id="cl-slot-fill">0 / 9</span>
-            <div class="cl-progress"><div class="cl-progress-bar" id="cl-progress-bar" style="width:0%"></div></div>
+            <p>Members ranked by priority — longest unassigned first.</p>
           </div>
         </div>
         <div class="cl-panel-body">
+          <!-- Selection Filter Tabs: Applicable vs Not Applicable vs All -->
+          <div class="cl-view-tabs" role="tablist" aria-label="Cleaner Selection View">
+            <button class="cl-view-tab active" data-view="applicable" type="button" role="tab" aria-selected="true">
+              <span class="material-symbols-rounded" style="font-size:15px;">how_to_reg</span>
+              <span class="cl-tab-label-full">Applicable to Assign</span>
+              <span class="cl-tab-label-short">Eligible</span>
+              <span class="cl-tab-badge" id="cl-count-applicable">0</span>
+            </button>
+            <button class="cl-view-tab" data-view="not_applicable" type="button" role="tab" aria-selected="false">
+              <span class="material-symbols-rounded" style="font-size:15px;">person_off</span>
+              <span class="cl-tab-label-full">Not Applicable</span>
+              <span class="cl-tab-label-short">Not Applicable</span>
+              <span class="cl-tab-badge na" id="cl-count-na">0</span>
+            </button>
+            <button class="cl-view-tab" data-view="all" type="button" role="tab" aria-selected="false">
+              <span class="material-symbols-rounded" style="font-size:15px;">groups</span>
+              <span class="cl-tab-label-full">All Members</span>
+              <span class="cl-tab-label-short">All Members</span>
+              <span class="cl-tab-badge muted" id="cl-count-all">0</span>
+            </button>
+          </div>
+
           <!-- Search + Sort -->
           <div class="cl-search-wrap">
             <span class="material-symbols-rounded cl-search-icon">search</span>
             <input class="cl-search" id="cl-member-search" type="search" placeholder="Search name or Member ID…">
           </div>
-          <div class="cl-sort-row">
-            <span style="font-size:9px;color:var(--muted);font-weight:700;">SORT:</span>
-            <button class="cl-sort-btn active" data-sort="priority" type="button">⬆ Priority</button>
-            <button class="cl-sort-btn" data-sort="name" type="button">A–Z Name</button>
-            <button class="cl-sort-btn" data-sort="id" type="button">Member ID</button>
+          <div class="cl-sort-hint-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <div class="cl-sort-row" style="margin-bottom:0;">
+              <span style="font-size:9px;color:var(--muted);font-weight:700;">SORT:</span>
+              <button class="cl-sort-btn active" data-sort="priority" type="button">⬆ Priority</button>
+              <button class="cl-sort-btn" data-sort="name" type="button">A–Z Name</button>
+              <button class="cl-sort-btn" data-sort="id" type="button">Member ID</button>
+            </div>
+            <div id="cl-view-hint" style="font-size:9.5px;color:var(--muted);font-weight:600;">
+              Showing members eligible for assignment
+            </div>
           </div>
           <div class="cl-member-list" id="cl-member-list">
             <div class="cl-empty"><span class="material-symbols-rounded">hourglass_empty</span>Loading members…</div>
+          </div>
+          <div class="cl-scroll-hint" id="cl-scroll-hint" hidden>
+            <span class="material-symbols-rounded" aria-hidden="true">south</span>
+            More members below — scroll to see them
           </div>
         </div>
       </div>
@@ -259,73 +804,118 @@
             <div class="cl-roster-empty">Select members from the list →</div>
           </div>
           <div class="cl-actions">
-            <button class="cl-btn cl-btn-primary" id="cl-save-btn" type="button">
+            <button class="cl-btn cl-btn-primary" id="cl-save-btn" type="button" aria-live="polite">
               <span class="material-symbols-rounded">save</span>Save Assignment
-            </button>
-            <button class="cl-btn" id="cl-clear-btn" type="button">
-              <span class="material-symbols-rounded">clear_all</span>Clear
-            </button>
-            <button class="cl-btn cl-btn-danger" id="cl-delete-btn" type="button" style="margin-left:auto;">
-              <span class="material-symbols-rounded">delete</span>Delete Event
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Legend -->
-      <div class="cl-panel">
-        <div class="cl-panel-head"><div><h3>Priority Legend</h3><p>How members are scored for recommendation.</p></div></div>
-        <div class="cl-panel-body" style="display:grid;gap:7px;">
-          <div style="display:flex;align-items:center;gap:8px;font-size:10px;">
-            <span class="cl-rec-badge cl-rec-hot">★ NEVER ASSIGNED</span><span style="color:var(--muted);">Never cleaned before — highest priority</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:10px;">
-            <span class="cl-rec-badge cl-rec-high">↑ HIGH PRIORITY</span><span style="color:var(--muted);">Last assigned 60+ days ago</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:10px;">
-            <span class="cl-rec-badge cl-rec-rec">✓ RECOMMENDED</span><span style="color:var(--muted);">Last assigned 30–59 days ago</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:10px;">
-            <span class="cl-rec-badge cl-rec-warn">◎ RECENT</span><span style="color:var(--muted);">Last assigned 14–29 days ago</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:10px;">
-            <span class="cl-rec-badge cl-rec-none">— JUST ASSIGNED</span><span style="color:var(--muted);">Assigned within last 13 days</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
   <!-- ── History Section ── -->
-  <div style="padding: 0 24px 48px; max-width:1400px; margin: 0 auto;">
-    <div class="cl-panel">
-      <div class="cl-panel-head" style="flex-wrap:wrap;gap:8px;">
+  <div class="cl-history-shell" style="padding: 0 24px 48px; max-width:1400px; margin: 0 auto;">
+    <section class="cl-panel" aria-labelledby="cl-latest-history-title">
+      <div class="cl-panel-head">
         <div>
-          <h3><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px;">history</span>Assignment History</h3>
-          <p>All past cleaner assignments saved to Google Sheets.</p>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <input class="cl-input" id="cl-hist-from" type="date" style="width:130px;" title="History from">
-          <span style="font-size:10px;color:var(--muted);">to</span>
-          <input class="cl-input" id="cl-hist-to" type="date" style="width:130px;" title="History to">
-          <button class="cl-btn" id="cl-hist-filter-btn" type="button"><span class="material-symbols-rounded">filter_list</span>Filter</button>
-          <button class="cl-btn" id="cl-hist-print-btn" type="button"><span class="material-symbols-rounded">print</span>Print</button>
+          <h3 id="cl-latest-history-title"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px;">groups</span>Latest Assigned Cleaners</h3>
+          <p>Youth assigned to the most recent cleaner duty.</p>
         </div>
       </div>
-      <div class="cl-history-wrap">
-        <table class="cl-history-table">
-          <thead>
-            <tr>
-              <th>#</th><th>Date</th><th>Event</th><th>Cleaners</th><th>Count</th><th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="cl-history-body">
-            <tr><td colspan="6" class="cl-empty">Loading history…</td></tr>
-          </tbody>
-        </table>
+      <div class="cl-panel-body">
+        <div id="cl-latest-cleaners-body" class="cl-history-list" aria-live="polite">
+          <div class="cl-empty">Loading latest assignment…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl-panel" aria-labelledby="cl-recent-history-title">
+      <div class="cl-panel-head">
+        <div>
+          <h3 id="cl-recent-history-title"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px;">history</span>Recent Cleaner Assignments</h3>
+          <p>Highlighted names are in the latest assignment; dates show their previous cleaning history.</p>
+        </div>
+      </div>
+      <div class="cl-panel-body">
+        <div id="cl-history-body" class="cl-history-list" aria-live="polite">
+          <div class="cl-empty">Loading cleaner history…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="cl-member-edit-dialog" class="cl-member-edit-dialog" aria-labelledby="cl-member-edit-title">
+    <form id="cl-member-edit-form" class="cl-member-edit-form">
+      <h3 id="cl-member-edit-title">Edit cleaner</h3>
+      <label>
+        Need to bring
+        <input id="cl-member-bring-task" type="text" maxlength="160" placeholder="e.g. broom or mop">
+      </label>
+      <div class="cl-member-edit-actions">
+        <button class="cl-btn" type="button" id="cl-member-edit-cancel">Cancel</button>
+        <button class="cl-btn cl-btn-primary" type="submit" id="cl-member-edit-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+  </div>
+
+  <div id="cl-materials-view" role="tabpanel" aria-labelledby="cl-tab-materials" hidden>
+    <div class="cl-history-shell" style="padding: 0 24px 48px; max-width:1400px; margin: 0 auto;">
+      <div class="cl-panel">
+        <div class="cl-panel-head">
+          <div>
+            <h3><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px;">inventory_2</span>Monthly Cleaning Materials</h3>
+            <p>Assign any member to bring one or more cleaning materials. Each month is saved separately.</p>
+          </div>
+        </div>
+        <div class="cl-panel-body">
+          <div class="cl-material-toolbar">
+            <label class="cl-field cl-material-month">
+              <span class="cl-label">Month</span>
+              <input class="cl-input" id="cl-material-month" type="month">
+            </label>
+            <button class="cl-btn" id="cl-material-add" type="button">
+              <span class="material-symbols-rounded">add</span>Add Assignment
+            </button>
+          </div>
+          <div id="cl-material-rows" class="cl-material-rows" aria-live="polite"></div>
+          <div class="cl-material-actions">
+            <button class="cl-btn cl-btn-primary" id="cl-material-save" type="button">
+              <span class="material-symbols-rounded">save</span>Save Month
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  <dialog id="cl-material-dialog" class="cl-material-dialog" aria-labelledby="cl-material-dialog-title">
+    <form id="cl-material-dialog-form" class="cl-material-dialog-form">
+      <h3 id="cl-material-dialog-title">Add material assignment</h3>
+      <label for="cl-material-member-search">Search member</label>
+      <input id="cl-material-member-search" type="search" placeholder="Search name or member ID…"
+        autocomplete="off">
+      <div id="cl-material-selected-member" class="cl-material-selected-member" hidden></div>
+      <div id="cl-material-member-results" class="cl-material-search-results" aria-live="polite"></div>
+      <label for="cl-material-name">Material to bring</label>
+      <input id="cl-material-name" type="text" maxlength="120" placeholder="e.g. soap, broom, or mop" required>
+      <div class="cl-material-date-fields">
+        <label for="cl-material-commit-date">
+          Commitment date
+          <input id="cl-material-commit-date" type="date" required>
+        </label>
+        <label for="cl-material-bring-date">
+          Planned bring date
+          <input id="cl-material-bring-date" type="date" required>
+        </label>
+      </div>
+      <div class="cl-material-form-actions">
+        <button class="cl-btn" id="cl-material-cancel" type="button">Cancel</button>
+        <button class="cl-btn cl-btn-primary" id="cl-material-entry-save" type="submit">Add to Month</button>
+      </div>
+    </form>
+  </dialog>
 
 </section>
 
@@ -336,14 +926,92 @@
    Score = days since last assignment (Infinity for never assigned)
 ══════════════════════════════════════════════════════════════════════════ */
 const cleanersState = {
-  allMembers   : [],   // active members from getAllMembers
-  assignments  : [],   // all rows from getCleanerAssignments
-  memberScores : {},   // { memberId: { daysSince, lastDate, score } }
-  selected     : [],   // [{memberId, memberName}] — current roster
-  filterQuery  : '',
-  sortMode     : 'priority', // 'priority' | 'name' | 'id'
-  historyData  : [],
+  allMembers         : [],   // all members from database (getAllMembers)
+  assignments        : [],   // all rows from getCleanerAssignments
+  memberScores       : {},   // { memberId: { daysSince, lastDate, score } }
+  selected           : [],   // [{memberId, memberName}] — current roster
+  naMembers          : new Set(JSON.parse(localStorage.getItem('cl_na_members') || '[]')),
+  explicitApplicable : new Set(JSON.parse(localStorage.getItem('cl_applicable_members') || '[]')),
+  currentView        : 'applicable', // 'applicable' | 'not_applicable' | 'all'
+  naExpanded         : true, // whether the N/A section in 'all' view is expanded
+  filterQuery        : '',
+  sortMode           : 'priority', // 'priority' | 'name' | 'id'
+  historyData        : [],
+  materialAssignments: [],
+  materialDraft      : [],
+  materialEditingMonth: '',
+  materialBaseline   : [],
+  materialModalMember: null,
+  materialEditingIndex: null,
+  loading            : false,
 };
+
+/* ── Check if member is Not Applicable ── */
+function isMemberNa(m) {
+  if (cleanersState.naMembers.has(m.memberId)) return true;
+  if (cleanersState.explicitApplicable.has(m.memberId)) return false;
+  const memStatus = String(m.membershipStatus || '').trim();
+  const actStatus = (m.activityStatus   || '').toLowerCase();
+  const isActiveLocale = /^active(?:\s+locale|\s*\(locale\))?$/i.test(memStatus);
+  return !isActiveLocale || actStatus === 'inactive';
+}
+
+function isMemberApplicable(m) {
+  return !isMemberNa(m);
+}
+
+/* ── Persist N/A and Applicable overrides to localStorage & backend ── */
+function persistEligibility() {
+  localStorage.setItem('cl_na_members', JSON.stringify([...cleanersState.naMembers]));
+  localStorage.setItem('cl_applicable_members', JSON.stringify([...cleanersState.explicitApplicable]));
+  apiCall('saveCleanerEligibilityConfig', {
+    naMembers: [...cleanersState.naMembers],
+    applicableMembers: [...cleanersState.explicitApplicable]
+  }).catch(() => {});
+}
+
+/* ── Toggle eligibility status for a member ── */
+async function toggleMemberEligibility(member, event) {
+  if (event) event.stopPropagation();
+  const memberId = member.memberId;
+  const currentlyNa = isMemberNa(member);
+  const action = currentlyNa ? 'make applicable' : 'mark as not applicable';
+  if (!await window.appConfirm(`Are you sure you want to ${action} ${member.name || memberId}?`, 'Update cleaner eligibility')) return;
+
+  if (currentlyNa) {
+    cleanersState.explicitApplicable.add(memberId);
+    cleanersState.naMembers.delete(memberId);
+    showToast(`${member.name || memberId} marked as Applicable to Assign.`, 'success');
+  } else {
+    cleanersState.naMembers.add(memberId);
+    cleanersState.explicitApplicable.delete(memberId);
+    // Also remove from selected roster if marked N/A
+    cleanersState.selected = cleanersState.selected.filter(s => s.memberId !== memberId);
+    renderCleanerRoster();
+    showToast(`${member.name || memberId} marked as Not Applicable.`, 'info');
+  }
+
+  persistEligibility();
+  updateViewTabCounts();
+  renderCleanerList();
+}
+
+/* ── Reset eligibility overrides to database defaults ── */
+async function resetEligibilityDefaults() {
+  if (!await window.appConfirm('Reset cleaner eligibility to database defaults (Active (Locale) = Applicable; all other membership statuses = Not Applicable)?', 'Reset eligibility')) return;
+  cleanersState.naMembers.clear();
+  cleanersState.explicitApplicable.clear();
+  // Filter out any newly N/A members from selected roster
+  cleanersState.selected = cleanersState.selected.filter(s => {
+    const m = cleanersState.allMembers.find(x => x.memberId === s.memberId);
+    return m ? isMemberApplicable(m) : true;
+  });
+  persistEligibility();
+  updateViewTabCounts();
+  renderCleanerList();
+  renderCleanerRoster();
+  showToast('Cleaner eligibility reset to database defaults.', 'success');
+}
 
 /* ── Recommendation tier ── */
 function cleanerTier(daysSince) {
@@ -377,6 +1045,32 @@ function buildMemberScores(assignments) {
   return scores;
 }
 
+/* ── Update View Tab Counts ── */
+function updateViewTabCounts() {
+  const all = cleanersState.allMembers;
+  const appCount = all.filter(m => isMemberApplicable(m)).length;
+  const naCount  = all.length - appCount;
+
+  const elApp = document.getElementById('cl-count-applicable');
+  const elNa  = document.getElementById('cl-count-na');
+  const elAll = document.getElementById('cl-count-all');
+  if (elApp) elApp.textContent = appCount;
+  if (elNa)  elNa.textContent  = naCount;
+  if (elAll) elAll.textContent = all.length;
+
+  const hint = document.getElementById('cl-view-hint');
+  if (hint) {
+    if (cleanersState.currentView === 'applicable') {
+      hint.textContent = `Showing ${appCount} applicable member${appCount !== 1 ? 's' : ''} eligible for duty`;
+    } else if (cleanersState.currentView === 'not_applicable') {
+      hint.textContent = `Showing ${naCount} not applicable member${naCount !== 1 ? 's' : ''} (exempt / inactive)`;
+    } else {
+      hint.textContent = `Showing all ${all.length} members (${appCount} applicable · ${naCount} not applicable)`;
+    }
+  }
+
+}
+
 /* ── Member initials ── */
 function clInitials(name) {
   const words = String(name || '').replace(/^(BRO\.|SIS\.)\s*/i,'').trim().split(/\s+/);
@@ -385,15 +1079,26 @@ function clInitials(name) {
 
 /* ── Sorted + filtered member list ── */
 function cleanerFilteredMembers() {
-  const q  = cleanersState.filterQuery.toLowerCase();
-  let list = cleanersState.allMembers.filter(m =>
-    (m.membershipStatus || '').toLowerCase() === 'active' &&
-    (m.activityStatus   || '').toLowerCase() !== 'inactive' &&
-    (`${m.memberId} ${m.name}`).toLowerCase().includes(q)
-  );
+  const q    = cleanersState.filterQuery.toLowerCase();
+  const view = cleanersState.currentView;
+
+  let list = cleanersState.allMembers.filter(m => {
+    const matchesQuery = !q || (`${m.memberId} ${m.name}`).toLowerCase().includes(q);
+    if (!matchesQuery) return false;
+
+    if (view === 'applicable') return isMemberApplicable(m);
+    if (view === 'not_applicable') return isMemberNa(m);
+    return true; // 'all'
+  });
+
   const scores = cleanersState.memberScores;
   if (cleanersState.sortMode === 'priority') {
     list.sort((a, b) => {
+      if (view === 'all') {
+        const aApp = isMemberApplicable(a) ? 1 : 0;
+        const bApp = isMemberApplicable(b) ? 1 : 0;
+        if (aApp !== bApp) return bApp - aApp;
+      }
       const sa = scores[a.memberId]?.daysSince ?? Infinity;
       const sb = scores[b.memberId]?.daysSince ?? Infinity;
       return sb - sa;   // highest daysSince first
@@ -406,79 +1111,273 @@ function cleanerFilteredMembers() {
   return list;
 }
 
-/* ── Render member picker list ── */
-function renderCleanerList() {
-  const container = document.getElementById('cl-member-list');
-  const members   = cleanerFilteredMembers();
-  const selectedIds = new Set(cleanersState.selected.map(s => s.memberId));
+/* ── Create individual member card element ── */
+function createMemberItemEl(m, isNa, selectedIds) {
+  const sc     = cleanersState.memberScores[m.memberId] || { daysSince: Infinity, lastDate: null };
+  const tier   = cleanerTier(sc.daysSince);
+  const isSel  = selectedIds.has(m.memberId);
 
-  container.replaceChildren();
-  if (!members.length) {
-    const div = document.createElement('div'); div.className = 'cl-empty';
-    div.innerHTML = '<span class="material-symbols-rounded">search_off</span>No active members match this search.';
-    container.appendChild(div); return;
+  const item = document.createElement('div');
+  item.className = 'cl-member-item' + (isNa ? ' na-member' : (isSel ? ' selected' : ''));
+  item.dataset.id = m.memberId;
+
+  // Checkbox or block indicator
+  const chk = document.createElement('div');
+  chk.className = 'cl-check' + (isNa ? ' na-disabled' : '');
+  if (isNa) {
+    const blockIcon = document.createElement('span');
+    blockIcon.className = 'material-symbols-rounded';
+    blockIcon.style.cssText = 'font-size:12px;color:var(--muted);';
+    blockIcon.textContent = 'block';
+    chk.appendChild(blockIcon);
+  } else {
+    const tick = document.createElement('span');
+    tick.className = 'material-symbols-rounded cl-check-tick';
+    tick.textContent = 'check';
+    chk.appendChild(tick);
   }
 
-  members.forEach(m => {
-    const sc     = cleanersState.memberScores[m.memberId] || { daysSince: Infinity, lastDate: null };
-    const tier   = cleanerTier(sc.daysSince);
-    const isSel  = selectedIds.has(m.memberId);
+  // Avatar
+  const av = document.createElement('div');
+  av.className = 'cl-member-avatar';
+  av.textContent = clInitials(m.name);
 
-    const item = document.createElement('div');
-    item.className = 'cl-member-item' + (isSel ? ' selected' : '');
-    item.dataset.id = m.memberId;
+  // Body
+  const body = document.createElement('div');
+  body.className = 'cl-member-body';
+  const nameEl = document.createElement('div');
+  nameEl.className = 'cl-member-name';
+  nameEl.textContent = m.name || 'Unknown';
 
-    // Checkbox
-    const chk = document.createElement('div'); chk.className = 'cl-check';
-    const tick = document.createElement('span'); tick.className = 'material-symbols-rounded cl-check-tick'; tick.textContent = 'check';
-    chk.appendChild(tick);
+  const meta = document.createElement('div');
+  meta.className = 'cl-member-meta';
+  const idEl = document.createElement('span');
+  idEl.className = 'cl-member-id';
+  idEl.textContent = m.memberId;
 
-    // Avatar
-    const av = document.createElement('div'); av.className = 'cl-member-avatar';
-    av.textContent = clInitials(m.name);
+  if (isNa) {
+    const naBadge = document.createElement('span');
+    naBadge.className = 'cl-rec-badge';
+    naBadge.style.cssText = 'background:#fef3c7;color:#b45309;';
+    naBadge.textContent = 'NOT APPLICABLE';
 
-    // Body
-    const body = document.createElement('div'); body.className = 'cl-member-body';
-    const nameEl = document.createElement('div'); nameEl.className = 'cl-member-name'; nameEl.textContent = m.name || 'Unknown';
-    const meta = document.createElement('div'); meta.className = 'cl-member-meta';
-    const idEl = document.createElement('span'); idEl.className = 'cl-member-id'; idEl.textContent = m.memberId;
+    const dbStatus = document.createElement('span');
+    dbStatus.className = 'cl-days-ago';
+    const statusText = m.membershipStatus || 'Inactive in DB';
+    dbStatus.textContent = `Status: ${statusText}`;
 
-    // Recommendation badge
+    meta.append(idEl, naBadge, dbStatus);
+  } else {
     const badge = document.createElement('span');
     badge.className = 'cl-rec-badge ' + tier.cls;
     badge.textContent = tier.label;
 
-    // Days since
-    const daysEl = document.createElement('span'); daysEl.className = 'cl-days-ago';
-    daysEl.textContent = sc.daysSince === Infinity
+    const daysEl = document.createElement(sc.lastDate ? 'button' : 'span');
+    daysEl.className = 'cl-days-ago';
+    const relativeDate = sc.daysSince === Infinity
       ? 'Never cleaned'
       : sc.daysSince === 0 ? 'Assigned today'
       : `${sc.daysSince}d ago`;
+    daysEl.textContent = relativeDate;
+    if (sc.lastDate) {
+      daysEl.type = 'button';
+      daysEl.title = 'Click to show last cleaning date';
+      daysEl.setAttribute('aria-label', `${relativeDate}. Click to show the last cleaning date.`);
+      daysEl.addEventListener('click', event => {
+        event.stopPropagation();
+        const showingDate = daysEl.dataset.showingDate === 'true';
+        daysEl.textContent = showingDate ? relativeDate : `Last cleaned: ${formatDisplayDate(sc.lastDate)}`;
+        daysEl.dataset.showingDate = showingDate ? 'false' : 'true';
+        daysEl.title = showingDate ? 'Click to show last cleaning date' : 'Click to show time since last cleaning';
+        daysEl.setAttribute('aria-label', daysEl.textContent);
+      });
+    }
 
     meta.append(idEl, badge, daysEl);
-    body.append(nameEl, meta);
-    item.append(chk, av, body);
 
-    item.addEventListener('click', () => toggleCleanerSelection(m));
-    container.appendChild(item);
+    // If member has inactive status in DB but was marked applicable, show pill
+    const memStatus = (m.membershipStatus || '').toLowerCase();
+    if (memStatus !== 'active' && memStatus !== '') {
+      const extraTag = document.createElement('span');
+      extraTag.style.cssText = 'font-size:8px;padding:1px 5px;border-radius:4px;background:#e0f2fe;color:#0369a1;font-weight:700;';
+      extraTag.textContent = m.membershipStatus.toUpperCase();
+      meta.appendChild(extraTag);
+    }
+  }
+
+  body.append(nameEl, meta);
+
+  // Eligibility Toggle Button
+  const naBtn = document.createElement('button');
+  naBtn.className = 'cl-na-btn';
+  naBtn.type = 'button';
+  if (isNa) {
+    naBtn.title = 'Make applicable to assign for cleaning duty';
+    naBtn.setAttribute('aria-label', naBtn.title);
+    naBtn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span>';
+  } else {
+    naBtn.title = 'Mark as Not Applicable (exempt from cleaning duty)';
+    naBtn.setAttribute('aria-label', naBtn.title);
+    naBtn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">person_off</span>';
+  }
+  naBtn.addEventListener('click', (e) => toggleMemberEligibility(m, e));
+
+  item.append(chk, av, body, naBtn);
+
+  // Row click to toggle roster selection (only for applicable members)
+  item.addEventListener('click', () => {
+    if (isNa) {
+      showToast(`${m.name || m.memberId} is Not Applicable. Click "Applicable" to make eligible.`, 'info');
+      return;
+    }
+    toggleCleanerSelection(m);
   });
+
+  return item;
+}
+
+/* ── Render member picker list ── */
+function syncCleanerScrollHint() {
+  const container = document.getElementById('cl-member-list');
+  const hint = document.getElementById('cl-scroll-hint');
+  if (!container || !hint) return;
+  hint.hidden = container.scrollHeight <= container.clientHeight + 1 ||
+    container.scrollTop + container.clientHeight >= container.scrollHeight - 1;
+}
+
+function renderCleanerList() {
+  const container = document.getElementById('cl-member-list');
+  if (cleanersState.loading) {
+    container.replaceChildren();
+    container.setAttribute('role', 'status');
+    container.setAttribute('aria-live', 'polite');
+    container.setAttribute('aria-busy', 'true');
+    container.setAttribute('aria-label', 'Loading cleaner members');
+    for (let i = 0; i < 5; i += 1) {
+      const row = document.createElement('div');
+      row.className = 'cl-skeleton-member';
+      row.setAttribute('aria-hidden', 'true');
+      row.innerHTML = `
+        <span class="cl-skeleton-block cl-skeleton-check"></span>
+        <span class="cl-skeleton-block cl-skeleton-avatar"></span>
+        <span class="cl-skeleton-content">
+          <span class="cl-skeleton-block cl-skeleton-name"></span>
+          <span class="cl-skeleton-meta">
+            <span class="cl-skeleton-block cl-skeleton-id"></span>
+            <span class="cl-skeleton-block cl-skeleton-badge"></span>
+            <span class="cl-skeleton-block cl-skeleton-age"></span>
+          </span>
+        </span>
+        <span class="cl-skeleton-block cl-skeleton-action"></span>`;
+      container.appendChild(row);
+    }
+    requestAnimationFrame(syncCleanerScrollHint);
+    return;
+  }
+  container.removeAttribute('role');
+  container.removeAttribute('aria-live');
+  container.removeAttribute('aria-busy');
+  container.removeAttribute('aria-label');
+  const members   = cleanerFilteredMembers();
+  const selectedIds = new Set(cleanersState.selected.map(s => s.memberId));
+
+  container.replaceChildren();
+
+  if (!members.length) {
+    const div = document.createElement('div');
+    div.className = 'cl-empty';
+    if (cleanersState.currentView === 'applicable') {
+      div.innerHTML = '<span class="material-symbols-rounded">search_off</span>No applicable members match this search.';
+    } else if (cleanersState.currentView === 'not_applicable') {
+      div.innerHTML = '<span class="material-symbols-rounded">check_circle</span>No members currently marked as Not Applicable.';
+    } else {
+      div.innerHTML = '<span class="material-symbols-rounded">search_off</span>No members match this search.';
+    }
+    container.appendChild(div);
+    requestAnimationFrame(syncCleanerScrollHint);
+    return;
+  }
+
+  // If in 'all' view, group into Applicable and Not Applicable with a collapsible divider
+  if (cleanersState.currentView === 'all') {
+    const appMembers = members.filter(m => isMemberApplicable(m));
+    const naMembers  = members.filter(m => isMemberNa(m));
+
+    if (appMembers.length) {
+      appMembers.forEach(m => container.appendChild(createMemberItemEl(m, false, selectedIds)));
+    }
+
+    if (naMembers.length) {
+      const divider = document.createElement('div');
+      divider.className = 'cl-na-divider';
+      divider.title = 'Click to toggle Not Applicable section';
+
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-rounded';
+      icon.textContent = cleanersState.naExpanded ? 'expand_more' : 'chevron_right';
+
+      const text = document.createElement('span');
+      text.textContent = 'Not Applicable to Assign';
+
+      const badge = document.createElement('span');
+      badge.className = 'cl-na-count-badge';
+      badge.textContent = naMembers.length;
+
+      const sub = document.createElement('span');
+      sub.style.cssText = 'font-size:8.5px;color:#b45309;font-weight:600;margin-left:4px;';
+      sub.textContent = '(Exempt / Inactive)';
+
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'cl-na-manage-btn';
+      resetBtn.type = 'button';
+      resetBtn.innerHTML = '<span class="material-symbols-rounded" style="font-size:12px;">restart_alt</span>Reset Defaults';
+      resetBtn.addEventListener('click', (e) => { e.stopPropagation(); resetEligibilityDefaults(); });
+
+      divider.append(icon, text, badge, sub, resetBtn);
+      divider.addEventListener('click', () => {
+        cleanersState.naExpanded = !cleanersState.naExpanded;
+        renderCleanerList();
+      });
+      container.appendChild(divider);
+
+      if (cleanersState.naExpanded) {
+        naMembers.forEach(m => container.appendChild(createMemberItemEl(m, true, selectedIds)));
+      }
+    }
+    requestAnimationFrame(syncCleanerScrollHint);
+    return;
+  }
+
+  // If 'not_applicable' view, show top helper banner with Reset Defaults
+  if (cleanersState.currentView === 'not_applicable') {
+    const banner = document.createElement('div');
+    banner.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fef9ec;border-bottom:1px solid #fde68a;font-size:10px;color:#92400e;gap:8px;';
+    banner.innerHTML = '<div><strong style="font-weight:750;">Not Applicable:</strong> Excluded from cleaning duty. Click <em>Applicable</em> on any member to make eligible.</div>';
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'cl-na-manage-btn';
+    resetBtn.type = 'button';
+    resetBtn.innerHTML = '<span class="material-symbols-rounded" style="font-size:12px;">restart_alt</span>Reset Defaults';
+    resetBtn.addEventListener('click', resetEligibilityDefaults);
+    banner.appendChild(resetBtn);
+    container.appendChild(banner);
+  }
+
+  members.forEach(m => {
+    container.appendChild(createMemberItemEl(m, isMemberNa(m), selectedIds));
+  });
+  requestAnimationFrame(syncCleanerScrollHint);
 }
 
 /* ── Toggle selection ── */
 function toggleCleanerSelection(member) {
   const idx = cleanersState.selected.findIndex(s => s.memberId === member.memberId);
-  const target = parseInt(document.getElementById('cl-target-count').value, 10) || 9;
   if (idx >= 0) {
     cleanersState.selected.splice(idx, 1);
   } else {
-    if (cleanersState.selected.length >= target + 3) {
-      showToast(`Roster already has ${cleanersState.selected.length} cleaners. Remove one first or increase the target.`, 'error'); return;
-    }
     cleanersState.selected.push({ memberId: member.memberId, memberName: member.name });
   }
   renderCleanerList();
   renderCleanerRoster();
-  updateSlotBar();
 }
 
 /* ── Right panel roster ── */
@@ -486,11 +1385,8 @@ function renderCleanerRoster() {
   const list    = document.getElementById('cl-roster-list');
   const caption = document.getElementById('cl-roster-caption');
   const n       = cleanersState.selected.length;
-  const target  = parseInt(document.getElementById('cl-target-count').value, 10) || 9;
   caption.textContent = n === 0 ? 'No cleaners selected yet.'
-    : n < target ? `${n} selected — need ${target - n} more.`
-    : n === target ? `✓ ${n} cleaners — roster full!`
-    : `${n} selected (${n - target} over target)`;
+    : `${n} cleaner${n === 1 ? '' : 's'} selected.`;
 
   list.replaceChildren();
   if (!n) {
@@ -508,67 +1404,424 @@ function renderCleanerRoster() {
     rm.innerHTML = '<span class="material-symbols-rounded" style="font-size:15px;">close</span>';
     rm.addEventListener('click', () => {
       cleanersState.selected = cleanersState.selected.filter(x => x.memberId !== s.memberId);
-      renderCleanerList(); renderCleanerRoster(); updateSlotBar();
+      renderCleanerList(); renderCleanerRoster();
     });
     item.append(num, body, rm); list.appendChild(item);
   });
 }
 
-/* ── Slot progress bar ── */
-function updateSlotBar() {
-  const n      = cleanersState.selected.length;
-  const target = parseInt(document.getElementById('cl-target-count').value, 10) || 9;
-  const pct    = Math.min(100, Math.round((n / target) * 100));
-  const fill   = document.getElementById('cl-slot-fill');
-  const bar    = document.getElementById('cl-progress-bar');
-  fill.textContent = `${n} / ${target}`;
-  fill.className  = 'cl-slot-fill ' + (n > target ? 'over' : n === target ? 'full' : 'under');
-  bar.style.width = pct + '%';
-  bar.className   = 'cl-progress-bar ' + (n > target ? 'over' : n === target ? 'full' : '');
+function getCleanerMaterialDraft() {
+  return cleanersState.materialDraft.map(assignment => ({ ...assignment }));
 }
 
-/* ── History table ── */
-function renderCleanerHistory(data) {
-  const tbody = document.getElementById('cl-history-body');
-  tbody.replaceChildren();
-  if (!data.length) {
-    const tr = document.createElement('tr'); const td = document.createElement('td');
-    td.colSpan = 6; td.className = 'cl-empty';
-    td.innerHTML = '<span class="material-symbols-rounded">history</span>No assignment history found.';
-    tr.appendChild(td); tbody.appendChild(tr); return;
+function cleanerMaterialDraftChanged() {
+  const current = getCleanerMaterialDraft().map(({ memberId, material, commitDate, bringDate }) =>
+    [memberId, material, commitDate, bringDate]);
+  const baseline = cleanersState.materialBaseline.map(({ memberId, material, commitDate, bringDate }) =>
+    [memberId, material, commitDate, bringDate]);
+  return JSON.stringify(current) !== JSON.stringify(baseline);
+}
+
+function renderCleanerMaterialMemberResults(query) {
+  const results = document.getElementById('cl-material-member-results');
+  results.replaceChildren();
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    const hint = document.createElement('div');
+    hint.className = 'cl-material-search-hint';
+    hint.textContent = 'Type a member name or ID to search.';
+    results.appendChild(hint);
+    return;
   }
-  // Sort descending (newest first)
-  const sorted = [...data].sort((a, b) => b.eventDate.localeCompare(a.eventDate));
-  sorted.forEach((group, i) => {
-    const tr  = document.createElement('tr');
-    const num = document.createElement('td'); num.textContent = sorted.length - i; num.style.color = 'var(--muted)';
-    const dateCell  = document.createElement('td');
-    dateCell.innerHTML = `<div class="cl-history-date">${formatDisplayDate(group.eventDate)}</div>
-      <div class="cl-history-label">${escapeHtml(group.eventLabel)}</div>`;
-    const eventCell = document.createElement('td');
-    const eventBadge = document.createElement('span');
-    eventBadge.className = 'badge badge-blue'; eventBadge.textContent = group.eventLabel;
-    eventCell.appendChild(eventBadge);
-    const namesCell = document.createElement('td'); namesCell.className = 'cl-history-names';
-    group.members.forEach(m => {
-      const b = document.createElement('span'); b.className = 'cl-history-badge';
-      b.textContent = m.memberName || m.memberId; namesCell.appendChild(b);
+
+  const matches = cleanersState.allMembers
+    .filter(member => `${member.name || ''} ${member.memberId || ''}`.toLowerCase().includes(normalizedQuery))
+    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'cl-material-search-hint';
+    empty.textContent = 'No members match that search.';
+    results.appendChild(empty);
+    return;
+  }
+  matches.forEach(member => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.textContent = `${member.name || 'Unnamed member'} · ${member.memberId || ''}`;
+    option.addEventListener('click', () => {
+      cleanersState.materialModalMember = member;
+      document.getElementById('cl-material-member-search').value = '';
+      renderCleanerMaterialSelectedMember();
+      renderCleanerMaterialMemberResults('');
     });
-    const countCell = document.createElement('td');
-    countCell.innerHTML = `<strong>${group.members.length}</strong>`;
-    const actCell = document.createElement('td');
-    // Load into editor button
-    const loadBtn = document.createElement('button'); loadBtn.className = 'cl-btn'; loadBtn.type = 'button'; loadBtn.style.padding = '2px 8px'; loadBtn.style.minHeight = '26px'; loadBtn.style.fontSize = '9px';
-    loadBtn.innerHTML = '<span class="material-symbols-rounded" style="font-size:13px">edit</span>Edit';
-    loadBtn.addEventListener('click', () => loadHistoryIntoEditor(group));
-    const delBtn = document.createElement('button'); delBtn.className = 'cl-btn cl-btn-danger'; delBtn.type = 'button'; delBtn.style.padding = '2px 8px'; delBtn.style.minHeight = '26px'; delBtn.style.fontSize = '9px';
-    delBtn.innerHTML = '<span class="material-symbols-rounded" style="font-size:13px">delete</span>';
-    delBtn.addEventListener('click', () => deleteHistoryEvent(group));
-    actCell.style.display = 'flex'; actCell.style.gap = '4px';
-    actCell.append(loadBtn, delBtn);
-    tr.append(num, dateCell, eventCell, namesCell, countCell, actCell);
-    tbody.appendChild(tr);
+    results.appendChild(option);
   });
+}
+
+function renderCleanerMaterialSelectedMember() {
+  const selected = document.getElementById('cl-material-selected-member');
+  const member = cleanersState.materialModalMember;
+  selected.hidden = !member;
+  selected.textContent = member ? `Selected: ${member.name || 'Unnamed member'} · ${member.memberId || ''}` : '';
+}
+
+function openCleanerMaterialDialog(index) {
+  const monthInput = document.getElementById('cl-material-month');
+  if (!monthInput.value) monthInput.value = cleanerToday().slice(0, 7);
+  const month = monthInput.value;
+  const assignment = Number.isInteger(index) ? cleanersState.materialDraft[index] : null;
+  cleanersState.materialEditingIndex = Number.isInteger(index) ? index : null;
+  cleanersState.materialModalMember = assignment
+    ? cleanersState.allMembers.find(member => String(member.memberId) === String(assignment.memberId)) ||
+      { memberId: assignment.memberId, name: assignment.memberName }
+    : null;
+  const today = cleanerToday();
+  const defaultBringDate = month === today.slice(0, 7) ? today : `${month}-01`;
+  const defaultCommitDate = month < today.slice(0, 7) ? `${month}-01` : today;
+  document.getElementById('cl-material-dialog-title').textContent =
+    assignment ? `Edit ${assignment.memberName || 'material assignment'}` : 'Add material assignment';
+  document.getElementById('cl-material-name').value = assignment ? assignment.material : '';
+  document.getElementById('cl-material-commit-date').value = assignment?.commitDate || defaultCommitDate;
+  document.getElementById('cl-material-bring-date').value = assignment?.bringDate || defaultBringDate;
+  document.getElementById('cl-material-member-search').value = '';
+  renderCleanerMaterialSelectedMember();
+  renderCleanerMaterialMemberResults('');
+  document.getElementById('cl-material-entry-save').textContent = assignment ? 'Update Entry' : 'Add to Month';
+  document.getElementById('cl-material-dialog').showModal();
+  document.getElementById('cl-material-member-search').focus();
+}
+
+function saveCleanerMaterialDraftEntry(event) {
+  event.preventDefault();
+  const member = cleanersState.materialModalMember;
+  const material = document.getElementById('cl-material-name').value.trim();
+  const commitDate = document.getElementById('cl-material-commit-date').value;
+  const bringDate = document.getElementById('cl-material-bring-date').value;
+  const month = document.getElementById('cl-material-month').value;
+  if (!member) {
+    showToast('Search for and select a member.', 'error');
+    return;
+  }
+  if (!member.memberId || !member.name) {
+    showToast('The selected member needs a name and member ID.', 'error');
+    return;
+  }
+  if (!material || !commitDate || !bringDate) {
+    showToast('Enter the material and both dates.', 'error');
+    return;
+  }
+  if (!month || bringDate.slice(0, 7) !== month) {
+    showToast('The planned bring date must be in the selected month.', 'error');
+    return;
+  }
+  if (commitDate > bringDate) {
+    showToast('The commitment date must be on or before the planned bring date.', 'error');
+    return;
+  }
+
+  const assignment = {
+    month,
+    memberId: String(member.memberId || ''),
+    memberName: String(member.name || ''),
+    material,
+    commitDate,
+    bringDate
+  };
+  const editingIndex = cleanersState.materialEditingIndex;
+  const duplicate = cleanersState.materialDraft.some((entry, index) =>
+    index !== editingIndex &&
+    String(entry.memberId).toLowerCase() === assignment.memberId.toLowerCase() &&
+    entry.material.toLowerCase() === assignment.material.toLowerCase()
+  );
+  if (duplicate) {
+    showToast('That member already has this material assigned for the selected month.', 'error');
+    return;
+  }
+  if (editingIndex === null) cleanersState.materialDraft.push(assignment);
+  else cleanersState.materialDraft[editingIndex] = assignment;
+  document.getElementById('cl-material-dialog').close();
+  renderCleanerMaterialRowsFromDraft();
+  showToast('Entry added to the month. Select Save Month to keep it.', 'info');
+}
+
+function renderCleanerMaterialRows() {
+  const month = document.getElementById('cl-material-month').value;
+  const container = document.getElementById('cl-material-rows');
+  container.replaceChildren();
+  const assignments = cleanersState.materialAssignments.filter(item => item.month === month);
+  cleanersState.materialDraft = assignments.map(assignment => ({ ...assignment }));
+  cleanersState.materialEditingMonth = month;
+  cleanersState.materialBaseline = assignments.map(assignment => ({ ...assignment }));
+  if (!assignments.length) {
+    const empty = document.createElement('div');
+    empty.className = 'cl-material-empty';
+    empty.textContent = `No members or materials assigned for ${month}. Add a row to begin.`;
+    container.appendChild(empty);
+    return;
+  }
+  renderCleanerMaterialRowsFromDraft();
+}
+
+function renderCleanerMaterialRowsFromDraft() {
+  const container = document.getElementById('cl-material-rows');
+  container.replaceChildren();
+  if (!cleanersState.materialDraft.length) {
+    const empty = document.createElement('div');
+    empty.className = 'cl-material-empty';
+    empty.textContent = `No members or materials assigned for ${cleanersState.materialEditingMonth}. Add an assignment to begin.`;
+    container.appendChild(empty);
+    return;
+  }
+  cleanersState.materialDraft.forEach((assignment, index) => {
+    const row = document.createElement('div');
+    row.className = 'cl-material-row';
+    const details = document.createElement('div');
+    details.className = 'cl-material-details';
+    const name = document.createElement('strong');
+    name.textContent = assignment.memberName || 'Unnamed member';
+    const material = document.createElement('span');
+    material.textContent = assignment.material;
+    const dates = document.createElement('small');
+    dates.textContent = `Committed ${assignment.commitDate ? formatDisplayDate(assignment.commitDate) : 'date not set'} · Bringing ${assignment.bringDate ? formatDisplayDate(assignment.bringDate) : 'date not set'}`;
+    details.append(name, material, dates);
+
+    const edit = document.createElement('button');
+    edit.className = 'cl-material-edit';
+    edit.type = 'button';
+    edit.setAttribute('aria-label', `Edit ${assignment.memberName || 'member'} material assignment`);
+    edit.innerHTML = '<span class="material-symbols-rounded">edit</span>';
+    edit.addEventListener('click', () => openCleanerMaterialDialog(index));
+
+    const remove = document.createElement('button');
+    remove.className = 'cl-material-remove';
+    remove.type = 'button';
+    remove.setAttribute('aria-label', `Remove ${assignment.material} for ${assignment.memberName || 'member'}`);
+    remove.innerHTML = '<span class="material-symbols-rounded">close</span>';
+    remove.addEventListener('click', () => {
+      cleanersState.materialDraft.splice(index, 1);
+      renderCleanerMaterialRowsFromDraft();
+    });
+    row.append(details, edit, remove);
+    container.appendChild(row);
+  });
+}
+
+async function saveCleanerMaterialMonth() {
+  if (!await window.attendanceUnlock('operations')) return;
+  const month = document.getElementById('cl-material-month').value;
+  const draft = getCleanerMaterialDraft();
+  if (!month) {
+    showToast('Choose a month first.', 'error');
+    return;
+  }
+  if (draft.some(row => !row.memberId || !row.memberName || !row.material || !row.commitDate || !row.bringDate)) {
+    showToast('Each assignment needs a member, material, commitment date, and planned bring date.', 'error');
+    return;
+  }
+  if (draft.some(row => row.bringDate.slice(0, 7) !== month)) {
+    showToast('Each planned bring date must be in the selected month.', 'error');
+    return;
+  }
+  if (draft.some(row => row.commitDate > row.bringDate)) {
+    showToast('Commitment dates must be on or before their planned bring dates.', 'error');
+    return;
+  }
+  if (!draft.length && !cleanersState.materialBaseline.length) {
+    showToast('Add at least one member and material for this month.', 'error');
+    return;
+  }
+  if (!draft.length && !await window.appConfirm(
+    `Remove all cleaning material assignments for ${month}?`, 'Clear monthly materials'
+  )) return;
+
+  const duplicateKeys = new Set();
+  for (const assignment of draft) {
+    const key = JSON.stringify([assignment.memberId.toLowerCase(), assignment.material.toLowerCase()]);
+    if (duplicateKeys.has(key)) {
+      showToast('The same member and material are listed more than once.', 'error');
+      return;
+    }
+    duplicateKeys.add(key);
+  }
+
+  const button = document.getElementById('cl-material-save');
+  try {
+    let result;
+    await window.runButtonAction(button, async () => {
+      result = await apiCall('saveCleanerMaterialAssignments', { month, assignments: draft });
+    }, 'Saving…');
+    showToast(result.message, 'success');
+    try {
+      cleanersState.materialAssignments = await apiCall('getCleanerMaterialAssignments');
+      renderCleanerMaterialRows();
+    } catch (error) {
+      showToast(`Saved, but monthly materials could not be refreshed: ${error.message || error}`, 'error');
+    }
+  } catch (error) {
+    showToast(error.message || 'Unable to save monthly materials.', 'error');
+  }
+}
+
+async function switchCleanerCategory(category) {
+  const materialsView = document.getElementById('cl-materials-view');
+  if (!materialsView.hidden && category !== 'materials' && cleanerMaterialDraftChanged() &&
+      !await window.appConfirm('Discard unsaved monthly material changes?', 'Unsaved materials')) return;
+
+  const showMaterials = category === 'materials';
+  document.getElementById('cl-cleaning-view').hidden = showMaterials;
+  materialsView.hidden = !showMaterials;
+  document.getElementById('cl-tab-cleaning').classList.toggle('active', !showMaterials);
+  document.getElementById('cl-tab-cleaning').setAttribute('aria-selected', String(!showMaterials));
+  document.getElementById('cl-tab-materials').classList.toggle('active', showMaterials);
+  document.getElementById('cl-tab-materials').setAttribute('aria-selected', String(showMaterials));
+}
+
+/* ── Cleaner assignment history cards ── */
+let cleanerMemberBeingEdited = null;
+
+function cleanerHistoryMemberKey(member) {
+  const memberId = String(member.memberId || '').trim();
+  return memberId
+    ? `id:${memberId}`
+    : `name:${String(member.memberName || '').trim().toUpperCase()}`;
+}
+
+function createCleanerHistoryActions(group) {
+  const actions = document.createElement('div');
+  actions.className = 'cl-history-actions';
+
+  const editButton = document.createElement('button');
+  editButton.className = 'cl-btn';
+  editButton.type = 'button';
+  editButton.setAttribute('aria-label', `Edit ${group.eventLabel || 'cleaner assignment'} on ${formatDisplayDate(group.eventDate)}`);
+  editButton.innerHTML = '<span class="material-symbols-rounded" style="font-size:13px">edit</span>Edit';
+  editButton.addEventListener('click', () => loadHistoryIntoEditor(group));
+
+  const deleteButton = document.createElement('button');
+  deleteButton.className = 'cl-btn cl-btn-danger';
+  deleteButton.type = 'button';
+  deleteButton.setAttribute('aria-label', `Delete ${group.eventLabel || 'cleaner assignment'} on ${formatDisplayDate(group.eventDate)}`);
+  deleteButton.innerHTML = '<span class="material-symbols-rounded" style="font-size:13px">delete</span>Delete';
+  deleteButton.addEventListener('click', () => deleteHistoryEvent(group, deleteButton));
+
+  actions.append(editButton, deleteButton);
+  return actions;
+}
+
+function createCleanerHistoryEvent(group, latestMemberKeys) {
+  const event = document.createElement('article');
+  event.className = 'cl-history-event';
+
+  const heading = document.createElement('div');
+  heading.className = 'cl-history-event-heading';
+  const info = document.createElement('div');
+  info.className = 'cl-history-event-info';
+
+  const date = document.createElement('span');
+  date.className = 'cl-history-date';
+  date.textContent = formatDisplayDate(group.eventDate);
+
+  const label = document.createElement('span');
+  label.className = 'cl-history-label';
+  label.textContent = group.eventLabel || 'Cleaner assignment';
+
+  info.append(date, label);
+  heading.append(info, createCleanerHistoryActions(group));
+
+  const memberList = document.createElement('div');
+  memberList.className = 'cl-history-member-list';
+  group.members.forEach(member => {
+    const chip = document.createElement('div');
+    chip.className = 'cl-history-chip';
+    if (latestMemberKeys.has(cleanerHistoryMemberKey(member))) {
+      chip.classList.add('is-latest-assignee');
+    }
+
+    const name = document.createElement('span');
+    name.className = 'cl-history-chip-name';
+    name.textContent = member.memberName || '—';
+    chip.appendChild(name);
+
+    if (member.bringTask) {
+      const task = document.createElement('span');
+      task.className = 'cl-history-chip-task';
+      task.textContent = `Bring: ${member.bringTask}`;
+      task.title = `Need to bring: ${member.bringTask}`;
+      chip.appendChild(task);
+    }
+
+    const editButton = document.createElement('button');
+    editButton.className = 'cl-btn cl-history-member-edit';
+    editButton.type = 'button';
+    editButton.setAttribute('aria-label', `Edit bring note for ${member.memberName || 'cleaner'}`);
+    editButton.title = 'Edit Need to bring';
+    editButton.innerHTML = '<span class="material-symbols-rounded">edit</span>';
+    editButton.addEventListener('click', () => openCleanerMemberEditor(member));
+    chip.appendChild(editButton);
+    memberList.appendChild(chip);
+  });
+
+  event.append(heading, memberList);
+  return event;
+}
+
+function renderCleanerHistory(data) {
+  const latestBody = document.getElementById('cl-latest-cleaners-body');
+  const historyBody = document.getElementById('cl-history-body');
+  latestBody.replaceChildren();
+  historyBody.replaceChildren();
+
+  if (!data.length) {
+    const emptyLatest = document.createElement('div');
+    emptyLatest.className = 'cl-empty';
+    emptyLatest.textContent = 'No cleaner assignments have been recorded yet.';
+    latestBody.appendChild(emptyLatest);
+    const emptyHistory = document.createElement('div');
+    emptyHistory.className = 'cl-empty';
+    emptyHistory.textContent = 'Cleaner history will appear here.';
+    historyBody.appendChild(emptyHistory);
+    return;
+  }
+
+  const sorted = [...data].sort((a, b) => String(b.eventDate || '').localeCompare(String(a.eventDate || '')));
+  const latest = sorted[0];
+  const latestMemberKeys = new Set(latest.members.map(cleanerHistoryMemberKey));
+  latestBody.appendChild(createCleanerHistoryEvent(latest, latestMemberKeys));
+
+  const previousAssignments = sorted.slice(1);
+  if (!previousAssignments.length) {
+    const emptyHistory = document.createElement('div');
+    emptyHistory.className = 'cl-empty';
+    emptyHistory.textContent = 'There are no earlier cleaner assignments yet.';
+    historyBody.appendChild(emptyHistory);
+    return;
+  }
+
+  previousAssignments.forEach(group => {
+    historyBody.appendChild(createCleanerHistoryEvent(group, latestMemberKeys));
+  });
+}
+
+function openCleanerMemberEditor(member) {
+  if (!member.assignmentId) {
+    showToast('This cleaner row cannot be edited because it has no assignment ID.', 'error');
+    return;
+  }
+  cleanerMemberBeingEdited = member;
+  document.getElementById('cl-member-edit-title').textContent = `Edit ${member.memberName || 'cleaner'}`;
+  document.getElementById('cl-member-bring-task').value = member.bringTask || '';
+  document.getElementById('cl-member-edit-dialog').showModal();
+}
+
+function cleanerToday() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Manila',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const value = type => parts.find(part => part.type === type).value;
+  return `${value('year')}-${value('month')}-${value('day')}`;
 }
 
 function formatDisplayDate(iso) {
@@ -581,16 +1834,21 @@ function formatDisplayDate(iso) {
 function loadHistoryIntoEditor(group) {
   document.getElementById('cl-event-date').value  = group.eventDate;
   document.getElementById('cl-event-label').value = group.eventLabel;
-  cleanersState.selected = group.members.map(m => ({ memberId: m.memberId, memberName: m.memberName }));
-  renderCleanerList(); renderCleanerRoster(); updateSlotBar();
+  cleanersState.selected = group.members.map(m => ({
+    memberId: m.memberId,
+    memberName: m.memberName,
+    attendanceStatus: ['present', 'absent', 'excused'].includes(m.attendanceStatus) ? m.attendanceStatus : 'present',
+    bringTask: m.bringTask || ''
+  }));
+  renderCleanerList(); renderCleanerRoster();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`Loaded ${group.members.length} cleaners from ${formatDisplayDate(group.eventDate)}.`, 'success');
 }
 
 /* ── Delete a history event ── */
-async function deleteHistoryEvent(group) {
-  if (!confirm(`Delete all cleaners for ${formatDisplayDate(group.eventDate)} — ${group.eventLabel}?`)) return;
-  const btn = document.getElementById('cl-delete-btn');
+async function deleteHistoryEvent(group, btn) {
+  if (!await window.attendanceUnlock('operations')) return;
+  if (!await window.appConfirm(`Delete all cleaners for ${formatDisplayDate(group.eventDate)} — ${group.eventLabel}?`, 'Delete cleaner history')) return;
   await window.runButtonAction(btn, async () => {
     const result = await apiCall('deleteCleanerAssignment', group.eventDate, group.eventLabel);
     showToast(result.message, 'success');
@@ -601,118 +1859,221 @@ async function deleteHistoryEvent(group) {
 
 /* ── Refresh history from backend ── */
 async function refreshCleanerHistory() {
-  const from = document.getElementById('cl-hist-from').value || '';
-  const to   = document.getElementById('cl-hist-to').value   || '';
-  cleanersState.historyData = await apiCall('getCleanersPrintView', from, to);
+  cleanersState.historyData = await apiCall('getCleanersPrintView', '', '');
   renderCleanerHistory(cleanersState.historyData);
   document.getElementById('cleaners-page-caption').textContent =
     `${cleanersState.historyData.length} event${cleanersState.historyData.length !== 1 ? 's' : ''} recorded`;
+}
+
+async function saveCleanerMemberDetails(member, bringTask, button) {
+  if (!await window.attendanceUnlock('operations')) return false;
+  try {
+    await window.runButtonAction(button, async () => {
+      const result = await apiCall('updateCleanerAttendance', {
+        assignmentId: member.assignmentId,
+        attendanceStatus: ['present', 'absent', 'excused'].includes(member.attendanceStatus)
+          ? member.attendanceStatus : 'present',
+        bringTask
+      });
+      member.attendanceStatus = ['present', 'absent', 'excused'].includes(member.attendanceStatus)
+        ? member.attendanceStatus : 'present';
+      member.bringTask = bringTask;
+      showToast(result.message, 'success');
+      try {
+        await refreshCleanerHistory();
+      } catch (error) {
+        showToast(`Saved, but the history could not be refreshed: ${error.message || error}`, 'error');
+      }
+    }, 'Saving…');
+    return true;
+  } catch (error) {
+    showToast(error.message || 'Unable to save cleaner details.', 'error');
+    return false;
+  }
 }
 
 /* ── Refresh member scores ── */
 async function refreshMemberScores() {
   cleanersState.assignments   = await apiCall('getCleanerAssignments');
   cleanersState.memberScores  = buildMemberScores(cleanersState.assignments);
+  updateViewTabCounts();
   renderCleanerList();
 }
 
 /* ── Save assignment ── */
 async function saveCleanerAssignmentFromUI() {
+  if (!await window.attendanceUnlock('operations')) return;
   const eventDate  = document.getElementById('cl-event-date').value;
   const eventLabel = document.getElementById('cl-event-label').value.trim() || 'Thanksgiving';
   if (!eventDate)  { showToast('Please set the event date first.', 'error'); return; }
+  if (eventDate > cleanerToday()) { showToast('Save cleaner assignments on the cleaning date; future dates are not allowed.', 'error'); return; }
   if (!cleanersState.selected.length) { showToast('Select at least one cleaner.', 'error'); return; }
   const btn = document.getElementById('cl-save-btn');
-  await window.runButtonAction(btn, async () => {
+  const assignees = cleanersState.selected.map(member => ({
+    memberId: member.memberId,
+    memberName: member.memberName,
+    attendanceStatus: ['present', 'absent', 'excused'].includes(member.attendanceStatus)
+      ? member.attendanceStatus : 'present',
+    bringTask: member.bringTask || ''
+  }));
+  const originalContent = btn.innerHTML;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.innerHTML = '<span class="cl-save-spinner" aria-hidden="true"></span>Saving assignment…';
+  try {
     const result = await apiCall('saveCleanerAssignment', {
-      eventDate, eventLabel, assignees: cleanersState.selected
+      eventDate, eventLabel, assignees: assignees
     });
+    const savedIds = new Set(assignees.map(member => member.memberId));
+    cleanersState.selected = cleanersState.selected.filter(member => !savedIds.has(member.memberId));
+    renderCleanerList();
+    renderCleanerRoster();
     showToast(result.message, 'success');
-    await refreshCleanerHistory();
-    await refreshMemberScores();
-  }, 'Saving…');
-}
-
-/* ── Print / Export ── */
-function printCleanerHistory() {
-  const data   = cleanersState.historyData;
-  if (!data.length) { showToast('No history to print.', 'error'); return; }
-  const sorted = [...data].sort((a, b) => a.eventDate.localeCompare(b.eventDate));
-  // Group by month
-  const months = {};
-  sorted.forEach(g => {
-    const monthKey = g.eventDate.slice(0, 7);
-    if (!months[monthKey]) months[monthKey] = [];
-    months[monthKey].push(g);
-  });
-  let html = `<!DOCTYPE html><html><head><meta charset="utf-8">
-  <title>Cleaner Assignments</title>
-  <style>
-    body { font-family: "Segoe UI", sans-serif; font-size: 11px; color: #111; margin: 24px; }
-    h1   { font-size: 17px; margin-bottom: 4px; }
-    h2   { font-size: 13px; margin: 20px 0 8px; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 4px; }
-    h3   { font-size: 11px; margin: 12px 0 4px; font-weight: 700; }
-    table { border-collapse: collapse; width: 100%; margin-bottom: 8px; }
-    th,td { border: 1px solid #d1d5db; padding: 5px 8px; text-align: left; }
-    th { background: #f3f4f6; font-weight: 700; }
-    @media print { body { margin: 8px; } h2 { page-break-before: auto; } }
-  </style></head><body>
-  <h1>Cleaners Assignment Record</h1>
-  <p>Clark Advent Youth Fellowship — Printed ${new Date().toLocaleDateString('en-PH',{dateStyle:'long'})}</p>`;
-  Object.entries(months).forEach(([monthKey, groups]) => {
-    const d = new Date(monthKey + '-01');
-    const monthLabel = d.toLocaleDateString('en-PH', { year:'numeric', month:'long' });
-    html += `<h2>${monthLabel}</h2>`;
-    groups.forEach(g => {
-      html += `<h3>${formatDisplayDate(g.eventDate)}${g.eventLabel && g.eventLabel !== 'Thanksgiving' ? ` — ${g.eventLabel}` : ''}</h3>
-      <table><thead><tr><th>No.</th><th>Member ID</th><th>Full Name</th></tr></thead><tbody>`;
-      g.members.forEach((m, i) => {
-        html += `<tr><td>${i+1}</td><td>${escapeHtml(m.memberId)}</td><td>${escapeHtml(m.memberName)}</td></tr>`;
-      });
-      html += `</tbody></table>`;
-    });
-  });
-  html += '</body></html>';
-  const win = window.open('', '_blank');
-  win.document.write(html); win.document.close(); win.focus(); win.print();
+    try {
+      await refreshCleanerHistory();
+      await refreshMemberScores();
+    } catch (refreshError) {
+      showToast(`Assignment saved, but the history could not be refreshed: ${refreshError.message || refreshError}`, 'error');
+    }
+  } catch (error) {
+    showToast(error.message || 'Unable to save cleaner assignment.', 'error');
+  } finally {
+    btn.innerHTML = originalContent;
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+  }
 }
 
 /* ── Main load function (called by navigateTo) ── */
 async function loadCleanersPage() {
   if (state.page !== 'Cleaners') return;
+  cleanersState.loading = true;
+  renderCleanerList();
   try {
-    // Set default date to next Saturday
-    const today = new Date();
-    const daysToSat = (6 - today.getDay() + 7) % 7 || 7;
-    const nextSat = new Date(today); nextSat.setDate(today.getDate() + daysToSat);
-    document.getElementById('cl-event-date').value = nextSat.toISOString().slice(0, 10);
+    const cleaningDate = document.getElementById('cl-event-date');
+    const today = cleanerToday();
+    cleaningDate.value = today;
+    cleaningDate.max = today;
 
-    // Default history range: 6 months back
-    const sixMonthsAgo = new Date(); sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-    document.getElementById('cl-hist-from').value = sixMonthsAgo.toISOString().slice(0,10);
-    document.getElementById('cl-hist-to').value   = '';
-
-    // Load data
-    [cleanersState.allMembers, cleanersState.assignments] = await Promise.all([
+    // Load all members, cleaner assignments, and eligibility overrides
+    const [allMembers, assignments, config, materialAssignments] = await Promise.all([
       apiCall('getAllMembers'),
       apiCall('getCleanerAssignments'),
+      apiCall('getCleanerEligibilityConfig').catch(() => null),
+      apiCall('getCleanerMaterialAssignments')
     ]);
+
+    cleanersState.allMembers  = allMembers || [];
+    cleanersState.assignments = assignments || [];
+    cleanersState.materialAssignments = materialAssignments || [];
+
+    if (config) {
+      if (Array.isArray(config.naMembers)) {
+        cleanersState.naMembers = new Set(config.naMembers);
+        localStorage.setItem('cl_na_members', JSON.stringify(config.naMembers));
+      }
+      if (Array.isArray(config.applicableMembers)) {
+        cleanersState.explicitApplicable = new Set(config.applicableMembers);
+        localStorage.setItem('cl_applicable_members', JSON.stringify(config.applicableMembers));
+      }
+    }
+
     cleanersState.memberScores = buildMemberScores(cleanersState.assignments);
+    cleanersState.loading = false;
+    const materialMonth = document.getElementById('cl-material-month');
+    if (!materialMonth.value) materialMonth.value = cleanerToday().slice(0, 7);
+    renderCleanerMaterialRows();
+    updateViewTabCounts();
     renderCleanerList();
     renderCleanerRoster();
-    updateSlotBar();
 
-    cleanersState.historyData = await apiCall('getCleanersPrintView', sixMonthsAgo.toISOString().slice(0,10), '');
+    cleanersState.historyData = await apiCall('getCleanersPrintView', '', '');
     renderCleanerHistory(cleanersState.historyData);
+
+    const appCount = cleanersState.allMembers.filter(m => isMemberApplicable(m)).length;
+    const naCount  = cleanersState.allMembers.length - appCount;
     document.getElementById('cleaners-page-caption').textContent =
-      `${cleanersState.historyData.length} event${cleanersState.historyData.length !== 1 ? 's' : ''} recorded · ${cleanersState.allMembers.filter(m=>(m.membershipStatus||'').toLowerCase()==='active').length} active members`;
+      `${cleanersState.historyData.length} event${cleanersState.historyData.length !== 1 ? 's' : ''} recorded · ${cleanersState.allMembers.length} total members in database (${appCount} applicable · ${naCount} not applicable)`;
 
     state.loadedPages.Cleaners = true;
-  } catch (error) { showToast(error.message || 'Unable to load cleaners module.', 'error'); }
+  } catch (error) {
+    cleanersState.loading = false;
+    const container = document.getElementById('cl-member-list');
+    container.replaceChildren();
+    container.removeAttribute('role');
+    container.removeAttribute('aria-live');
+    container.removeAttribute('aria-busy');
+    container.removeAttribute('aria-label');
+    const message = document.createElement('div');
+    message.className = 'cl-empty';
+    message.textContent = 'Could not load cleaner members. Please open this page again.';
+    container.appendChild(message);
+    showToast(error.message || 'Unable to load cleaners module.', 'error');
+  }
 }
 
 /* ── Bind events ── */
 (function bindCleanersPage() {
+  const memberList = document.getElementById('cl-member-list');
+  memberList.addEventListener('scroll', syncCleanerScrollHint, { passive: true });
+  window.addEventListener('resize', syncCleanerScrollHint);
+
+  document.getElementById('cl-tab-cleaning').addEventListener('click', () => switchCleanerCategory('cleaning'));
+  document.getElementById('cl-tab-materials').addEventListener('click', () => switchCleanerCategory('materials'));
+  document.getElementById('cl-material-add').addEventListener('click', () => openCleanerMaterialDialog(null));
+  document.getElementById('cl-material-save').addEventListener('click', saveCleanerMaterialMonth);
+  const materialDialog = document.getElementById('cl-material-dialog');
+  document.getElementById('cl-material-cancel').addEventListener('click', () => materialDialog.close());
+  document.getElementById('cl-material-member-search').addEventListener('input', event => {
+    cleanersState.materialModalMember = null;
+    renderCleanerMaterialSelectedMember();
+    renderCleanerMaterialMemberResults(event.currentTarget.value);
+  });
+  document.getElementById('cl-material-dialog-form').addEventListener('submit', saveCleanerMaterialDraftEntry);
+  materialDialog.addEventListener('close', () => {
+    cleanersState.materialModalMember = null;
+    cleanersState.materialEditingIndex = null;
+  });
+  document.getElementById('cl-material-month').addEventListener('change', async event => {
+    const monthInput = event.currentTarget;
+    if (cleanerMaterialDraftChanged() &&
+        !await window.appConfirm('Discard unsaved monthly material changes?', 'Unsaved materials')) {
+      monthInput.value = cleanersState.materialEditingMonth;
+      return;
+    }
+    renderCleanerMaterialRows();
+  });
+
+  const memberEditDialog = document.getElementById('cl-member-edit-dialog');
+  document.getElementById('cl-member-edit-cancel').addEventListener('click', () => memberEditDialog.close());
+  document.getElementById('cl-member-edit-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!cleanerMemberBeingEdited) return;
+    const saveButton = document.getElementById('cl-member-edit-save');
+    const saved = await saveCleanerMemberDetails(
+      cleanerMemberBeingEdited,
+      document.getElementById('cl-member-bring-task').value.trim(),
+      saveButton
+    );
+    if (saved) memberEditDialog.close();
+  });
+  memberEditDialog.addEventListener('close', () => { cleanerMemberBeingEdited = null; });
+
+  // View tabs (Applicable vs Not Applicable vs All)
+  document.querySelectorAll('#cleaners-page .cl-view-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#cleaners-page .cl-view-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      cleanersState.currentView = tab.dataset.view;
+      updateViewTabCounts();
+      renderCleanerList();
+    });
+  });
+
   // Member search
   document.getElementById('cl-member-search').addEventListener('input', e => {
     cleanersState.filterQuery = e.target.value;
@@ -729,39 +2090,15 @@ async function loadCleanersPage() {
     });
   });
 
-  // Target count change → update progress bar
-  document.getElementById('cl-target-count').addEventListener('change', () => {
-    updateSlotBar(); renderCleanerRoster();
-  });
-
   // Save
   document.getElementById('cl-save-btn').addEventListener('click', saveCleanerAssignmentFromUI);
 
-  // Clear
-  document.getElementById('cl-clear-btn').addEventListener('click', () => {
-    if (cleanersState.selected.length && !confirm('Clear the selected roster?')) return;
-    cleanersState.selected = [];
-    renderCleanerList(); renderCleanerRoster(); updateSlotBar();
-  });
-
-  // Delete event (uses current date/label in form)
-  document.getElementById('cl-delete-btn').addEventListener('click', async () => {
-    const d = document.getElementById('cl-event-date').value;
-    const l = document.getElementById('cl-event-label').value.trim() || 'Thanksgiving';
-    if (!d) { showToast('Set event date first.', 'error'); return; }
-    if (!confirm(`Delete all cleaners for ${formatDisplayDate(d)} — ${l}?`)) return;
-    const btn = document.getElementById('cl-delete-btn');
-    await window.runButtonAction(btn, async () => {
-      const r = await apiCall('deleteCleanerAssignment', d, l);
-      showToast(r.message, 'success');
-      cleanersState.selected = [];
-      renderCleanerList(); renderCleanerRoster(); updateSlotBar();
-      await refreshCleanerHistory(); await refreshMemberScores();
-    }, 'Deleting…');
-  });
-
-  // History filter
-  document.getElementById('cl-hist-filter-btn').addEventListener('click', refreshCleanerHistory);
-  document.getElementById('cl-hist-print-btn').addEventListener('click', printCleanerHistory);
 })();
+
+['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+  window.addEventListener(eventName, event => {
+    if (event.detail?.role === 'secretary' && state.page === 'Cleaners') loadCleanersPage();
+  });
+});
+
 </script>

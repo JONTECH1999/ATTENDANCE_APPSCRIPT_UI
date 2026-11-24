@@ -1,0 +1,22 @@
+transaction_id,date,month,type,category,amount,description,created_at,created_by
+05e51fea-19be-4f0a-8a68-11ed5d5b5225,2026-10-31,2026-10,Expense,Other,100.00,candy,2026-11-04 13:03:36.77+00,aljonrisasalonzo@gmail.com
+08a58624-054e-4f14-bf0c-2cec5f295886,2026-10-28,2026-10,Expense,Other,100.00,HEART FLAGLETS,2026-11-04 12:56:28.279+00,aljonrisasalonzo@gmail.com
+0bca6d95-af3a-485a-bc0d-fc96b5de71b8,2026-11-19,2026-11,Income,Other Income,150.00,Medical Mission Youth Transport,2026-11-19 12:50:01.360767+00,Public visitor
+0c3f6f96-c8c5-453b-ae46-2d37ce7cbce8,2026-10-10,2026-10,Expense,Other,150.00,candy,2026-11-04 12:53:37.568+00,aljonrisasalonzo@gmail.com
+11d4b601-967e-4bec-a4c1-5261b514c615,2026-11-19,2026-11,Expense,Other,450.00,Medical Mission Materials,2026-11-19 12:49:31.274741+00,Public visitor
+1bd1a357-4896-40ce-9ca6-6ec6d4f68b74,2026-11-19,2026-11,Income,Other Income,1000.00,DSWD Volunteers refunds,2026-11-19 12:48:34.270083+00,Public visitor
+202e2ec5-b77d-4bc9-87e1-ca6e9d056c72,2026-11-14,2026-11,Income,Other Income,500.00,DSWD SHARE ( S. Agatha ),2026-11-15 06:04:17.325684+00,Public visitor
+22e67d4d-ddfc-4864-8cb0-228e91e44206,2026-11-07,2026-11,Expense,Other,150.00,Candy,2026-11-15 06:04:58.359793+00,Public visitor
+34e9fb77-c081-4c11-a597-db405bc92ded,2026-10-10,2026-10,Allocation,City Youth Fund,1080.00,Monthly City Youth Fund allocation — 2026-10,2026-11-04 13:00:47.628+00,aljonrisasalonzo@gmail.com
+47780c6d-d753-4c20-8843-d63d4c96f3c9,2026-11-19,2026-11,Expense,Other,300.00,Medical Mission Youth Transport ( Wrong input of 150 ),2026-11-19 12:55:11.735134+00,Public visitor
+50c1568f-87f1-48a7-abbd-c29c106b1e6b,2026-10-21,2026-10,Expense,Other,500.00,DSWD FOOD & TRANSPORT,2026-11-04 12:55:28.952+00,aljonrisasalonzo@gmail.com
+535c3a75-c4a8-4bec-a98e-efaaaade95dc,2026-10-10,2026-10,Expense,Other,200.00,candy,2026-11-04 12:52:34.874+00,aljonrisasalonzo@gmail.com
+642ef958-7858-45df-91cf-3962fc7c3801,2026-10-17,2026-10,Allocation,City Youth Fund,340.00,Monthly City Youth Fund allocation — 2026-10,2026-11-04 12:54:07.818+00,aljonrisasalonzo@gmail.com
+6dbd7f76-1943-437f-a579-68e88ad6cb43,2026-11-15,2026-11,Income,Other Income,150.00,DSWD SHARE ( S. Cristel ),2026-11-15 06:03:44.31464+00,Public visitor
+77852ba8-6410-498a-b059-91ab6ddeb808,2026-10-03,2026-10,Expense,Other,100.00,candy,2026-11-04 12:57:12.4+00,aljonrisasalonzo@gmail.com
+7e286602-8dbf-4577-a887-06f9870ba1b0,2026-10-03,2026-10,Allocation,City Youth Fund,300.00,Monthly City Youth Fund allocation — 2026-10,2026-11-04 13:01:38.747+00,aljonrisasalonzo@gmail.com
+929867f6-3711-4b51-83f5-3a78fb979152,2026-11-14,2026-11,Allocation,City Youth Fund,1000.00,,2026-11-15 06:04:34.793715+00,Public visitor
+9b787e9d-dec4-4ee9-b04e-97203eb84dab,2026-11-14,2026-11,Expense,Other,100.00,Candy,2026-11-15 06:05:32.679036+00,Public visitor
+b3a42656-4181-480e-aa7b-21173b3fa5de,2026-11-14,2026-11,Expense,Other,1000.00,DSWD Food & Transport,2026-11-15 06:06:18.38389+00,Public visitor
+f6313f6f-1bca-4825-b772-819bff1fe244,2026-10-17,2026-10,Expense,Other,150.00,candy,2026-11-04 12:54:29.968+00,aljonrisasalonzo@gmail.com
+OPENING-BALANCE,1970-01-01,1970-01,Opening Balance,Emergency Fund,0.00,Opening balance set to PHP 0.00,2026-11-04 12:09:23.384+00,aljonrisasalonzo@gmail.com

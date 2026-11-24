@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Youth Diary">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Fast attendance check-in for Ascoville Youth.">
+  <title>Youth Diary | Attendance</title>
+  <link rel="manifest" href="manifest.webmanifest?v=202611161930">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202611181944">
+  <link rel="stylesheet" href="attendance.css?v=202611172345">
+  <link rel="stylesheet" href="loading.css?v=202611162038">
+  <script src="loading.js?v=202611172130" defer></script>
+  <script src="navigation.js?v=202611181900" defer></script>
+  <script src="pwa-refresh.js" defer></script>
+  <script src="attendance-config.js" defer></script>
+  <script src="data-cache.js" defer></script>
+  <script src="attendance.js" defer></script>
+</head>
+<body class="attendance-page">
+  <div class="youth-loading-screen" data-youth-loader role="status" aria-live="polite" aria-label="Loading Ascoville Youth">
+    <div class="youth-loader-content" aria-hidden="true">
+      <div class="youth-loader-art">
+        <span class="youth-loader-orbit youth-loader-orbit-outer"></span>
+        <span class="youth-loader-orbit youth-loader-orbit-inner"></span>
+        <svg class="youth-loader-garden" viewBox="0 0 90 90">
+          <path class="youth-loader-book" d="M45 45c-7-7-15-8-23-5v23c8-3 16-2 23 4m0-22c7-7 15-8 23-5v23c-8-3-16-2-23 4"/>
+          <path class="youth-loader-stem" d="M45 46V33"/>
+          <path class="youth-loader-leaf youth-loader-leaf-left" d="M44 41c-7 0-11-4-12-10 7 0 11 4 12 10Z"/>
+          <path class="youth-loader-leaf youth-loader-leaf-right" d="M46 36c0-7 4-11 10-12 0 7-4 11-10 12Z"/>
+        </svg>
+        <span class="youth-loader-spark youth-loader-spark-top"></span>
+        <span class="youth-loader-spark youth-loader-spark-bottom"></span>
+      </div>
+      <div class="youth-loader-name"><span>ASCOVILLE</span><strong>YOUTH</strong></div>
+      <p class="youth-loader-message">Youth Diaries</p>
+      <div class="youth-loader-progress"><span></span></div>
+    </div>
+    <span class="youth-loader-sr-only">Loading Ascoville Youth</span>
+  </div>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="icon-cleaners" viewBox="0 0 24 24"><path d="M2.5 10h11l-1.2 11H4z"/><path d="M4 10V8.5a4 4 0 0 1 8 0V10"/><circle cx="4.5" cy="5.5" r="1.5"/><circle cx="8" cy="3.5" r="2"/><circle cx="11.5" cy="5.7" r="1.4"/><path d="m21.5 2-6.2 12.1"/><path d="m14.7 13.1 5.4 2-2.4 3-5.2-2z"/><path d="m13.1 17.2-.8 4m3-3.1-.2 3.3m2.7-2.6.4 2.4"/></symbol>
+    <symbol id="icon-attendance" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 4.5 2.8M16 19l2 2 4-5"/></symbol>
+    <symbol id="icon-events" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></symbol>
+    <symbol id="icon-officers" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><circle cx="17" cy="8" r="2.2"/><path d="M16 14a4.5 4.5 0 0 1 5.5 4.4V20"/></symbol>
+  </svg>
+  <div class="secondary-app-shell">
+    <aside class="sidebar secondary-sidebar" aria-label="Main navigation">
+      <nav class="side-nav">
+        <a class="nav-link" href="index.html" data-tab="Home"><svg><use href="#icon-home"/></svg><span>Home</span></a>
+        <a class="nav-link active" href="attendance.html" data-tab="Attendance" aria-current="page"><svg><use href="#icon-attendance"/></svg><span>Attendance</span></a>
+        <a class="nav-link" href="cleaners.html" data-tab="Cleaners"><svg><use href="#icon-cleaners"/></svg><span>Cleaners</span></a>
+        <a class="nav-link" href="events.html" data-tab="Events"><svg><use href="#icon-events"/></svg><span>Events</span></a>
+        <a class="nav-link" href="officers.html" data-tab="Officers"><svg><use href="#icon-officers"/></svg><span>Officers</span></a>
+      </nav>
+      <div class="sidebar-note"><span class="note-spark">✳</span><p>A little corner for<br>our community.</p></div>
+    </aside>
+  <main class="attendance-main">
+    <header class="attendance-page-header">
+      <div class="attendance-page-heading">
+        <h1>Attendance</h1>
+        <p>Ascoville Youth Attendance</p>
+      </div>
+      <button id="install-app-button" class="attendance-install-button" type="button" aria-label="Install Youth Diary app" title="Install Youth Diary app" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v5h14v-5"/></svg>
+        <span>Install app</span>
+      </button>
+    </header>
+    <p id="install-app-status" class="attendance-install-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="attendance-card attendance-context" aria-label="Choose event and schedule">
+      <label>
+        <span>1. Select event</span>
+        <select id="attendance-event-select" required>
+          <option value="">Loading events...</option>
+        </select>
+        <small id="attendance-selected-date" class="attendance-date-display"></small>
+      </label>
+      <div class="attendance-session-fields">
+        <span class="attendance-context-label">2. Select schedule</span>
+        <select id="attendance-schedule-select" aria-label="Attendance schedule" required disabled>
+          <option value="">Choose an event first</option>
+        </select>
+        <small id="attendance-schedule-details" class="attendance-schedule-details">Select a schedule to begin.</small>
+      </div>
+    </section>
+
+    <p id="attendance-message" class="attendance-message" role="status" aria-live="polite" hidden></p>
+
+    <section class="attendance-card attendance-roster-tools" aria-label="Search youth members">
+      <label class="attendance-search">
+        <span class="visually-hidden">Search youth by name, ID, or contact</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+        <input id="attendance-member-search" type="search" placeholder="Search member by name, ID, or contact...">
+      </label>
+      <div class="attendance-attended-summary">
+        <span class="attendance-member-count"><span>Attended</span><strong id="attendance-attended-count">—</strong></span>
+        <button id="attendance-history-button" class="attendance-history-button" type="button" aria-label="View attendees for this batch" title="Unlock to view this batch's attendance history" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="attendance-card attendance-roster-card" aria-label="Youth attendance roster">
+      <div id="attendee-list" class="attendance-roster" role="list" aria-live="polite">
+        <p class="attendance-empty">Loading attendance roster...</p>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="index.html" data-tab="Home" aria-label="Home"><svg><use href="#icon-home"/></svg><span class="nav-label">Home</span></a>
+    <a href="cleaners.html" data-tab="Cleaners" aria-label="Cleaners"><svg><use href="#icon-cleaners"/></svg><span class="nav-label">Cleaners</span></a>
+    <a href="attendance.html" class="active" data-tab="Attendance" aria-label="Attendance" aria-current="page"><svg><use href="#icon-attendance"/></svg><span class="nav-label">Attendance</span></a>
+    <a href="events.html" data-tab="Events" aria-label="Events"><svg><use href="#icon-events"/></svg><span class="nav-label">Events</span></a>
+    <a href="officers.html" data-tab="Officers" aria-label="Officers"><svg><use href="#icon-officers"/></svg><span class="nav-label">Officers</span></a>
+  </nav>
+
+  <dialog id="attendance-unlock-dialog" class="attendance-dialog">
+    <form id="attendance-unlock-form">
+      <p class="attendance-eyebrow">Secretary access</p>
+      <h2>Unlock attendance recording</h2>
+      <p>Please message Bro. Aljon Alonzo for the password.</p>
+      <label class="attendance-dialog-field">Secretary password
+        <input id="attendance-password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="attendance-unlock-error" class="attendance-form-error" role="alert"></p>
+      <div class="attendance-dialog-actions">
+        <button id="cancel-attendance-unlock" class="attendance-button secondary" type="button">Cancel</button>
+        <button id="submit-attendance-unlock" class="attendance-button primary" type="submit">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="attendance-history-dialog" class="attendance-dialog attendance-history-dialog" aria-labelledby="attendance-history-title">
+    <p class="attendance-eyebrow">Selected batch</p>
+    <h2 id="attendance-history-title">Attendance history</h2>
+    <p id="attendance-history-summary" class="attendance-history-summary"></p>
+    <div id="attendance-history-list" class="attendance-history-list" role="list"></div>
+    <div class="attendance-dialog-actions">
+      <button id="close-attendance-history" class="attendance-button secondary" type="button">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,30 @@
+.cleaners-page { min-height: 100vh; background: var(--canvas); }
+.cleaners-main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 22px 0 84px; }
+.cleaners-header { margin: 0 0 16px; }
+.cleaners-header h1 { margin: 0; color: var(--ink); font: 800 22px/1.2 Manrope, sans-serif; letter-spacing: -.3px; }
+.cleaners-header p { margin: 5px 0 0; color: var(--muted); font: 400 18px/1.2 "Great Vibes", cursive; }
+.cleaners-content { display: grid; gap: 12px; }
+.cleaners-panel { min-width: 0; padding: 14px; border: 1px solid #e7e7e7; border-radius: 14px; background: var(--canvas); box-shadow: 0 5px 22px #00000008; }
+.cleaners-panel-heading { margin-bottom: 10px; }
+.cleaners-panel-heading h2 { margin: 0; color: var(--ink); font: 800 13px/1.3 Manrope, sans-serif; }
+.cleaners-panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.cleaners-list { display: grid; gap: 7px; }
+.cleaners-event { display: grid; grid-template-columns: minmax(66px, auto) minmax(0, 1fr); align-items: start; gap: 9px; padding: 9px; border: 1px solid #111; border-radius: 9px; background: transparent; }
+.cleaners-event-date { padding-top: 2px; color: #555; font-size: 10px; font-weight: 700; }
+.cleaners-event-details { min-width: 0; }
+.cleaners-event-label { display: block; margin-bottom: 5px; overflow-wrap: anywhere; color: var(--ink); font-size: 10px; font-weight: 800; }
+.cleaners-name-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.cleaners-person { display: inline-flex; max-width: 100%; padding: 3px 6px; overflow-wrap: anywhere; border: 1px solid #dedede; border-radius: 5px; background: transparent; color: #333; font: 600 9px/1.25 "DM Sans", sans-serif; }
+.cleaners-person.is-latest { border-color: #111; background: #111; color: #fff; font-weight: 700; }
+.cleaners-empty, .cleaners-status { margin: 0; color: var(--muted); font-size: 11px; }
+.cleaners-empty { padding: 14px 6px; text-align: center; }
+.cleaners-status { margin-bottom: 12px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 9px; background: #fafafa; }
+.cleaners-status[hidden] { display: none; }
+
+@media (max-width: 440px) {
+  .cleaners-main { padding-top: 16px; }
+  .cleaners-header h1 { font-size: 20px; }
+  .cleaners-panel { padding: 12px; }
+  .cleaners-event { grid-template-columns: minmax(58px, auto) minmax(0, 1fr); gap: 7px; padding: 8px; }
+  .cleaners-event-date { font-size: 9px; }
+}

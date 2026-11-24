@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ascoville-attendance",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./web-app/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*", "/upload", "/media/*"],
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ascoville-attendance",
+      "database_id": "550d01d3-38a8-45c3-84ff-7f16ca8f4c77",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ]
+}

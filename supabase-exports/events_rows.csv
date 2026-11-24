@@ -1,0 +1,15 @@
+event_id,name,category,start_date,end_date,location,description,program,status,created_at,updated_at
+EV-70E66D56,gather,Special Event,2026-11-09,2026-11-09,local,non,non,Scheduled,2026-11-09 07:59:38.126889+00,2026-11-09 07:59:38.126889+00
+EV-9D81EC70,DSWD VOLUNTEERS MEETING,Special Event,2026-11-14,2026-11-14,Local of Ascoville,All Youth 18 above,"Meeting for DSWD VOLUNTEERS on November 17, 2026 
+need atleast 5 members to Volunteer",Scheduled,2026-11-14 00:35:05.816718+00,2026-11-14 00:35:05.816718+00
+EVT-2026-001,Prayer Meeting,Prayer Meeting,2026-10-07,2026-10-07,Local of Ascoville,Attendance gathering recorded from the member landing page.,,Ongoing,2026-10-06 00:29:45.071+00,2026-10-06 00:29:45.287+00
+EVT-2026-002,Weekly Thanksgiving,Thanksgiving,2026-09-19,2026-09-19,Local of Ascoville,Attendance gathering recorded from the member landing page.,,Ongoing,2026-10-06 00:24:13.818+00,2026-10-06 00:24:14.019+00
+EVT-2026-003,Worship Service,Worship Service,2026-10-10,2026-10-11,Local of Ascoville,Sacred worship service and communal indoctrination lesson for brethren and youth members.,,Completed,2026-09-15 08:00:00+00,2026-10-04 19:18:01.442+00
+EVT-3339,Youth gathering,Other,2026-10-04,2026-10-04,Local of Ascoville,,,Upcoming,2026-10-04 19:35:36.205+00,2026-10-04 19:35:41.085+00
+EVT-6DC0CDEB-05E,MCGI FAMILY DAY,Special Event,2026-11-01,,MCGI CHAPEL APALIT,,Youth who attend the family day,Scheduled,2026-11-08 18:52:54.082827+00,2026-11-08 18:52:54.082827+00
+EVT-B3123DDE-763,SPECIAL THANKSGIVING DAY 1,Special Event,2026-10-09,,LOCAL OF ASCOVILLE,,QUARTERLY THANKSGIVING,Scheduled,2026-11-08 18:52:54.082827+00,2026-11-08 18:52:54.082827+00
+EVT-C5E1BAF2-706,SPECIAL THANKSGIVING DAY 3,Special Event,2026-10-11,,LOCAL OF ASCOVILLE,,QUARTERLY THANKSGIVING,Scheduled,2026-11-08 18:52:54.082827+00,2026-11-08 18:52:54.082827+00
+EVT-ECACB7D8-27F,SPECIAL THANKSGIVING DAY 2,Special Event,2026-10-10,,LOCAL OF ASCOVILLE,,QUARTERLY THANKSGIVING,Scheduled,2026-11-08 18:52:54.082827+00,2026-11-08 18:52:54.082827+00
+EVT-PRAYER-MEETING,Prayer Meeting,Prayer Meeting,2026-10-07,2026-10-07,Local of Ascoville,Official congregational Prayer Meeting gathering of the Local of Ascoville.,,Ongoing,2026-10-05 13:48:32.232+00,2026-10-05 13:48:40.124+00
+EVT-THANKSGIVING,Thanksgiving,Thanksgiving,2026-10-10,2026-10-10,Local of Ascoville,Official congregational Thanksgiving gathering of the Local of Ascoville.,,Ongoing,2026-10-05 13:48:32.83+00,2026-10-05 13:48:35.464+00
+EVT-WORSHIP-SERVICE,Worship Service,Worship Service,2026-10-10,2026-10-10,Local of Ascoville,Official congregational Worship Service gathering of the Local of Ascoville.,,Ongoing,2026-10-05 13:48:32.646+00,2026-10-05 13:48:36.081+00

@@ -119,7 +119,7 @@
     <div class="reports-toolbar">
       <div>
         <h2>Official Administrative Reports · Local of Ascoville</h2>
-        <p>MCGI youth official membership statistics, demographic breakdown, and per-gathering attendance.</p>
+        <p>MCGI youth membership statistics, demographics, and per-gathering attendance; absences are calculated from active members without a Present mark.</p>
       </div>
       <div class="reports-actions">
         <button id="reports-push-sheets" class="reports-btn primary" type="button">Push to Google Sheets</button>
@@ -150,50 +150,15 @@
               <th>Gathering Name</th>
               <th>Type</th>
               <th>Date / Schedule</th>
-              <th>Present</th>
+              <th>Present (Active)</th>
               <th>Absent</th>
-              <th>Late</th>
-              <th>Excused</th>
-              <th>Total Logs</th>
+              <th>Active Members</th>
+              <th>Saved Logs</th>
               <th>Attendance Rate</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Congregational Prayer Meeting</td>
-              <td>Prayer Meeting</td>
-              <td>2026-10-07</td>
-              <td>15</td><td>3</td><td>2</td><td>3</td><td>23</td>
-              <td><span class="attendance-badge good">85%</span></td>
-            </tr>
-            <tr>
-              <td>Weekly Thanksgiving to God</td>
-              <td>Thanksgiving</td>
-              <td>2026-09-19</td>
-              <td>1</td><td>0</td><td>0</td><td>0</td><td>1</td>
-              <td><span class="attendance-badge good">100%</span></td>
-            </tr>
-            <tr>
-              <td>Worship Service</td>
-              <td>Worship Service</td>
-              <td>2026-10-10</td>
-              <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
-              <td><span class="attendance-badge warn">0%</span></td>
-            </tr>
-            <tr>
-              <td>youth gathering</td>
-              <td>Other</td>
-              <td>2026-10-04</td>
-              <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
-              <td><span class="attendance-badge warn">0%</span></td>
-            </tr>
-            <tr>
-              <td>Weekly Thanksgiving to God</td>
-              <td>Thanksgiving</td>
-              <td>2026-10-10</td>
-              <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
-              <td><span class="attendance-badge warn">0%</span></td>
-            </tr>
+            <tr><td colspan="8" class="module-empty">Loading attendance history...</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,6 +194,44 @@
               <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>64</td><td>18</td><td>7</td><td>10</td><td>16</td><td>0</td><td>5</td>
             </tr>
           </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="report-panel">
+      <div class="report-panel-header">
+        <h3>SUMMARY OF MASTERLIST • [LOCALE NAME], CALOOCAN CITY</h3>
+        <span class="badge-inline" id="masterlist-total">Loading members...</span>
+      </div>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead><tr><th>Church Status</th><th>Total Number</th><th>With Committee</th><th>Non-Committee</th></tr></thead>
+          <tbody id="masterlist-status-summary"><tr><td colspan="4" class="module-empty">Loading masterlist summary...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead><tr><th>Socio-Economic Status</th><th>Total Number</th></tr></thead>
+          <tbody id="masterlist-socio-summary"><tr><td colspan="2" class="module-empty">Loading demographics...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead><tr><th>Parents' Demographics</th><th>Total Number</th></tr></thead>
+          <tbody id="masterlist-parent-summary"><tr><td colspan="2" class="module-empty">Loading parent demographics...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="report-panel">
+      <div class="report-panel-header">
+        <h3>SUMMARY OF OFFICERS • [LOCALE NAME], CALOOCAN CITY</h3>
+        <span class="badge-inline" id="officer-total">Loading officers...</span>
+      </div>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead><tr><th>Officers' Line Up</th><th>Name</th></tr></thead>
+          <tbody id="masterlist-officers-summary"><tr><td colspan="2" class="module-empty">Loading officers...</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -428,14 +431,16 @@
   }
 
   function renderDynamicReports(events, members) {
+    renderMasterlistSummary(members);
     if (Array.isArray(events) && events.length) {
       const tbody = document.querySelector('#reports-page .report-table tbody');
       if (tbody) {
         tbody.replaceChildren();
         events.slice(0, 15).forEach(evt => {
-          const totalLogs = evt.attendanceCount || 0;
-          const present = evt.present || 0;
-          const rate = totalLogs > 0 ? Math.round((present / totalLogs) * 100) : 0;
+          const totalLogs = evt.totalMarks || evt.attendanceCount || 0;
+          const activeMembers = Number(evt.activeMemberCount) || 0;
+          const activePresent = Number(evt.activePresent) || 0;
+          const rate = activeMembers > 0 ? Math.round((activePresent / activeMembers) * 100) : 0;
           const badgeClass = rate >= 75 ? 'good' : rate >= 50 ? 'warn' : 'danger';
           const tr = document.createElement('tr');
           const dateLabel = evt.dateRange || evt.eventDate;
@@ -443,10 +448,9 @@
           tr.innerHTML = `<td>${escapeHtml(evt.eventName)}</td>
             <td>${escapeHtml(evt.category || 'Gathering')}</td>
             <td>${dateLabel}${scheduleLabel}</td>
-            <td>${evt.present || 0}</td>
+            <td>${activePresent}</td>
             <td>${evt.absent || 0}</td>
-            <td>${evt.late || 0}</td>
-            <td>${evt.excused || 0}</td>
+            <td>${activeMembers}</td>
             <td>${totalLogs}</td>
             <td><span class="attendance-badge ${badgeClass}">${rate}%</span></td>`;
           tbody.appendChild(tr);
@@ -455,16 +459,120 @@
     }
   }
 
-  function exportReportsCsv() {
-    const table = document.querySelector('#reports-page .report-table');
-    if (!table) return;
-    const rows = [];
-    table.querySelectorAll('tr').forEach(tr => {
-      const cells = [];
-      tr.querySelectorAll('th, td').forEach(cell => {
-        cells.push(`"${String(cell.textContent || '').trim().replace(/"/g, '""')}"`);
+  function renderMasterlistSummary(members) {
+    const memberRows = Array.isArray(members) ? members : [];
+    const statusLabels = [
+      'Active (Locale)', 'Active (Zoom)', 'Active (Other Locale)', 'On & Off',
+      'Inactive', 'Ulilang Lubos', 'Suspended (Active)', 'Suspended (On & Off)'
+    ];
+    const socioLabels = ['Student', 'Out of School Youth', 'Employed', 'PWD', 'VIDP', 'Ulilang Lubos'];
+    const officerRoles = [
+      'President', 'Vice President (Internal)', 'Vice President (External)', 'Admin Records',
+      'Admin Membership', 'Admin Communication', 'Finance Treasurer', 'Finance Auditor',
+      'Project Coordinator', 'Operations - Events', 'Operations - Media Tech.',
+      'Operations - SocMed', 'Operations - Editor'
+    ];
+    const normalize = value => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const membership = member => String(member.membershipStatus || '').trim();
+    const statusKey = value => {
+      const key = normalize(value).replace(/[()]/g, '').replace(/\s+/g, ' ');
+      const aliases = {
+        'active': 'active (locale)', 'active locale': 'active (locale)',
+        'active zoom': 'active (zoom)',
+        'active other locale': 'active (other locale)', 'suspended active': 'suspended (active)',
+        'suspended on & off': 'suspended (on & off)', 'ulilang lubos': 'ulilang lubos'
+      };
+      return aliases[key] || key;
+    };
+    const hasCommittee = member => Boolean(String(member.committees || '').trim() || String(member.multipleCommittee || '').trim());
+    const statusBody = document.getElementById('masterlist-status-summary');
+    statusBody.replaceChildren();
+    const totalCommittee = memberRows.filter(hasCommittee).length;
+    const totalRow = document.createElement('tr');
+    [document.createElement('th'), document.createElement('td'), document.createElement('td'), document.createElement('td')].forEach((cell, index) => {
+      cell.textContent = ['TOTAL NUMBER', String(memberRows.length), String(totalCommittee), String(memberRows.length - totalCommittee)][index];
+      totalRow.appendChild(cell);
+    });
+    statusBody.appendChild(totalRow);
+    statusLabels.forEach(label => {
+      const matching = memberRows.filter(member => statusKey(membership(member)) === statusKey(label));
+      const withCommittee = matching.filter(hasCommittee).length;
+      const row = document.createElement('tr');
+      [label, String(matching.length), String(withCommittee), String(matching.length - withCommittee)].forEach(value => {
+        const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
       });
-      if (cells.length) rows.push(cells.join(','));
+      statusBody.appendChild(row);
+    });
+    document.getElementById('masterlist-total').textContent = `${memberRows.length} members`;
+
+    const socioCounts = Object.create(null);
+    memberRows.forEach(member => {
+      const key = normalize(member.socioEconomicStatus);
+      if (key) socioCounts[key] = (socioCounts[key] || 0) + 1;
+    });
+    const socioBody = document.getElementById('masterlist-socio-summary');
+    socioBody.replaceChildren();
+    const socioTotal = document.createElement('tr');
+    const socioTotalLabel = document.createElement('th'); socioTotalLabel.textContent = 'TOTAL NUMBER';
+    const socioTotalCount = document.createElement('td'); socioTotalCount.textContent = String(memberRows.length);
+    socioTotal.append(socioTotalLabel, socioTotalCount); socioBody.appendChild(socioTotal);
+    socioLabels.forEach(label => {
+      const row = document.createElement('tr');
+      const labelCell = document.createElement('td'); labelCell.textContent = label;
+      const countCell = document.createElement('td'); countCell.textContent = String(socioCounts[normalize(label)] || 0);
+      row.append(labelCell, countCell); socioBody.appendChild(row);
+    });
+    const recognizedSocioStatuses = new Set(socioLabels.map(normalize));
+    const unclassified = memberRows.filter(member => !recognizedSocioStatuses.has(normalize(member.socioEconomicStatus))).length;
+    const unclassifiedRow = document.createElement('tr');
+    const unclassifiedLabel = document.createElement('td'); unclassifiedLabel.textContent = 'Not Specified / Other';
+    const unclassifiedCount = document.createElement('td'); unclassifiedCount.textContent = String(unclassified);
+    unclassifiedRow.append(unclassifiedLabel, unclassifiedCount); socioBody.appendChild(unclassifiedRow);
+
+    const parentLabels = ['Mother Only', 'Father Only', 'Both Mother & Father', 'Unbaptized Parent/s'];
+    const parentBody = document.getElementById('masterlist-parent-summary');
+    parentBody.replaceChildren();
+    parentLabels.forEach(label => {
+      const count = memberRows.filter(member => normalize(member.parentBaptismStatus) === normalize(label)).length;
+      const row = document.createElement('tr');
+      const labelCell = document.createElement('td'); labelCell.textContent = label;
+      const countCell = document.createElement('td'); countCell.textContent = String(count);
+      row.append(labelCell, countCell); parentBody.appendChild(row);
+    });
+
+    const officerBody = document.getElementById('masterlist-officers-summary');
+    officerBody.replaceChildren();
+    const assignedMemberIds = new Set();
+    officerRoles.forEach(role => {
+      const assigned = memberRows.filter(member => {
+        const committees = `${member.committees || ''};${member.multipleCommittee || ''}`
+          .split(/[,;\n]+/).map(normalize);
+        return committees.includes(normalize(role));
+      });
+      assigned.forEach(member => assignedMemberIds.add(member.memberId));
+      const row = document.createElement('tr');
+      const roleCell = document.createElement('td'); roleCell.textContent = role;
+      const namesCell = document.createElement('td'); namesCell.textContent = assigned.map(member => member.name || member.memberId).join(', ') || '—';
+      row.append(roleCell, namesCell); officerBody.appendChild(row);
+    });
+    document.getElementById('officer-total').textContent = `${assignedMemberIds.size} assigned officer${assignedMemberIds.size === 1 ? '' : 's'}`;
+  }
+
+  function exportReportsCsv() {
+    const tables = document.querySelectorAll('#reports-page .report-table');
+    if (!tables.length) return;
+    const rows = [];
+    tables.forEach((table, tableIndex) => {
+      const title = table.closest('.report-panel').querySelector('.report-panel-header h3');
+      if (title) rows.push(`"${String(title.textContent || '').trim().replace(/"/g, '""')}"`);
+      table.querySelectorAll('tr').forEach(tr => {
+        const cells = [];
+        tr.querySelectorAll('th, td').forEach(cell => {
+          cells.push(`"${String(cell.textContent || '').trim().replace(/"/g, '""')}"`);
+        });
+        if (cells.length) rows.push(cells.join(','));
+      });
+      if (tableIndex < tables.length - 1) rows.push('');
     });
     const blob = new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -522,4 +630,9 @@
   }
 
   bindReportsActions();
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (event.detail?.role === 'secretary' && state.page === 'Reports') loadReportsModule();
+    });
+  });
 </script>

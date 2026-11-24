@@ -1,0 +1,5 @@
+[functions.attendance-api]
+verify_jwt = true
+
+[functions.sheets-export]
+verify_jwt = true

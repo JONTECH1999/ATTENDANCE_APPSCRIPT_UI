@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /community-posts/{path=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /youth-diary/{path=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /officer-profiles/{path=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

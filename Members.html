@@ -1,17 +1,56 @@
-<section id="members-page" class="module-view" hidden>
+﻿<section id="members-page" class="module-view" hidden>
 <style>
   /* ── Members module responsive styles ── */
 
-  /* Toolbar: search + actions wrap cleanly on small screens */
+  /* Toolbar actions and member search */
   #members-page .member-actions-row {
     display: flex; flex-wrap: wrap; align-items: center;
     gap: 8px; padding: 12px 14px;
     border-bottom: 1px solid var(--line);
   }
+  #members-page .member-search-row { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  #members-page .member-search-row .module-search { display: block; width: 100%; }
   #members-page .module-search { flex: 1 1 220px; min-width: 0; }
   #members-page .action-buttons {
-    display: flex; flex-wrap: wrap; gap: 6px;
-    flex-shrink: 0;
+    display: flex; width: 100%; gap: 6px;
+    flex: 1 1 100%;
+  }
+  #members-page [hidden] { display: none !important; }
+  #members-page:not(.members-unlocked) #add-member-button {
+    display: none;
+  }
+  #members-page:not(.members-unlocked) #member-trash-button {
+    display: none;
+  }
+  #members-page:not(.members-unlocked) #member-activity-filter {
+    display: none;
+  }
+  #members-page:not(.members-unlocked) .members-directory-table th:nth-child(3),
+  #members-page:not(.members-unlocked) .members-directory-table td:nth-child(3),
+  #members-page:not(.members-unlocked) .members-directory-table th:nth-child(4),
+  #members-page:not(.members-unlocked) .members-directory-table td:nth-child(4),
+  #members-page:not(.members-unlocked) .members-directory-table th:nth-child(7),
+  #members-page:not(.members-unlocked) .members-directory-table td:nth-child(7),
+  #members-page:not(.members-unlocked) .members-directory-table th:nth-child(9),
+  #members-page:not(.members-unlocked) .members-directory-table td:nth-child(9),
+  #members-page:not(.members-unlocked) .members-directory-table th:nth-child(10),
+  #members-page:not(.members-unlocked) .members-directory-table td:nth-child(10) {
+    display: none;
+  }
+  #members-page #add-member-button {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 42px;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  #members-page #member-trash-button {
+    min-height: 42px;
+    justify-content: center;
+  }
+  #members-page #add-member-button .material-symbols-rounded {
+    font-size: 18px;
   }
 
   /* Filter row: horizontally scrollable on small screens */
@@ -30,6 +69,67 @@
     padding-left: 8px;
   }
   #members-page .module-select { flex-shrink: 0; }
+
+  #member-editor {
+    width: min(680px, calc(100vw - 24px));
+    height: min(88dvh, 760px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    overflow: hidden;
+  }
+  #member-editor-form {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  #member-editor-form .dialog-heading { padding: 15px 19px 11px; }
+  #member-editor-form .member-editor-fields {
+    position: relative;
+    min-height: 0;
+  }
+  #member-editor-form .member-editor-scroll {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 19px;
+  }
+  #member-editor-form .member-editor-scroll-cue {
+    position: absolute;
+    right: 50%;
+    bottom: 8px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 30px;
+    padding: 0 11px;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #17203320;
+    font-size: 10px;
+    font-weight: 700;
+    transform: translateX(50%);
+  }
+  #member-editor-form .member-editor-scroll-cue[hidden] { display: none; }
+  #member-editor-form .member-editor-scroll-cue .material-symbols-rounded { font-size: 17px; }
+  #member-editor-form .form-section-heading {
+    grid-column: 1 / -1;
+    margin: 4px 0 -3px;
+    padding-bottom: 5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font: 750 11px "Manrope", sans-serif;
+  }
+  #member-editor-form .dialog-actions {
+    padding: 11px 19px max(11px, env(safe-area-inset-bottom));
+    background: var(--surface);
+    box-shadow: 0 -5px 16px #1720330b;
+  }
 
   /* ── Desktop table view (default) ── */
   .members-directory-scroll { overflow: auto; }
@@ -103,6 +203,51 @@
     display: flex; gap: 2px; align-items: center;
     flex-shrink: 0;
   }
+  #members-page .member-edit-button {
+    width: 40px;
+    height: 40px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 8px;
+  }
+  #members-page .member-edit-button .material-symbols-rounded { font-size: 20px; }
+
+  /* Loading placeholders for the member directory */
+  @keyframes member-skeleton-shimmer {
+    100% { background-position: -200% 0; }
+  }
+  #members-page .member-skeleton-block {
+    display: block;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 45%, var(--surface)) 50%, var(--line) 75%);
+    background-size: 200% 100%;
+    animation: member-skeleton-shimmer 1.35s ease-in-out infinite;
+  }
+  #members-page .member-skeleton-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  #members-page .member-skeleton-avatar { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; }
+  #members-page .member-skeleton-content { flex: 1; min-width: 0; display: grid; gap: 8px; padding-top: 2px; }
+  #members-page .member-skeleton-top { display: flex; justify-content: space-between; gap: 12px; }
+  #members-page .member-skeleton-name { width: 54%; height: 10px; }
+  #members-page .member-skeleton-id { width: 54px; height: 10px; }
+  #members-page .member-skeleton-contact { width: 38%; height: 8px; }
+  #members-page .member-skeleton-badges { display: flex; gap: 5px; }
+  #members-page .member-skeleton-badge { width: 48px; height: 14px; border-radius: 99px; }
+  #members-page .member-skeleton-badge:nth-child(2) { width: 56px; }
+  #members-page .member-skeleton-badge:nth-child(3) { width: 42px; }
+  #members-page .member-skeleton-meta { display: flex; justify-content: space-between; gap: 12px; }
+  #members-page .member-skeleton-rate { width: 82px; height: 9px; }
+  #members-page .member-skeleton-last { width: 94px; height: 9px; }
+  #members-page .member-skeleton-table { height: 11px; min-width: 46px; }
+  @media (prefers-reduced-motion: reduce) {
+    #members-page .member-skeleton-block { animation: none; }
+  }
 
   /* Expanded detail panel inside card list */
   .member-card-detail {
@@ -152,19 +297,60 @@
     #members-page .members-directory-scroll { display: none; }
     .members-card-list { display: block; }
 
-    #members-page .member-actions-row { padding: 10px 12px; }
-    #members-page .module-search { flex: 1 1 100%; }
-    #members-page .action-buttons {
-      width: 100%; justify-content: flex-start; gap: 5px;
+    #members-page .member-actions-row { padding: 8px 10px; }
+    #members-page .member-actions-row .action-buttons {
+      display: grid;
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
     }
-    #members-page .module-button {
-      flex: 1 1 auto;
+    #members-page .member-actions-row .module-button {
+      width: 100%;
+      min-width: 0;
+      flex: none;
       justify-content: center;
-      font-size: 10px;
-      min-height: 32px;
-      padding: 0 8px;
+      gap: 2px;
+      font-size: 8px;
+      min-height: 30px;
+      padding: 0 2px;
+      white-space: nowrap;
     }
-    #members-page .member-filter-row { padding: 6px 12px; gap: 5px; }
+    #members-page .member-actions-row .module-button .material-symbols-rounded { font-size: 12px; }
+    #members-page .member-actions-row .count-chip { padding: 1px 3px; font-size: 8px; }
+    #members-page #add-member-button {
+      width: 100%;
+      flex: none;
+      min-height: 40px;
+      gap: 7px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    #members-page #member-trash-button {
+      width: 100%;
+      min-height: 40px;
+    }
+    #members-page #add-member-button .material-symbols-rounded { font-size: 17px; }
+    #members-page .member-search-row { padding: 7px 8px; }
+    #members-page .member-search-row .module-search input { min-height: 34px; }
+    #members-page .member-filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px 8px;
+      overflow: hidden;
+    }
+    #members-page .member-filter-row .filter-label,
+    #members-page .member-filter-row .filter-count { display: none; }
+    #members-page .member-filter-row .module-select {
+      width: 100%;
+      min-width: 0;
+      min-height: 28px;
+      height: 28px;
+      padding: 0 14px 0 5px;
+      overflow: hidden;
+      font-size: 8px;
+      text-overflow: ellipsis;
+    }
     #members-page .module-pagination { padding: 8px 12px; }
   }
 
@@ -173,6 +359,7 @@
     .members-directory-table .col-birthday,
     .members-directory-table .col-sabbath,
     .members-directory-table .col-committees { display: none; }
+    #members-page:not(.members-unlocked) .members-directory-table .col-committees { display: table-cell; }
   }
 </style>
 
@@ -185,33 +372,26 @@
   </div>
   <section class="module-panel">
     <div class="member-actions-row">
-      <label class="module-search">
-        <span class="material-symbols-rounded">search</span>
-        <input id="member-page-search" type="search" placeholder="Search by full name, Member ID, or contact number...">
-      </label>
       <div class="action-buttons">
-        <button id="trash-members-button" class="module-button" type="button">
-          <span class="material-symbols-rounded">delete</span>Trash <span id="trash-count" class="count-chip">0</span>
-        </button>
         <button id="add-member-button" class="module-button primary" type="button">
           <span class="material-symbols-rounded">person_add</span>Add Member
         </button>
-        <button id="import-members-button" class="module-button" type="button">
-          <span class="material-symbols-rounded">upload</span>Import Data
+        <button id="member-trash-button" class="module-button" type="button">
+          <span class="material-symbols-rounded">delete</span>Member Trash
         </button>
-        <button id="export-members-button" class="module-button" type="button">
-          <span class="material-symbols-rounded">download</span>Export
-        </button>
-        <input id="member-csv-file" type="file" accept=".csv,text/csv" hidden>
       </div>
     </div>
     <div class="member-filter-row">
       <span class="filter-label"><span class="material-symbols-rounded">filter_list</span>Filters:</span>
       <select id="member-status-filter" class="module-select">
         <option value="">All Membership Statuses</option>
-        <option selected>Active</option>
-        <option>Inactive</option>
+        <option>Active (Locale)</option>
+        <option>Active (Zoom)</option>
+        <option>Active (Other Locale)</option>
         <option>On &amp; Off</option>
+        <option>Inactive</option>
+        <option>Suspended (Active)</option>
+        <option>Suspended (On &amp; Off)</option>
       </select>
       <select id="member-category-filter" class="module-select">
         <option value="">All Categories</option>
@@ -229,6 +409,12 @@
       </select>
       <span id="member-filter-count" class="filter-count"></span>
     </div>
+    <div class="member-search-row">
+      <label class="module-search">
+        <span class="material-symbols-rounded">search</span>
+        <input id="member-page-search" type="search" placeholder="Search by full name or Member ID...">
+      </label>
+    </div>
 
     <!-- Desktop / Tablet: traditional data table -->
     <div class="module-table-scroll members-directory-scroll">
@@ -238,7 +424,7 @@
             <th>Member ID</th>
             <th>Full Name</th>
             <th class="col-birthday">Birthday</th>
-            <th class="col-sabbath">Sabbath Date</th>
+            <th class="col-sabbath">Sabbath Date (This Year)</th>
             <th>Category</th>
             <th>Membership Status</th>
             <th>Activity Status</th>
@@ -249,7 +435,7 @@
           </tr>
         </thead>
         <tbody id="members-directory-rows">
-          <tr><td colspan="11" class="module-empty">Loading members...</td></tr>
+          <tr><td colspan="5" class="module-empty">Loading members...</td></tr>
         </tbody>
       </table>
     </div>
@@ -272,28 +458,55 @@
         <span class="material-symbols-rounded">close</span>
       </button>
     </div>
-    <div class="form-grid">
-      <label>Member ID<input id="edit-member-id" name="memberId" required maxlength="40" placeholder="M-1065"></label>
-      <label>Full name<input id="edit-member-name" name="fullName" required maxlength="160" placeholder="Full name"></label>
-      <label>Contact number<input id="edit-member-contact" name="contactNumber" maxlength="40" placeholder="Contact number"></label>
-      <label>Email<input id="edit-member-email" name="email" type="email" maxlength="160"></label>
-      <label>Age<input id="edit-member-age" name="age" type="number" min="0" max="120"></label>
-      <label>Birthday<input id="edit-member-birthday" name="birthday" type="date"></label>
-      <label>Sabbath Date<input id="edit-member-sabbath-date" name="sabbathDate" type="date"></label>
-      <label>Gender<select id="edit-member-gender" name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
-      <label>Membership status<select id="edit-member-status" name="membershipStatus"><option>Active</option><option>Inactive</option><option>Active Locale</option><option>On &amp; Off</option></select></label>
-      <label>Category<select id="edit-member-category" name="category"><option>Junior</option><option>Senior</option></select></label>
-      <label>Student status<select id="edit-member-student" name="studentStatus"><option value="NONE">NONE</option><option value="GRADUATED">GRADUATED</option><option value="1ST YEAR">1ST YEAR</option><option value="2ND YEAR">2ND YEAR</option><option value="3RD YEAR">3RD YEAR</option><option value="4TH YEAR">4TH YEAR</option><option value="NOT YET">NOT YET</option><option value="Student">Student</option></select></label>
-      <label>Employment status<select id="edit-member-employment" name="employmentStatus"><option value="EMPLOYED">EMPLOYED</option><option value="STUDENT">STUDENT</option><option value="SELF EMPLOYED">SELF EMPLOYED</option><option value="UNEMPLOYED WITH FINANCIAL RESOURCES">UNEMPLOYED W/ RESOURCES</option><option value="UNEMPLOYED">UNEMPLOYED</option></select></label>
-      <label>Registered Voter (18+)<select id="edit-member-voter" name="registeredVoter"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
-      <label>Working Student<select id="edit-member-working-student" name="workingStudent"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
-      <label>Out of School Youth<select id="edit-member-osy" name="outOfSchoolYouth"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
-      <label>Parent Baptism Status<select id="edit-member-baptism" name="parentBaptismStatus"><option value="">Not Specified</option><option value="Both Mother &amp; Father">Both Mother &amp; Father</option><option value="Mother Only">Mother Only</option><option value="Father Only">Father Only</option><option value="Unbaptized Parent/s">Unbaptized Parent/s</option></select></label>
-      <label class="form-wide">Committees<input id="edit-member-committees" name="committees" placeholder="e.g. MUSIC MINISTRY, TEATRO KRISTYANO, KATANDAAN OFFICER"></label>
-      <label class="form-wide">Notes<textarea id="edit-member-notes" name="notes" rows="3"></textarea></label>
+    <div class="member-editor-fields">
+      <div class="member-editor-scroll" id="member-editor-scroll">
+        <div class="form-grid">
+          <h3 class="form-section-heading">Personal details</h3>
+          <label>Member ID<input id="edit-member-id" name="memberId" required maxlength="40" placeholder="Generated automatically" readonly></label>
+          <label>Last name<input id="edit-member-last-name" name="lastName" required maxlength="80"></label>
+          <label>First name<input id="edit-member-first-name" name="firstName" required maxlength="80"></label>
+          <label>Middle name<input id="edit-member-middle-name" name="middleName" maxlength="80" placeholder="Leave blank if not applicable"></label>
+          <label>Full name (automatic)<input id="edit-member-name" name="fullName" readonly maxlength="240"></label>
+          <label>Contact number<input id="edit-member-contact" name="contactNumber" maxlength="40" placeholder="Contact number"></label>
+          <label>Email<input id="edit-member-email" name="email" type="email" maxlength="160"></label>
+          <label>Birth date<input id="edit-member-birthday" name="birthday" type="date"></label>
+          <label>Age (automatic)<input id="edit-member-age" name="age" type="number" min="0" max="120" readonly></label>
+          <label>Full address<input id="edit-member-address" name="address" maxlength="300"></label>
+          <label>Gender<select id="edit-member-gender" name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <h3 class="form-section-heading">Membership &amp; participation</h3>
+          <label>Church status<select id="edit-member-status" name="membershipStatus"><option>Active (Locale)</option><option>Active (Zoom)</option><option>Active (Other Locale)</option><option>On &amp; Off</option><option>Inactive</option><option>Suspended (Active)</option><option>Suspended (On &amp; Off)</option></select></label>
+          <label>Category<select id="edit-member-category" name="category"><option>Junior</option><option>Senior</option></select></label>
+          <label>Baptismal Date (original church birthday)<input id="edit-member-baptismal-date" name="baptismalDate" type="date"></label>
+          <label>Years in church (automatic)<input id="edit-member-years-in-church" type="number" readonly></label>
+          <label>Sabbath Date (this year's anniversary)<input id="edit-member-sabbath-date" name="sabbathDate" type="date" readonly></label>
+          <label>Socio-economic status<select id="edit-member-socio-economic" name="socioEconomicStatus"><option value="">Select</option><option>Student</option><option>Out of School Youth</option><option>Employed</option><option>PWD</option><option>VIDP</option><option>Ulilang Lubos</option></select></label>
+          <label>Condition<input id="edit-member-condition" name="condition" maxlength="200" placeholder="Specify condition when applicable"></label>
+          <label>Student status<select id="edit-member-student" name="studentStatus"><option value="NONE">NONE</option><option value="GRADUATED">GRADUATED</option><option value="1ST YEAR">1ST YEAR</option><option value="2ND YEAR">2ND YEAR</option><option value="3RD YEAR">3RD YEAR</option><option value="4TH YEAR">4TH YEAR</option><option value="NOT YET">NOT YET</option><option value="Student">Student</option></select></label>
+          <label>Employment status<select id="edit-member-employment" name="employmentStatus"><option value="EMPLOYED">EMPLOYED</option><option value="STUDENT">STUDENT</option><option value="SELF EMPLOYED">SELF EMPLOYED</option><option value="UNEMPLOYED WITH FINANCIAL RESOURCES">UNEMPLOYED W/ RESOURCES</option><option value="UNEMPLOYED">UNEMPLOYED</option></select></label>
+          <label>Registered Voter (18+)<select id="edit-member-voter" name="registeredVoter"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
+          <label>Working Student<select id="edit-member-working-student" name="workingStudent"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
+          <label>Out of School Youth<select id="edit-member-osy" name="outOfSchoolYouth"><option value="N">No (N)</option><option value="Y">Yes (Y)</option></select></label>
+          <label>Youth with baptized parent/s<select id="edit-member-baptism" name="parentBaptismStatus"><option value="">Not Specified</option><option value="Both Mother &amp; Father">Both Mother &amp; Father</option><option value="Mother Only">Mother Only</option><option value="Father Only">Father Only</option><option value="Unbaptized Parent/s">Unbaptized Parent/s</option></select></label>
+          <h3 class="form-section-heading">Church service &amp; community</h3>
+          <label class="form-wide">Church committee<input id="edit-member-committees" name="committees" placeholder="e.g. OPERATIONS - EVENTS"></label>
+          <label class="form-wide">Multiple committee<input id="edit-member-multiple-committee" name="multipleCommittee" placeholder="List each additional committee"></label>
+          <label>Former KNC / MCGI Teens before baptized?<select id="edit-member-former-knc" name="formerKnc"><option value="">Not Specified</option><option>Yes</option><option>No</option></select></label>
+          <label>MCGI FB Online Community<select id="edit-member-fb-community" name="fbOnlineCommunity"><option value="">Not Specified</option><option>Yes</option><option>No</option></select></label>
+          <label>MCGI.TV<select id="edit-member-mcgi-tv" name="mcgiTv"><option value="">Not Specified</option><option>Yes</option><option>No</option></select></label>
+          <h3 class="form-section-heading">Additional information</h3>
+          <label class="form-wide">Account remarks<input id="edit-member-account-remarks" name="accountRemarks" maxlength="500" placeholder="Account-specific remarks"></label>
+          <label class="form-wide">Notes<textarea id="edit-member-notes" name="notes" rows="3"></textarea></label>
+        </div>
+        <p class="module-help">Clean formatting: Phone numbers automatically normalize to +639 format. Dates sync with official demographic &amp; attendance tabs.</p>
+      </div>
+      <button id="member-editor-scroll-cue" class="member-editor-scroll-cue" type="button" aria-label="Scroll down to more member fields" hidden>
+        <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>More fields below
+      </button>
     </div>
-    <p class="module-help">Clean formatting: Phone numbers automatically normalize to +639 format. Dates sync with official demographic &amp; attendance tabs.</p>
     <div class="dialog-actions">
+      <button id="delete-member-button" class="module-button danger-outline" type="button" hidden>
+        <span class="material-symbols-rounded" aria-hidden="true">delete</span>Move to Trash
+      </button>
       <button class="module-button" type="button" data-close-dialog="member-editor">Cancel</button>
       <button id="save-member-button" class="module-button primary" type="submit">Save Member</button>
     </div>
@@ -302,21 +515,21 @@
 
 <dialog id="member-trash-dialog" class="module-dialog">
   <div class="dialog-heading">
-    <div><p class="eyebrow">Removed records</p><h2>Member Trash</h2></div>
+    <div><p class="eyebrow">Recently deleted members</p><h2>Member Trash <span id="trash-count" class="count-chip" hidden></span></h2></div>
     <button class="icon-button" type="button" data-close-dialog="member-trash-dialog" aria-label="Close">
       <span class="material-symbols-rounded">close</span>
     </button>
   </div>
   <div class="module-table-scroll">
     <table class="module-table">
-      <thead><tr><th>Member ID</th><th>Name</th><th>Actions</th></tr></thead>
-      <tbody id="trash-member-rows"><tr><td colspan="3" class="module-empty">Loading trash...</td></tr></tbody>
+      <thead><tr><th>Member ID</th><th>Name</th><th>Deleted At</th><th>Actions</th></tr></thead>
+      <tbody id="trash-member-rows"><tr><td colspan="4" class="module-empty">Loading trash...</td></tr></tbody>
     </table>
   </div>
 </dialog>
 
 <script>
-  const membersPageState = { rows: [], trash: [], page: 1, pageSize: 25, editId: null, expandedMember: null };
+  const membersPageState = { rows: [], trash: [], page: 1, pageSize: 25, editId: null, expandedMember: null, loading: false, memberIdRequest: 0, membersUnlocked: false, pendingMemberReveal: null, accessRefresh: null };
 
   /* ── helpers ── */
   function memberInitials(name) {
@@ -328,14 +541,107 @@
 
   async function loadMembersPage() {
     if (state.page !== 'Members') return;
+    membersPageState.membersUnlocked = false;
+    document.getElementById('members-page').classList.remove('members-unlocked');
+    membersPageState.loading = true;
+    renderMembersLoading();
     try {
-      membersPageState.rows = await apiCall('getAllMembers');
+      const [members, access] = await Promise.all([
+        apiCall('getMembersDirectory'),
+        apiCall('getMembersAccess')
+      ]);
+      membersPageState.rows = members;
+      membersPageState.membersUnlocked = Boolean(access.membersUnlocked);
+      membersPageState.loading = false;
       renderMembersDirectory();
-      const trash = await apiCall('getDeletedMembers');
-      membersPageState.trash = trash;
-      document.getElementById('trash-count').textContent = formatNumber(trash.length);
       state.loadedPages.Members = true;
-    } catch (error) { showToast(error.message || 'Unable to load members.', 'error'); }
+    } catch (error) {
+      membersPageState.loading = false;
+      renderMembersLoadError();
+      showToast(error.message || 'Unable to load members.', 'error');
+    }
+
+  }
+
+  function renderMembersLoading() {
+    const cardList = document.getElementById('members-card-list');
+    cardList.replaceChildren();
+    cardList.setAttribute('role', 'status');
+    cardList.setAttribute('aria-live', 'polite');
+    cardList.setAttribute('aria-label', 'Loading member records');
+    cardList.setAttribute('aria-busy', 'true');
+    for (let i = 0; i < 5; i += 1) {
+      const card = document.createElement('div');
+      card.className = 'member-skeleton-card';
+      card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = `
+        <span class="member-skeleton-block member-skeleton-avatar"></span>
+        <span class="member-skeleton-content">
+          <span class="member-skeleton-top">
+            <span class="member-skeleton-block member-skeleton-name"></span>
+            <span class="member-skeleton-block member-skeleton-id"></span>
+          </span>
+          <span class="member-skeleton-block member-skeleton-contact"></span>
+          <span class="member-skeleton-badges">
+            <span class="member-skeleton-block member-skeleton-badge"></span>
+            <span class="member-skeleton-block member-skeleton-badge"></span>
+            <span class="member-skeleton-block member-skeleton-badge"></span>
+          </span>
+          <span class="member-skeleton-meta">
+            <span class="member-skeleton-block member-skeleton-rate"></span>
+            <span class="member-skeleton-block member-skeleton-last"></span>
+          </span>
+        </span>`;
+      cardList.appendChild(card);
+    }
+
+    const tbody = document.getElementById('members-directory-rows');
+    tbody.replaceChildren();
+    for (let i = 0; i < 5; i += 1) {
+      const row = document.createElement('tr');
+      row.setAttribute('aria-hidden', 'true');
+      for (let column = 0; column < 11; column += 1) {
+        const cell = document.createElement('td');
+        const placeholder = document.createElement('span');
+        placeholder.className = 'member-skeleton-block member-skeleton-table';
+        placeholder.style.width = `${column % 3 === 0 ? 58 : column % 3 === 1 ? 76 : 44}%`;
+        cell.appendChild(placeholder);
+        row.appendChild(cell);
+      }
+      tbody.appendChild(row);
+    }
+    document.getElementById('member-page-count').textContent = 'Loading member records...';
+    document.getElementById('member-filter-count').textContent = '';
+    document.getElementById('members-page-range').textContent = 'Loading members...';
+    document.getElementById('members-page-buttons').replaceChildren();
+  }
+
+  function renderMembersLoadError() {
+    const message = 'Could not load members. Please try opening the Members page again.';
+    const cardList = document.getElementById('members-card-list');
+    cardList.replaceChildren();
+    cardList.removeAttribute('role');
+    cardList.removeAttribute('aria-live');
+    cardList.removeAttribute('aria-busy');
+    cardList.setAttribute('aria-label', 'Members card list');
+    const cardError = document.createElement('p');
+    cardError.className = 'module-empty';
+    cardError.textContent = message;
+    cardList.appendChild(cardError);
+
+    const tbody = document.getElementById('members-directory-rows');
+    tbody.replaceChildren();
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = membersPageState.membersUnlocked ? 11 : 6;
+    cell.className = 'module-empty';
+    cell.textContent = message;
+    row.appendChild(cell);
+    tbody.appendChild(row);
+    document.getElementById('member-page-count').textContent = 'Unable to load member records';
+    document.getElementById('member-filter-count').textContent = '';
+    document.getElementById('members-page-range').textContent = '';
+    document.getElementById('members-page-buttons').replaceChildren();
   }
 
   function selectedMembers() {
@@ -345,7 +651,7 @@
     const activity = document.getElementById('member-activity-filter').value.toLowerCase();
     const committee = document.getElementById('member-committee-filter').value.toLowerCase();
     return membersPageState.rows.filter(member =>
-      `${member.memberId} ${member.name} ${member.contactNumber} ${member.email}`.toLowerCase().includes(query) &&
+      `${member.memberId} ${member.name} ${membersPageState.membersUnlocked ? `${member.contactNumber} ${member.email}` : ''}`.toLowerCase().includes(query) &&
       (!status || member.membershipStatus.toLowerCase() === status) &&
       (!category || member.category.toLowerCase() === category) &&
       (!activity || member.activityStatus.toLowerCase() === activity) &&
@@ -354,6 +660,16 @@
   }
 
   function renderMembersDirectory() {
+    document.getElementById('members-page').classList.toggle('members-unlocked', membersPageState.membersUnlocked);
+    if (membersPageState.loading) {
+      renderMembersLoading();
+      return;
+    }
+    const cardList = document.getElementById('members-card-list');
+    cardList.removeAttribute('role');
+    cardList.removeAttribute('aria-live');
+    cardList.removeAttribute('aria-busy');
+    cardList.setAttribute('aria-label', 'Members card list');
     const rows = selectedMembers();
     const totalPages = Math.max(1, Math.ceil(rows.length / membersPageState.pageSize));
     membersPageState.page = Math.min(membersPageState.page, totalPages);
@@ -383,7 +699,7 @@
     if (!visible.length) {
       const row = document.createElement('tr');
       const cell = document.createElement('td');
-      cell.colSpan = 11; cell.className = 'module-empty';
+      cell.colSpan = membersPageState.membersUnlocked ? 11 : 6; cell.className = 'module-empty';
       cell.textContent = 'No members match these filters.';
       row.appendChild(cell); tbody.appendChild(row); return;
     }
@@ -391,12 +707,12 @@
       const row = document.createElement('tr'); row.className = 'directory-member-row';
       const id = document.createElement('td'); id.className = 'id-cell'; id.textContent = member.memberId;
       const name = document.createElement('td');
-      name.innerHTML = `<strong>${escapeHtml(member.name || 'Name not recorded')}</strong>${member.contactNumber ? `<small>${escapeHtml(member.contactNumber)}</small>` : ''}${member.age ? `<small>${escapeHtml(member.age)} yrs</small>` : ''}`;
+      name.innerHTML = `<strong>${escapeHtml(member.name || 'Name not recorded')}</strong>${membersPageState.membersUnlocked && member.contactNumber ? `<small>${escapeHtml(member.contactNumber)}</small>` : ''}${membersPageState.membersUnlocked && member.age ? `<small>${escapeHtml(member.age)} yrs</small>` : ''}`;
       const birthday = document.createElement('td'); birthday.className = 'col-birthday'; birthday.textContent = member.birthday || '—';
-      const sabbathDate = document.createElement('td'); sabbathDate.className = 'col-sabbath'; sabbathDate.textContent = member.sabbathDate || '—';
+      const sabbathDate = document.createElement('td'); sabbathDate.className = 'col-sabbath'; sabbathDate.textContent = formatMemberDate(member.sabbathDate) || '—';
       const category = document.createElement('td'); category.appendChild(makeBadge(member.category, 'purple'));
       const status = document.createElement('td');
-      status.appendChild(makeBadge(member.membershipStatus, member.membershipStatus === 'Active' ? 'green' : member.membershipStatus === 'Inactive' ? 'red' : 'amber'));
+      status.appendChild(makeBadge(member.membershipStatus, memberStatusBadgeTone(member.membershipStatus)));
       const activity = document.createElement('td');
       activity.appendChild(makeBadge(member.activityStatus || 'No data', member.activityStatus === 'Regular' ? 'blue' : member.activityStatus === 'At Risk' ? 'amber' : 'blue'));
       const committees = document.createElement('td'); committees.className = 'col-committees';
@@ -404,12 +720,17 @@
       const rate = document.createElement('td'); rate.className = 'rate-cell'; rate.textContent = formatPercent(member.attendancePercent, 0);
       const last = document.createElement('td'); last.textContent = member.lastAttendanceDate || '—';
       const actions = document.createElement('td'); actions.className = 'row-actions';
-      const viewButton = actionButton('visibility', 'View member', () => showMemberDetails(member));
+      const viewButton = actionButton('visibility', 'View member details', () => showMemberDetails(member));
       viewButton.setAttribute('aria-expanded', String(membersPageState.expandedMember === member.memberId));
-      actions.append(viewButton, actionButton('edit', 'Edit member', () => openMemberEditor(member)), actionButton('inventory_2', 'Mark inactive', (e) => archiveMemberFromPage(member, e.currentTarget)), actionButton('delete', 'Move to Trash', (e) => trashMemberFromPage(member, e.currentTarget)));
+      actions.appendChild(viewButton);
+      if (membersPageState.membersUnlocked) {
+        const editButton = actionButton('edit', 'Edit member', () => openMemberEditor(member));
+        editButton.classList.add('member-edit-button');
+        actions.insertBefore(editButton, viewButton);
+      }
       row.append(id, name, birthday, sabbathDate, category, status, activity, committees, rate, last, actions);
       tbody.appendChild(row);
-      if (membersPageState.expandedMember === member.memberId) tbody.appendChild(renderDirectoryMemberDetails(member));
+      if (membersPageState.membersUnlocked && membersPageState.expandedMember === member.memberId) tbody.appendChild(renderDirectoryMemberDetails(member));
     });
   }
 
@@ -458,7 +779,7 @@
       top.append(nameEl, idEl);
 
       /* contact */
-      if (member.contactNumber) {
+      if (membersPageState.membersUnlocked && member.contactNumber) {
         const contact = document.createElement('span');
         contact.className = 'member-card-contact';
         contact.textContent = member.contactNumber;
@@ -468,9 +789,15 @@
       /* badges */
       const badges = document.createElement('div');
       badges.className = 'member-card-badges';
-      badges.appendChild(makeBadge(member.membershipStatus, member.membershipStatus === 'Active' ? 'green' : member.membershipStatus === 'Inactive' ? 'red' : 'amber'));
-      badges.appendChild(makeBadge(member.activityStatus || 'No data', member.activityStatus === 'Regular' ? 'blue' : isAtRisk ? 'amber' : 'blue'));
+      badges.appendChild(makeBadge(member.membershipStatus, memberStatusBadgeTone(member.membershipStatus)));
+      if (membersPageState.membersUnlocked) {
+        badges.appendChild(makeBadge(member.activityStatus || 'No data', member.activityStatus === 'Regular' ? 'blue' : isAtRisk ? 'amber' : 'blue'));
+      }
       badges.appendChild(makeBadge(member.category, 'purple'));
+      if (member.committees) {
+        String(member.committees).split(/[,;]+/).map(value => value.trim()).filter(Boolean)
+          .forEach(value => badges.appendChild(makeBadge(value, 'quiet')));
+      }
 
       /* meta: attendance + date + actions */
       const meta = document.createElement('div');
@@ -488,21 +815,18 @@
       const actionsEl = document.createElement('div');
       actionsEl.className = 'member-card-actions';
       actionsEl.addEventListener('click', e => e.stopPropagation()); /* don't expand on btn click */
-      actionsEl.append(
-        actionButton('edit', 'Edit member', () => openMemberEditor(member)),
-        actionButton('inventory_2', 'Mark inactive', (e) => archiveMemberFromPage(member, e.currentTarget)),
-        actionButton('delete', 'Move to Trash', (e) => trashMemberFromPage(member, e.currentTarget))
-      );
+      const editButton = actionButton('edit', 'Edit member', () => openMemberEditor(member));
+      editButton.classList.add('member-edit-button');
+      actionsEl.append(editButton);
 
-      meta.append(rateEl, lastEl);
+      if (membersPageState.membersUnlocked) meta.append(rateEl, lastEl);
       body.append(top, badges, meta);
-      card.append(avatar, body, actionsEl);
+      card.append(avatar, body);
+      if (membersPageState.membersUnlocked) card.appendChild(actionsEl);
 
       /* tap card to toggle detail panel */
       const toggleDetail = () => {
-        membersPageState.expandedMember = membersPageState.expandedMember === member.memberId ? null : member.memberId;
-        card.setAttribute('aria-expanded', String(membersPageState.expandedMember === member.memberId));
-        detail.classList.toggle('open', membersPageState.expandedMember === member.memberId);
+        showMemberDetails(member);
       };
       card.addEventListener('click', toggleDetail);
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDetail(); } });
@@ -516,16 +840,22 @@
       [
         ['Member ID', member.memberId], ['Full Name', member.name],
         ['Contact', member.contactNumber], ['Email', member.email],
-        ['Birthday', member.birthday], ['Sabbath Date', member.sabbathDate],
+        ['Birth Date', formatMemberDate(member.birthday)], ['Baptismal Date', formatMemberDate(member.baptismalDate)],
+        ['Years in Church', member.yearsInChurch], ['Sabbath Date (this year)', formatMemberDate(member.sabbathDate)],
+        ['Full Address', member.address],
         ['Gender', member.gender], ['Age', member.age],
-        ['Category', member.category], ['Membership', member.membershipStatus],
+        ['Category', member.category], ['Church Status', member.membershipStatus],
         ['Activity', member.activityStatus], ['Student Status', member.studentStatus],
-        ['Employment', member.employmentStatus], ['Committees', member.committees],
+        ['Employment', member.employmentStatus], ['Socio-Economic Status', member.socioEconomicStatus],
+        ['Condition', member.condition], ['Church Committee', member.committees],
+        ['Multiple Committee', member.multipleCommittee], ['Former KNC / MCGI Teens', member.formerKnc],
+        ['Youth with Baptized Parent/s', member.parentBaptismStatus],
+        ['MCGI FB Online Community', member.fbOnlineCommunity], ['MCGI.TV', member.mcgiTv],
         ['Attendance', formatPercent(member.attendancePercent)],
         ['Last Attended', member.lastAttendanceDate],
         ['Registered', member.dateRegistered],
         ['Total Sessions', formatNumber(member.attendanceCount)],
-        ['Notes', member.notes]
+        ['Account Remarks', member.accountRemarks], ['Notes', member.notes]
       ].forEach(([label, value]) => {
         const field = document.createElement('div');
         field.className = 'member-card-detail-field';
@@ -537,14 +867,11 @@
 
       const detailActions = document.createElement('div');
       detailActions.className = 'member-card-detail-actions';
-      detailActions.append(
-        directoryDetailAction('Edit', 'edit', () => openMemberEditor(member)),
-        directoryDetailAction('Archive', 'inventory_2', (e) => archiveMemberFromPage(member, e.currentTarget)),
-        directoryDetailAction('Delete', 'delete', (e) => trashMemberFromPage(member, e.currentTarget))
-      );
+      detailActions.append(directoryDetailAction('Edit', 'edit', () => openMemberEditor(member)));
       detail.append(detailGrid, detailActions);
 
-      container.append(card, detail);
+      if (membersPageState.membersUnlocked) container.append(card, detail);
+      else container.appendChild(card);
     });
   }
 
@@ -592,49 +919,157 @@
   }
 
   function openMemberEditor(member) {
+    const requestId = ++membersPageState.memberIdRequest;
     membersPageState.editId = member ? member.memberId : null;
     const form = document.getElementById('member-editor-form'); form.reset();
     document.getElementById('member-editor-title').textContent = member ? `Edit ${member.memberId}` : 'Add Member';
-    document.getElementById('edit-member-id').disabled = Boolean(member);
-    document.getElementById('edit-member-id').value = member ? member.memberId : '';
+    const memberIdInput = document.getElementById('edit-member-id');
+    const saveButton = document.getElementById('save-member-button');
+    const deleteButton = document.getElementById('delete-member-button');
+    memberIdInput.readOnly = true;
+    memberIdInput.value = member ? member.memberId : 'Generating...';
+    saveButton.disabled = !member;
+    deleteButton.hidden = !member;
+    document.getElementById('edit-member-last-name').required = !member;
+    document.getElementById('edit-member-first-name').required = !member;
+    document.getElementById('edit-member-last-name').value = member ? member.lastName : '';
+    document.getElementById('edit-member-first-name').value = member ? member.firstName : '';
+    document.getElementById('edit-member-middle-name').value = member ? member.middleName : '';
     document.getElementById('edit-member-name').value = member ? member.name : '';
     document.getElementById('edit-member-contact').value = member ? member.contactNumber : '';
     document.getElementById('edit-member-email').value = member ? member.email : '';
     document.getElementById('edit-member-age').value = member ? member.age : '';
     document.getElementById('edit-member-birthday').value = member ? member.birthday : '';
+    document.getElementById('edit-member-baptismal-date').value = member ? member.baptismalDate : '';
+    document.getElementById('edit-member-years-in-church').value = member ? member.yearsInChurch : '';
     document.getElementById('edit-member-sabbath-date').value = member ? member.sabbathDate : '';
-    document.getElementById('edit-member-gender').value = member ? member.gender : '';
-    document.getElementById('edit-member-status').value = member ? member.membershipStatus : 'Active';
-    document.getElementById('edit-member-category').value = member ? member.category : 'Junior';
-    document.getElementById('edit-member-student').value = member ? (member.studentStatus || 'NONE') : 'NONE';
-    document.getElementById('edit-member-employment').value = member ? (member.employmentStatus || 'EMPLOYED') : 'EMPLOYED';
-    document.getElementById('edit-member-voter').value = member ? (String(member.registeredVoter || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N';
-    document.getElementById('edit-member-working-student').value = member ? (String(member.workingStudent || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N';
-    document.getElementById('edit-member-osy').value = member ? (String(member.outOfSchoolYouth || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N';
-    document.getElementById('edit-member-baptism').value = member ? (member.parentBaptismStatus || '') : '';
+    document.getElementById('edit-member-address').value = member ? member.address : '';
+    setSelectValue('edit-member-gender', member ? member.gender : '');
+    setSelectValue('edit-member-status', member ? member.membershipStatus : 'Active (Locale)');
+    setSelectValue('edit-member-category', member ? member.category : 'Junior');
+    setSelectValue('edit-member-socio-economic', member ? (member.socioEconomicStatus || '') : '');
+    document.getElementById('edit-member-condition').value = member ? member.condition : '';
+    setSelectValue('edit-member-student', member ? (member.studentStatus || 'NONE') : 'NONE');
+    setSelectValue('edit-member-employment', member ? (member.employmentStatus || 'EMPLOYED') : 'EMPLOYED');
+    setSelectValue('edit-member-voter', member ? (String(member.registeredVoter || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N');
+    setSelectValue('edit-member-working-student', member ? (String(member.workingStudent || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N');
+    setSelectValue('edit-member-osy', member ? (String(member.outOfSchoolYouth || 'N').toUpperCase().startsWith('Y') ? 'Y' : 'N') : 'N');
+    setSelectValue('edit-member-baptism', member ? (member.parentBaptismStatus || '') : '');
     document.getElementById('edit-member-committees').value = member ? member.committees : '';
+    document.getElementById('edit-member-multiple-committee').value = member ? member.multipleCommittee : '';
+    setSelectValue('edit-member-former-knc', member ? member.formerKnc : '');
+    setSelectValue('edit-member-fb-community', member ? member.fbOnlineCommunity : '');
+    setSelectValue('edit-member-mcgi-tv', member ? member.mcgiTv : '');
+    document.getElementById('edit-member-account-remarks').value = member ? member.accountRemarks : '';
     document.getElementById('edit-member-notes').value = member ? member.notes : '';
-    document.getElementById('member-editor').showModal();
+    updateAutomaticMemberFields();
+    const editor = document.getElementById('member-editor');
+    editor.showModal();
+    requestAnimationFrame(updateMemberEditorScrollCue);
+    if (!member) {
+      apiCall('getNextMemberId').then(memberId => {
+        if (requestId !== membersPageState.memberIdRequest || !editor.open) return;
+        memberIdInput.value = memberId;
+        saveButton.disabled = false;
+      }).catch(error => {
+        if (requestId !== membersPageState.memberIdRequest || !editor.open) return;
+        memberIdInput.value = '';
+        showToast(error.message || 'Unable to generate a Member ID. Please try again.', 'error');
+      });
+    }
+  }
+
+  function setSelectValue(id, value) {
+    const select = document.getElementById(id);
+    const nextValue = String(value || '');
+    if (nextValue && !Array.from(select.options).some(option => option.value === nextValue)) {
+      select.add(new Option(nextValue, nextValue));
+    }
+    select.value = nextValue;
+  }
+
+  function memberStatusBadgeTone(value) {
+    const status = String(value || '').trim();
+    if (/^active(?:\s+locale|\s*\((?:locale|zoom|other locale)\))?$/i.test(status)) return 'green';
+    if (/^(inactive|suspended\b)/i.test(status)) return 'red';
+    return 'amber';
+  }
+
+  function updateAutomaticMemberFields() {
+    const first = document.getElementById('edit-member-first-name').value.trim();
+    const middle = document.getElementById('edit-member-middle-name').value.trim();
+    const last = document.getElementById('edit-member-last-name').value.trim();
+    const parts = [first, middle, last].filter(Boolean);
+    if (parts.length) document.getElementById('edit-member-name').value = parts.join(' ');
+    const birthday = document.getElementById('edit-member-birthday').value;
+    const baptismalDate = document.getElementById('edit-member-baptismal-date').value;
+    document.getElementById('edit-member-age').value = calculateYearsSince(birthday);
+    document.getElementById('edit-member-years-in-church').value = calculateYearsSince(baptismalDate);
+    document.getElementById('edit-member-sabbath-date').value = calculateAnniversaryDate(baptismalDate);
+  }
+
+  function calculateYearsSince(dateValue, currentDate) {
+    if (!dateValue) return '';
+    const parts = dateValue.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(value => !value)) return '';
+    const today = currentDate || new Date();
+    let years = today.getFullYear() - parts[0];
+    if (today.getMonth() + 1 < parts[1] ||
+        today.getMonth() + 1 === parts[1] && today.getDate() < parts[2]) years -= 1;
+    return years >= 0 ? years : '';
+  }
+
+  function calculateAnniversaryDate(dateValue, currentDate) {
+    if (!dateValue) return '';
+    const parts = dateValue.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(value => !value)) return '';
+    const today = currentDate || new Date();
+    const month = parts[1];
+    const day = Math.min(parts[2], new Date(today.getFullYear(), month, 0).getDate());
+    return `${today.getFullYear()}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+
+  function formatMemberDate(dateValue) {
+    const match = String(dateValue || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return match ? `${Number(match[2])}/${Number(match[3])}/${match[1]}` : String(dateValue || '');
+  }
+
+  function formatDeletedMemberDate(dateValue) {
+    if (!dateValue) return '—';
+    const date = new Date(dateValue);
+    return Number.isNaN(date.getTime())
+      ? String(dateValue)
+      : date.toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function updateMemberEditorScrollCue() {
+    const scroll = document.getElementById('member-editor-scroll');
+    const cue = document.getElementById('member-editor-scroll-cue');
+    cue.hidden = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight <= 24;
   }
 
   async function submitMemberForm(event) {
     event.preventDefault();
+    if (!await window.attendanceUnlock('secretary')) return;
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.memberId = document.getElementById('edit-member-id').value.trim();
     payload.age = payload.age ? Number(payload.age) : '';
+    payload.fullName = [payload.firstName, payload.middleName, payload.lastName]
+      .map(value => String(value || '').trim()).filter(Boolean).join(' ') || payload.fullName;
     payload.isEdit = Boolean(membersPageState.editId);
     const button = document.getElementById('save-member-button');
     await window.runButtonAction(button, async () => {
       try {
         const result = await apiCall('saveMember', payload);
-        document.getElementById('member-editor').close(); showToast(result.message, 'success'); await loadMembersPage();
+        window.animatedDialogClose(document.getElementById('member-editor')); showToast(result.message, 'success'); await loadMembersPage();
       } catch (error) { showToast(error.message || 'Unable to save member.', 'error'); }
     }, payload.isEdit ? 'Updating...' : 'Saving...');
   }
 
   async function archiveMemberFromPage(member, triggerButton) {
-    if (!window.confirm(`Mark ${member.memberId} as inactive?`)) return;
+    if (!await window.attendanceUnlock('secretary')) return;
+    if (!await window.appConfirm(`Mark ${member.memberId} as inactive?`, 'Change member status')) return;
     const action = async () => {
       try { const result = await apiCall('archiveMember', member.memberId); showToast(result.message, 'success'); await loadMembersPage(); }
       catch (error) { showToast(error.message || 'Unable to update member.', 'error'); }
@@ -644,7 +1079,8 @@
   }
 
   async function trashMemberFromPage(member, triggerButton) {
-    if (!window.confirm(`Move ${member.memberId} to Trash? Attendance history will be retained.`)) return;
+    if (!await window.attendanceUnlock('secretary')) return;
+    if (!await window.appConfirm(`Move ${member.memberId} to Trash? Attendance history will be retained.`, 'Move member to trash')) return;
     const action = async () => {
       try { const result = await apiCall('moveMemberToTrash', member.memberId); showToast(result.message, 'success'); await loadMembersPage(); }
       catch (error) { showToast(error.message || 'Unable to move member.', 'error'); }
@@ -653,17 +1089,49 @@
     else { await action(); }
   }
 
+  async function trashMemberFromEditor() {
+    const memberId = membersPageState.editId;
+    const member = membersPageState.rows.find(row => row.memberId === memberId);
+    if (!memberId || !member) {
+      showToast('This member is no longer available. Reload the directory and try again.', 'error');
+      return;
+    }
+    if (!await window.attendanceUnlock('secretary')) return;
+    if (!await window.appConfirm(
+      `Move ${member.name || member.memberId} (${member.memberId}) to Trash? Attendance history will be retained, and you can restore this member later.`,
+      'Move member to Trash'
+    )) return;
+    const button = document.getElementById('delete-member-button');
+    await window.runButtonAction(button, async () => {
+      try {
+        const result = await apiCall('moveMemberToTrash', member.memberId);
+        window.animatedDialogClose(document.getElementById('member-editor'));
+        showToast(result.message, 'success');
+        await loadMembersPage();
+      } catch (error) {
+        showToast(error.message || 'Unable to move member to Trash.', 'error');
+      }
+    }, 'Moving to Trash...');
+  }
+
   function renderDirectoryMemberDetails(member) {
     const row = document.createElement('tr'); row.className = 'directory-member-detail-row';
     const cell = document.createElement('td'); cell.colSpan = 11;
     const grid = document.createElement('div'); grid.className = 'detail-grid directory-detail-grid';
     [
       ['Member ID', member.memberId], ['Full name', member.name], ['Contact number', member.contactNumber],
-      ['Email', member.email], ['Age', member.age], ['Birthday', member.birthday], ['Sabbath Date', member.sabbathDate], ['Gender', member.gender],
-      ['Category', member.category], ['Membership status', member.membershipStatus], ['Activity status', member.activityStatus],
-      ['Student status', member.studentStatus], ['Employment status', member.employmentStatus], ['Committees', member.committees],
+      ['Email', member.email], ['Age', member.age], ['Birth Date', formatMemberDate(member.birthday)],
+      ['Baptismal Date', formatMemberDate(member.baptismalDate)], ['Years in Church', member.yearsInChurch],
+      ['Sabbath Date (this year)', formatMemberDate(member.sabbathDate)], ['Full Address', member.address], ['Gender', member.gender],
+      ['Category', member.category], ['Church status', member.membershipStatus], ['Activity status', member.activityStatus],
+      ['Student status', member.studentStatus], ['Employment status', member.employmentStatus],
+      ['Socio-Economic Status', member.socioEconomicStatus], ['Condition', member.condition],
+      ['Church Committee', member.committees], ['Multiple Committee', member.multipleCommittee],
+      ['Former KNC / MCGI Teens', member.formerKnc], ['Youth with Baptized Parent/s', member.parentBaptismStatus],
+      ['MCGI FB Online Community', member.fbOnlineCommunity], ['MCGI.TV', member.mcgiTv],
       ['Attendance rate', formatPercent(member.attendancePercent)], ['Last attended', member.lastAttendanceDate],
-      ['Registered', member.dateRegistered], ['Attendance count', formatNumber(member.attendanceCount)], ['Notes', member.notes]
+      ['Registered', member.dateRegistered], ['Attendance count', formatNumber(member.attendanceCount)],
+      ['Account Remarks', member.accountRemarks], ['Notes', member.notes]
     ].forEach(([label, value]) => {
       const field = document.createElement('div'); field.className = 'directory-detail-field';
       const title = document.createElement('span'); title.textContent = label;
@@ -673,9 +1141,7 @@
     });
     const actions = document.createElement('div'); actions.className = 'dialog-actions';
     actions.append(
-      directoryDetailAction('Edit', 'edit', () => openMemberEditor(member)),
-      directoryDetailAction('Archive', 'inventory_2', (e) => archiveMemberFromPage(member, e.currentTarget)),
-      directoryDetailAction('Delete', 'delete', (e) => trashMemberFromPage(member, e.currentTarget))
+      directoryDetailAction('Edit', 'edit', () => openMemberEditor(member))
     );
     cell.append(grid, actions); row.appendChild(cell); return row;
   }
@@ -694,31 +1160,50 @@
     return button;
   }
 
-  function showMemberDetails(member) {
+  async function showMemberDetails(member) {
+    if (!membersPageState.membersUnlocked) {
+      membersPageState.pendingMemberReveal = member.memberId;
+      if (!await window.attendanceUnlock('secretary')) {
+        membersPageState.pendingMemberReveal = null;
+        return;
+      }
+      if (membersPageState.accessRefresh) await membersPageState.accessRefresh;
+      if (!membersPageState.membersUnlocked) {
+        await loadMembersPage();
+        membersPageState.expandedMember = member.memberId;
+        renderMembersDirectory();
+      }
+      return;
+    }
     membersPageState.expandedMember = membersPageState.expandedMember === member.memberId ? null : member.memberId;
     renderMembersDirectory();
   }
 
   async function showMemberTrash() {
+    if (!await window.attendanceUnlock('secretary')) return;
     const body = document.getElementById('trash-member-rows'); body.replaceChildren();
     try {
       membersPageState.trash = await apiCall('getDeletedMembers');
       document.getElementById('trash-count').textContent = formatNumber(membersPageState.trash.length);
+      document.getElementById('trash-count').hidden = false;
       if (!membersPageState.trash.length) {
         const row = body.insertRow(); const cell = row.insertCell();
-        cell.colSpan = 3; cell.className = 'module-empty'; cell.textContent = 'Trash is empty.';
+        cell.colSpan = 4; cell.className = 'module-empty'; cell.textContent = 'Trash is empty.';
       }
       membersPageState.trash.forEach(member => {
         const row = body.insertRow();
         row.insertCell().textContent = member.memberId;
         row.insertCell().textContent = member.name || 'Name not recorded';
+        row.insertCell().textContent = formatDeletedMemberDate(member.deletedAt);
         const actions = row.insertCell();
         actions.appendChild(actionButton('restore', 'Restore member', async () => {
+          if (!await window.attendanceUnlock('secretary')) return;
           try { const result = await apiCall('restoreDeletedMember', member.memberId); showToast(result.message, 'success'); await showMemberTrash(); await loadMembersPage(); }
           catch (error) { showToast(error.message || 'Unable to restore member.', 'error'); }
         }));
       });
-      document.getElementById('member-trash-dialog').showModal();
+      const dialog = document.getElementById('member-trash-dialog');
+      if (!dialog.open) dialog.showModal();
     } catch (error) { showToast(error.message || 'Unable to load Trash.', 'error'); }
   }
 
@@ -739,18 +1224,29 @@
   async function importMemberCsv(file) {
     if (!file) return;
     try {
+      if (!await window.attendanceUnlock('secretary')) return;
       const rows = parseMemberCsv(await file.text());
       if (rows.length < 2) throw new Error('The CSV needs a header row and at least one member.');
       const headers = rows[0].map(v => v.trim().toLowerCase().replace(/[^a-z0-9]/g, ''));
       const column = aliases => headers.findIndex(h => aliases.includes(h));
       const objects = rows.slice(1).map(row => ({
         memberId: row[column(['memberid'])] || '', fullName: row[column(['fullname', 'membername', 'name'])] || '',
+        firstName: row[column(['firstname', 'givenname'])] || '', middleName: row[column(['middlename'])] || '',
+        lastName: row[column(['lastname', 'surname', 'familyname'])] || '',
         contactNumber: row[column(['contactnumber', 'phonenumber', 'mobilenumber', 'phone'])] || '',
-        membershipStatus: row[column(['membershipstatus'])] || 'Active', category: row[column(['membercategory', 'category'])] || 'Junior',
+        membershipStatus: row[column(['membershipstatus', 'churchstatus'])] || 'Active (Locale)', category: row[column(['membercategory', 'category'])] || 'Junior',
         gender: row[column(['gender'])] || '', age: row[column(['age'])] || '',
         birthday: row[column(['birthday', 'birthdate', 'dateofbirth'])] || '',
-        sabbathDate: row[column(['sabbathdate', 'sabbath'])] || '', committees: row[column(['committees'])] || '',
-        studentStatus: row[column(['studentstatus'])] || '', employmentStatus: row[column(['employmentstatus'])] || '', notes: row[column(['notes'])] || ''
+        baptismalDate: row[column(['baptismaldate'])] || row[column(['sabbathdate', 'sabbath'])] || '',
+        committees: row[column(['committees', 'churchcommittee'])] || '',
+        multipleCommittee: row[column(['multiplecommittee', 'multiplecommittees'])] || '',
+        socioEconomicStatus: row[column(['socioeconomicstatus'])] || '', condition: row[column(['condition'])] || '',
+        parentBaptismStatus: row[column(['parentbaptismstatus', 'youthwithbaptizedparents'])] || '',
+        formerKnc: row[column(['formerknc', 'formerkncmcgiteensbeforebaptized'])] || '',
+        address: row[column(['fulladdress', 'address'])] || '',
+        fbOnlineCommunity: row[column(['mcgifbonlinecommunity'])] || '', mcgiTv: row[column(['mcgitv'])] || '',
+        studentStatus: row[column(['studentstatus'])] || '', employmentStatus: row[column(['employmentstatus'])] || '',
+        notes: row[column(['notes'])] || '', accountRemarks: row[column(['accountremarks'])] || ''
       })).filter(m => m.memberId);
       if (!objects.length) throw new Error('No rows contain a Member ID column value.');
       const result = await apiCall('importMembers', objects); showToast(result.message, 'success'); await loadMembersPage();
@@ -760,8 +1256,20 @@
 
   function exportMembersCsv() {
     const data = selectedMembers();
-    const columns = ['Member ID','Full Name','Contact Number','Birthday','Sabbath Date','Membership Status','Member Category','Activity Status','Committees','Attendance Percentage','Last Attendance Date'];
-    const rows = [columns, ...data.map(m => [m.memberId,m.name,m.contactNumber,m.birthday,m.sabbathDate,m.membershipStatus,m.category,m.activityStatus,m.committees,m.attendancePercent === null ? '' : (m.attendancePercent * 100).toFixed(1) + '%',m.lastAttendanceDate])];
+    const columns = [
+      'No.','Member ID','Church Status','Last Name','First Name','Middle Name','Full Name','Contact Number',
+      'Gender','Baptismal Date','Years in Church','Sabbath Date','Socio-Economic Status','Condition','Church Committee',
+      'Multiple Committee','Former KNC / MCGI Teens Before Baptized?','Birth Date','Age','Full Address',
+      'Youth with Baptized Parent/s','MCGI FB Online Community','MCGI.TV','Account Remarks',
+      'Attendance Percentage','Last Attendance Date'
+    ];
+    const rows = [columns, ...data.map(m => [
+      m.number,m.memberId,m.membershipStatus,m.lastName,m.firstName,m.middleName,m.name,m.contactNumber,
+      m.gender,formatMemberDate(m.baptismalDate),m.yearsInChurch,formatMemberDate(m.sabbathDate),m.socioEconomicStatus,m.condition,m.committees,
+      m.multipleCommittee,m.formerKnc,formatMemberDate(m.birthday),m.age,m.address,m.parentBaptismStatus,
+      m.fbOnlineCommunity,m.mcgiTv,m.accountRemarks,
+      m.attendancePercent === null ? '' : (m.attendancePercent * 100).toFixed(1) + '%',m.lastAttendanceDate
+    ])];
     const csv = rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
@@ -776,20 +1284,48 @@
   _membersResizeObserver.observe(document.documentElement);
 
   function bindMembersPage() {
+    const editorScroll = document.getElementById('member-editor-scroll');
+    editorScroll.addEventListener('scroll', updateMemberEditorScrollCue, { passive: true });
+    document.getElementById('member-editor-scroll-cue').addEventListener('click', () => {
+      editorScroll.scrollBy({ top: Math.max(editorScroll.clientHeight * 0.7, 180), behavior: 'smooth' });
+    });
     ['member-page-search','member-status-filter','member-category-filter','member-activity-filter','member-committee-filter']
       .forEach(id => document.getElementById(id).addEventListener(
         id === 'member-page-search' ? 'input' : 'change',
         () => { membersPageState.page = 1; renderMembersDirectory(); }
       ));
     document.getElementById('add-member-button').addEventListener('click', () => openMemberEditor(null));
+    document.getElementById('member-trash-button').addEventListener('click', showMemberTrash);
     document.getElementById('member-editor-form').addEventListener('submit', submitMemberForm);
-    document.getElementById('trash-members-button').addEventListener('click', event => window.runButtonAction(event.currentTarget, showMemberTrash, 'Loading trash...'));
-    document.getElementById('import-members-button').addEventListener('click', () => document.getElementById('member-csv-file').click());
-    document.getElementById('member-csv-file').addEventListener('change', event => {
-      const file = event.target.files[0];
-      if (file) window.runButtonAction(document.getElementById('import-members-button'), () => importMemberCsv(file), 'Importing...');
-    });
-    document.getElementById('export-members-button').addEventListener('click', exportMembersCsv);
+    document.getElementById('delete-member-button').addEventListener('click', trashMemberFromEditor);
+    ['edit-member-first-name','edit-member-middle-name','edit-member-last-name','edit-member-birthday','edit-member-baptismal-date']
+      .forEach(id => {
+        const field = document.getElementById(id);
+        field.addEventListener('input', updateAutomaticMemberFields);
+        field.addEventListener('change', updateAutomaticMemberFields);
+      });
   }
   bindMembersPage();
+  ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {
+    window.addEventListener(eventName, event => {
+      if (!['secretary', 'admin'].includes(event.detail?.role) || state.page !== 'Members') return;
+      if (eventName === 'attendance-role-unlocked') {
+        const revealMember = membersPageState.pendingMemberReveal;
+        membersPageState.pendingMemberReveal = null;
+        membersPageState.accessRefresh = loadMembersPage().then(() => {
+          if (revealMember) {
+            membersPageState.expandedMember = revealMember;
+            renderMembersDirectory();
+          }
+        }).finally(() => {
+          membersPageState.accessRefresh = null;
+        });
+      } else {
+        membersPageState.expandedMember = null;
+        membersPageState.accessRefresh = loadMembersPage().finally(() => {
+          membersPageState.accessRefresh = null;
+        });
+      }
+    });
+  });
 </script>
