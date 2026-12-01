@@ -124,10 +124,17 @@ function requestAttendanceAccess() {
   return accessPromptPromise;
 }
 
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const attendanceApiUrl = `${apiBaseUrl}/api`;
+const attendanceApiUrl = supabaseUrl
+  ? `${supabaseUrl}/functions/v1/attendance-api`
+  : `${apiBaseUrl}/api`;
 
 window.attendanceApiCall = async (method, args) => {
+  if (supabaseUrl && !supabaseAnonKey) {
+    throw new Error('Supabase API is selected but its public anon key is not configured.');
+  }
   const roleUnlocks = {};
   for (const role of roles) {
     try {
@@ -138,9 +145,14 @@ window.attendanceApiCall = async (method, args) => {
     }
   }
 
+  const headers = { 'Content-Type': 'application/json' };
+  if (supabaseUrl) {
+    headers.apikey = supabaseAnonKey;
+    headers.Authorization = `Bearer ${supabaseAnonKey}`;
+  }
   const response = await fetch(attendanceApiUrl, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ method, args: args || [], roleUnlocks })
   });
   let data;

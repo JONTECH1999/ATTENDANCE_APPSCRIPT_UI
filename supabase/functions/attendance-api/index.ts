@@ -49,6 +49,8 @@ const editRoleByMethod: Record<string, string> = {
   syncMemberAttendanceRollups: 'secretary',
   applyAttendanceChanges: 'secretary',
   saveCleanerAssignment: 'operations',
+  saveCleanerMaterialAssignments: 'operations',
+  updateCleanerAttendance: 'operations',
   deleteCleanerAssignment: 'operations',
   saveCleanerEligibilityConfig: 'operations',
   saveAuditingMemberEligibility: 'auditor',
@@ -275,6 +277,27 @@ function serviceClient() {
 async function hashUnlockToken(token: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function removeExpiredRoleUnlocks(client: SupabaseClient) {
+  const { error } = await client.from('attendance_public_role_unlocks')
+    .delete()
+    .lt('expires_at', new Date().toISOString());
+  if (error) throw error;
+}
+
+async function issueRoleUnlock(client: SupabaseClient, role: string) {
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>
+    byte.toString(16).padStart(2, '0')
+  ).join('');
+  const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+  const { error } = await client.from('attendance_public_role_unlocks').insert({
+    token_hash: await hashUnlockToken(token),
+    role,
+    expires_at: expiresAt
+  });
+  if (error) throw error;
+  return { token, expiresAt };
 }
 
 async function hasEditUnlock(client: SupabaseClient, role: string) {
@@ -528,6 +551,11 @@ function manilaToday() {
     month: '2-digit',
     day: '2-digit'
   }).format(new Date());
+}
+
+function monthEndDate(month: string) {
+  const [year, monthNumber] = month.split('-').map(Number);
+  return new Date(Date.UTC(year, monthNumber, 0)).toISOString().slice(0, 10);
 }
 
 function manilaWallClockTimestamp() {
@@ -2461,6 +2489,7 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
       row: index + 2,
       memberId: row.member_id,
       name: row.member_data.full_name || [row.member_data.first_name, row.member_data.last_name].filter(Boolean).join(' '),
+      deletedAt: row.deleted_at || '',
       ...(membersUnlocked ? { values: row.member_data } : {})
     }));
   }
@@ -2930,6 +2959,21 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     return await eventHistory(client);
   }
 
+  if (method === 'getYouthEventHistory') {
+    return (await eventHistory(client)).map(cycle => ({
+      eventId: cycle.eventId,
+      eventName: cycle.eventName,
+      startDate: cycle.startDate,
+      endDate: cycle.endDate,
+      eventDate: cycle.eventDate,
+      dateRange: cycle.dateRange,
+      batchCount: cycle.batchCount,
+      attendanceCount: cycle.attendanceCount,
+      totalMarks: cycle.totalMarks,
+      scheduleName: cycle.scheduleName
+    }));
+  }
+
   if (method === 'getEventHistoryDetails') {
     await requireRole(client, readableRoles);
     const [history, members, records, events] = await Promise.all([
@@ -3052,7 +3096,9 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     if (error) throw error;
     return (data || []).map(row => ({
       assignmentId: row.assignment_id, eventDate: row.event_date, eventLabel: row.event_label,
-      memberId: row.member_id, memberName: row.member_name, assignedAt: row.assigned_at
+      memberId: row.member_id, memberName: row.member_name, assignedAt: row.assigned_at,
+      attendanceStatus: ['present', 'absent', 'excused'].includes(row.attendance_status) ? row.attendance_status : 'present',
+      bringTask: row.bring_task || ''
     }));
   }
 
@@ -3068,7 +3114,9 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
       const key = `${row.event_date}|||${row.event_label}`;
       const group = groups.get(key) || { eventDate: row.event_date, eventLabel: row.event_label, members: [] };
       (group.members as Record<string, unknown>[]).push({
-        assignmentId: row.assignment_id, memberId: row.member_id, memberName: row.member_name, assignedAt: row.assigned_at
+        assignmentId: row.assignment_id, memberId: row.member_id, memberName: row.member_name, assignedAt: row.assigned_at,
+        attendanceStatus: ['present', 'absent', 'excused'].includes(row.attendance_status) ? row.attendance_status : 'present',
+        bringTask: row.bring_task || ''
       });
       groups.set(key, group);
     }
@@ -3082,17 +3130,105 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     const label = String(input?.eventLabel || 'Thanksgiving').trim();
     const assignees = input?.assignees;
     if (!date || !Array.isArray(assignees) || !assignees.length) throw new Error('Choose an event date and at least one cleaner.');
-    const rows = (assignees as Record<string, unknown>[]).map((person, index) => ({
-      assignment_id: `CL-${date}-${index + 1}-${crypto.randomUUID().slice(0, 6)}`,
-      event_date: date, event_label: label, member_id: String(person.memberId || '').trim(),
-      member_name: String(person.memberName || '').trim()
-    }));
+    if (date > manilaToday()) throw new Error('Cleaner assignments cannot be scheduled for a future date.');
+    const rows = (assignees as Record<string, unknown>[]).map((person, index) => {
+      const requestedStatus = String(person.attendanceStatus || 'present').trim().toLowerCase();
+      return {
+        assignment_id: `CL-${date}-${index + 1}-${crypto.randomUUID().slice(0, 6)}`,
+        event_date: date, event_label: label, member_id: String(person.memberId || '').trim(),
+        member_name: String(person.memberName || '').trim(),
+        attendance_status: requestedStatus === 'unmarked' ? 'present' : requestedStatus,
+        bring_task: String(person.bringTask || '').trim()
+      };
+    });
     if (rows.some(row => !row.member_id)) throw new Error('Each cleaner assignment needs a member ID.');
+    if (rows.some(row => !['present', 'absent', 'excused'].includes(row.attendance_status) ||
+      row.bring_task.length > 160)) {
+      throw new Error('Cleaner attendance or tool/task details are invalid.');
+    }
     const { error: deleteError } = await client.from('cleaner_assignments').delete().eq('event_date', date).eq('event_label', label);
     if (deleteError) throw deleteError;
     const { error } = await client.from('cleaner_assignments').insert(rows);
     if (error) throw error;
     return { success: true, message: `${rows.length} cleaner${rows.length === 1 ? '' : 's'} saved for ${label} on ${date}.` };
+  }
+
+  if (method === 'updateCleanerAttendance') {
+    const input = args[0] as Record<string, unknown> | undefined;
+    const assignmentId = String(input?.assignmentId || '').trim();
+    const requestedStatus = String(input?.attendanceStatus || 'present').trim().toLowerCase();
+    const attendanceStatus = requestedStatus === 'unmarked' ? 'present' : requestedStatus;
+    const bringTask = String(input?.bringTask || '').trim();
+    if (!assignmentId || !['present', 'absent', 'excused'].includes(attendanceStatus) ||
+      bringTask.length > 160) {
+      throw new Error('Cleaner task notes must be under 160 characters.');
+    }
+    const { data, error } = await client.from('cleaner_assignments').update({
+      attendance_status: attendanceStatus, bring_task: bringTask
+    }).eq('assignment_id', assignmentId).select('assignment_id').maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('The cleaner assignment was not found. Refresh the history and try again.');
+    return { success: true, message: 'Cleaner bring/task note saved.' };
+  }
+
+  if (method === 'getCleanerMaterialAssignments') {
+    const { data, error } = await client.from('cleaner_material_assignments').select('*').order('month');
+    if (error) throw error;
+    return (data || []).flatMap(row => Array.isArray(row.assignments)
+      ? row.assignments.map((assignment: Record<string, unknown>) => ({
+        month: row.month,
+        memberId: assignment.memberId,
+        memberName: assignment.memberName,
+        material: assignment.material,
+        commitDate: assignment.commitDate || '',
+        bringDate: assignment.bringDate || ''
+      }))
+      : []);
+  }
+
+  if (method === 'saveCleanerMaterialAssignments') {
+    const input = args[0] as Record<string, unknown> | undefined;
+    const month = String(input?.month || '').trim();
+    const assignments = input?.assignments;
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || !Array.isArray(assignments) || assignments.length > 500) {
+      throw new Error('Choose a valid month and provide no more than 500 member/material assignments.');
+    }
+
+    const seenAssignments = new Set<string>();
+    const normalizedAssignments = assignments.map((item: unknown) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error('Each assignment must include a member and a material.');
+      }
+      const assignment = item as Record<string, unknown>;
+      const memberId = String(assignment.memberId || '').trim();
+      const memberName = String(assignment.memberName || '').trim();
+      const material = String(assignment.material || '').trim();
+      const commitDate = isoDate(assignment.commitDate);
+      const bringDate = isoDate(assignment.bringDate);
+      const key = JSON.stringify([memberId.toLowerCase(), material.toLowerCase()]);
+      if (!memberId || !memberName || !material || material.length > 120 || !commitDate || !bringDate ||
+        bringDate.slice(0, 7) !== month || commitDate > bringDate || seenAssignments.has(key)) {
+        throw new Error('Each row needs a member, material, valid dates, a bring date in the selected month, and a unique member/material pair.');
+      }
+      seenAssignments.add(key);
+      return { memberId, memberName, material, commitDate, bringDate };
+    });
+
+    const assignmentId = `CM-${month}`;
+    if (normalizedAssignments.length) {
+      const { error } = await client.from('cleaner_material_assignments').upsert({
+        assignment_id: assignmentId, month, assignments: normalizedAssignments,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'month' });
+      if (error) throw error;
+    } else {
+      const { error } = await client.from('cleaner_material_assignments').delete().eq('assignment_id', assignmentId);
+      if (error) throw error;
+    }
+    return {
+      success: true,
+      message: `${normalizedAssignments.length} cleaning material assignment${normalizedAssignments.length === 1 ? '' : 's'} saved for ${month}.`
+    };
   }
 
   if (method === 'deleteCleanerAssignment') {
@@ -3175,19 +3311,24 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     if (historyError) throw historyError;
     const monthCollections = collections || [];
     const monthTransactions = (transactions || []).filter(row => row.month === monthValue);
+    const cutoffDate = monthEndDate(monthValue);
     const collected = monthCollections.reduce((sum, row) => sum + Number(row.paid_amount || 0), 0);
     const remitted = monthTransactions.filter(row => row.type === 'Remittance').reduce((sum, row) => sum + Number(row.amount), 0);
     const cityFundAllocated = monthTransactions.filter(row => row.category === 'City Youth Fund').reduce((sum, row) => sum + Number(row.amount), 0);
     const otherExpenses = monthTransactions.filter(row => String(row.category).toLowerCase() === 'other')
       .reduce((sum, row) => sum + Number(row.amount), 0);
-    const currentMonth = manilaToday().slice(0, 7);
-    const collectedAll = (allCollections || []).filter(row => row.month <= currentMonth)
+    const collectedAll = (allCollections || []).filter(row => row.month <= monthValue)
       .reduce((sum, row) => sum + Number(row.paid_amount || 0), 0);
-    const incomeAndExpenses = (transactions || []).reduce((balance, row) => {
+    const transactionsThroughMonth = (transactions || []).filter(row =>
+      String(row.date || `${row.month}-01`) <= cutoffDate
+    );
+    const incomeAndExpenses = transactionsThroughMonth.reduce((balance, row) => {
       if (row.type === 'Opening Balance' || row.type === 'Income') return balance + Number(row.amount);
       if (row.type === 'Expense' || row.type === 'Allocation' || row.type === 'Remittance') return balance - Number(row.amount);
       return balance;
     }, collectedAll);
+    const remittedAll = transactionsThroughMonth.filter(row => row.type === 'Remittance')
+      .reduce((sum, row) => sum + Number(row.amount), 0);
     return {
       month: monthValue, today: manilaToday(), currency: 'PHP', roster,
       notApplicableMemberIds,
@@ -3211,6 +3352,7 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
       transactions: monthTransactions.slice(0, 50).map(row => ({
         transactionId: row.transaction_id, date: row.date, month: row.month, type: row.type,
         category: row.category, amount: Number(row.amount), description: row.description,
+        paymentMethod: row.payment_method || '',
         createdAt: row.created_at, createdBy: row.created_by
       })),
       summary: {
@@ -3220,8 +3362,7 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
         collected, remitted, pendingRemittance: Math.max(0, collected - remitted),
         cityFundExpenses: cityFundAllocated, cityFundAllocated, cityFundBalance: Math.max(0, cityFundAllocated),
         otherExpenses, monthEndBalance: incomeAndExpenses, currentBalance: incomeAndExpenses,
-        totalPendingRemittance: Math.max(0, collectedAll -
-          (transactions || []).filter(row => row.type === 'Remittance').reduce((sum, row) => sum + Number(row.amount), 0))
+        totalPendingRemittance: Math.max(0, collectedAll - remittedAll)
       }
     };
   }
@@ -3237,14 +3378,17 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     if (error) throw error;
     let rows = transactions || [];
     if (type === 'fund') rows = rows.filter(row =>
-      ['Opening Balance', 'Income', 'Remittance', 'Expense', 'Allocation'].includes(row.type));
-    else if (type === 'emergency') rows = rows.filter(row => ['Income', 'Remittance', 'Expense', 'Opening Balance'].includes(row.type));
+      ['Opening Balance', 'Income', 'Remittance', 'Expense', 'Allocation', 'Treasurer Handover'].includes(row.type) &&
+      String(row.date || `${row.month}-01`) <= monthEndDate(month));
+    else if (type === 'emergency') rows = rows.filter(row =>
+      ['Income', 'Remittance', 'Expense', 'Opening Balance', 'Treasurer Handover'].includes(row.type));
     else if (type === 'all') rows = rows.filter(row => row.month === month);
     else rows = rows.filter(row => row.month === month && ['Expense', 'Allocation'].includes(row.type) &&
       row.category === (type === 'city' ? 'City Youth Fund' : 'Other'));
     const mapped = rows.map(row => ({
       transactionId: row.transaction_id, date: row.date, month: row.month, type: row.type,
       category: row.category, amount: Number(row.amount), description: row.description,
+      paymentMethod: row.payment_method || '',
       createdAt: row.created_at, createdBy: row.created_by
     }));
     if (type === 'all') {
@@ -3262,7 +3406,7 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
         const { data: page, error: collectionsError } = await client.from('auditing_collections')
           .select('record_id, month, collection_date, paid_amount, name, member_id')
           .gt('paid_amount', 0)
-          .lte('month', manilaToday().slice(0, 7))
+          .lte('month', month)
           .order('month', { ascending: true })
           .order('record_id', { ascending: true })
           .range(from, from + 999);
@@ -3343,14 +3487,16 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     const category = String(input.category || '').trim();
     const amount = Number(input.amount);
     const description = String(input.description || '').trim().slice(0, 500);
+    const paymentMethod = String(input.paymentMethod || '').trim();
     if (!date || date.slice(0, 7) !== month || date > manilaToday() ||
       !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || !Number.isFinite(amount) || amount <= 0 ||
-      !['Income', 'Remittance', 'Expense', 'Allocation'].includes(type)) {
+      !['Income', 'Remittance', 'Expense', 'Allocation', 'Treasurer Handover'].includes(type)) {
       throw new Error('Enter a valid fund transaction.');
     }
     if (type === 'Income' && category !== 'Other Income' || type === 'Allocation' && category !== 'City Youth Fund' ||
       type === 'Remittance' && category !== 'Emergency Fund' ||
       type === 'Expense' && !['City Youth Fund', 'Other'].includes(category) ||
+      type === 'Treasurer Handover' && (category !== 'Treasurer Handover' || !['Envelope', 'GCash'].includes(paymentMethod)) ||
       (type === 'Income' || type === 'Expense') && category === 'Other' && !description ||
       type === 'Income' && !description) throw new Error('The transaction type, category, or description is invalid.');
     const [
@@ -3376,11 +3522,31 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
       if (amount > balance + .001) throw new Error(`This expense exceeds the Local Youth Fund balance of PHP ${Math.max(0, balance).toFixed(2)}.`);
     }
     const transactionId = crypto.randomUUID();
-    const { error } = await client.from('auditing_fund_transactions').insert({
+    const transaction: Record<string, unknown> = {
       transaction_id: transactionId, date, month, type, category, amount, description, created_by: profile.email
-    });
+    };
+    if (type === 'Treasurer Handover') transaction.payment_method = paymentMethod;
+    const { error } = await client.from('auditing_fund_transactions').insert(transaction);
     if (error) throw error;
-    return { transactionId, message: `${type === 'Allocation' ? 'City Youth Fund allocation' : type === 'Remittance' ? 'Remittance' : `${category} expense`} of PHP ${amount.toFixed(2)} recorded.` };
+    const message = type === 'Treasurer Handover'
+      ? `PHP ${amount.toFixed(2)} handed to the Treasurer via ${paymentMethod} recorded.`
+      : `${type === 'Allocation' ? 'City Youth Fund allocation' : type === 'Remittance' ? 'Remittance' : `${category} expense`} of PHP ${amount.toFixed(2)} recorded.`;
+    return { transactionId, message };
+  }
+
+  if (method === 'authorizeAttendanceAccess') {
+    const supplied = typeof args[0] === 'string' ? args[0] : '';
+    const matchingRoles = Object.entries(rolePasswordSecrets)
+      .filter(([, secretName]) => {
+        const configured = Deno.env.get(secretName);
+        return Boolean(configured) && passwordsMatch(supplied, configured!);
+      })
+      .map(([role]) => role);
+    if (!matchingRoles.length) throw new Error('Incorrect password.');
+    await removeExpiredRoleUnlocks(client);
+    const unlocks: Record<string, { token: string; expiresAt: string }> = {};
+    for (const role of matchingRoles) unlocks[role] = await issueRoleUnlock(client, role);
+    return { success: true, unlocks };
   }
 
   if (method === 'authorizeAttendanceRole') {
@@ -3391,23 +3557,8 @@ async function handleMethod(client: SupabaseClient, method: string, args: unknow
     if (!configured) throw new Error(`The ${role} edit password is not configured by the administrator.`);
     const supplied = typeof args[1] === 'string' ? args[1] : '';
     if (!passwordsMatch(supplied, configured)) throw new Error('Incorrect password.');
-    const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>
-      byte.toString(16).padStart(2, '0')
-    ).join('');
-    const tokenHash = await hashUnlockToken(token);
-    const expiresAt = new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString();
-    const { error: cleanupError } = await client
-      .from('attendance_public_role_unlocks')
-      .delete()
-      .lt('expires_at', new Date().toISOString());
-    if (cleanupError) throw cleanupError;
-    const { error } = await client.from('attendance_public_role_unlocks').insert({
-      token_hash: tokenHash,
-      role,
-      expires_at: expiresAt
-    });
-    if (error) throw error;
-    return { success: true, token, expiresAt };
+    await removeExpiredRoleUnlocks(client);
+    return { success: true, ...await issueRoleUnlock(client, role) };
   }
 
   if (method === 'suggestFastAttendanceFromText') {
