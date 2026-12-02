@@ -1,4 +1,4 @@
-const CACHE_NAME = "ascoville-youth-shell-v125";
+const CACHE_NAME = "ascoville-youth-shell-v127";
 const LEGACY_COMMUNITY_IMAGE_CACHE = "ascoville-youth-community-images-v1";
 const APP_SHELL = [
   "./",

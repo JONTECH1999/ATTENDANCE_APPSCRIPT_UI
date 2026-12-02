@@ -1,5 +1,5 @@
 (() => {
-  const unlockStorageKey = "attendance-role-unlocked-secretary";
+  const unlockStorageKey = "attendance-role-unlocked-youth_attendance";
   const elements = {
     message: document.querySelector("#attendance-message"),
     dateDisplay: document.querySelector("#attendance-selected-date"),
@@ -35,7 +35,7 @@
     scheduleWasManuallySelected: false,
     priorityEventId: "",
     priorityScheduleId: "",
-    membersUnlocked: false,
+    attendanceUnlocked: false,
     unlock: null,
     unlockPrompt: null,
     loading: false,
@@ -55,8 +55,8 @@
     return `${value("year")}-${value("month")}-${value("day")}`;
   }
 
-  function attendanceCacheKey(date, eventId, scheduleId, privateAccess) {
-    return `attendance:d1:${privateAccess ? "secretary" : "public"}:${date}:${eventId || "all"}:${scheduleId || "all"}`;
+  function attendanceCacheKey(date, eventId, scheduleId, authorizedAccess) {
+    return `attendance:d1:${authorizedAccess ? "youth-attendance" : "public"}:${date}:${eventId || "all"}:${scheduleId || "all"}`;
   }
 
   function showMessage(message, type = "info") {
@@ -67,14 +67,17 @@
 
   function expireUnlock() {
     state.unlock = null;
-    state.membersUnlocked = false;
+    state.attendanceUnlocked = false;
     try {
       sessionStorage.removeItem(unlockStorageKey);
     } catch (error) {
       console.warn("Expired attendance unlock could not be cleared:", error);
     }
-    showMessage("Secretary access expired. Attendance recording is locked again.", "info");
-    loadAttendance();
+    state.loadError = "Attendance page access expired. Enter the page password to continue.";
+    renderRoster();
+    void promptAttendancePassword().then((unlocked) => {
+      if (unlocked) loadAttendance();
+    });
   }
 
   function scheduleUnlockExpiry(expiresAt) {
@@ -597,13 +600,13 @@
     state.members = [];
     state.records = [];
     state.marks = Object.create(null);
-    state.membersUnlocked = false;
+    state.attendanceUnlocked = false;
     state.loading = true;
     state.loadError = "";
     renderRoster();
     const unlock = readUnlock();
-    const privateAccess = Boolean(unlock);
-    const cacheKey = attendanceCacheKey(date, previousEventId, previousScheduleId, privateAccess);
+    const authorizedAccess = Boolean(unlock);
+    const cacheKey = attendanceCacheKey(date, previousEventId, previousScheduleId, authorizedAccess);
     let selectionChanged = false;
     try {
       await window.YouthDeviceCache.load(
@@ -615,7 +618,7 @@
             state.members = result.members || [];
             state.events = eventsForDate(result.events || [], date);
             state.records = result.records || [];
-            state.membersUnlocked = Boolean(result.secretaryUnlocked);
+            state.attendanceUnlocked = Boolean(result.attendanceUnlocked);
             state.priorityEventId = result.priorityEventId || "";
             state.priorityScheduleId = result.priorityScheduleId || "";
             renderEventOptions(previousEventId, previousScheduleId);
@@ -645,9 +648,9 @@
           }
         },
         {
-          privateData: privateAccess,
-          authorized: privateAccess,
-          cacheIf: result => !privateAccess || Boolean(result.secretaryUnlocked)
+          privateData: authorizedAccess,
+          authorized: authorizedAccess,
+          cacheIf: result => !authorizedAccess || Boolean(result.attendanceUnlocked)
         }
       );
       if (requestId !== state.requestId) return;
@@ -667,7 +670,7 @@
     }
   }
 
-  function promptMembersPassword() {
+  function promptAttendancePassword() {
     if (state.unlockPrompt) return state.unlockPrompt;
     elements.unlockError.textContent = "";
     elements.password.value = "";
@@ -694,7 +697,7 @@
         elements.submitUnlock.disabled = true;
         elements.unlockError.textContent = "";
         try {
-          const result = await apiCall("authorizeAttendanceRole", "secretary", elements.password.value);
+          const result = await apiCall("authorizeAttendanceRole", "youth_attendance", elements.password.value);
           if (!result?.token || !result?.expiresAt) throw new Error("The unlock response was incomplete.");
           state.unlock = { token: result.token, expiresAt: result.expiresAt };
           scheduleUnlockExpiry(state.unlock.expiresAt);
@@ -720,11 +723,11 @@
     });
   }
 
-  async function ensureMembersAccess() {
-    if (state.membersUnlocked && readUnlock()) return true;
-    if (!readUnlock() && !await promptMembersPassword()) return false;
+  async function ensureAttendancePageAccess() {
+    if (state.attendanceUnlocked && readUnlock()) return true;
+    if (!readUnlock() && !await promptAttendancePassword()) return false;
     await loadAttendance();
-    return state.membersUnlocked;
+    return state.attendanceUnlocked;
   }
 
   async function toggleAttendance(memberId) {
@@ -739,7 +742,7 @@
       showMessage("Choose a valid event, schedule, and date before marking attendance.", "error");
       return;
     }
-    if ((!state.membersUnlocked || !readUnlock()) && !await ensureMembersAccess()) return;
+    if ((!state.attendanceUnlocked || !readUnlock()) && !await ensureAttendancePageAccess()) return;
     const context = currentContext();
     const status = state.marks[memberId] ? "Absent" : "Present";
     await saveAttendance(context, memberId, status);
@@ -778,7 +781,7 @@
         }
         rebuildMarks();
         const unlock = readUnlock();
-        if (unlock && state.membersUnlocked) {
+        if (unlock && state.attendanceUnlocked) {
           void window.YouthDeviceCache.save(
             attendanceCacheKey(context.date, context.eventId, context.scheduleId, true),
             {
@@ -787,7 +790,7 @@
               records: state.records,
               priorityEventId: state.priorityEventId,
               priorityScheduleId: state.priorityScheduleId,
-              membersUnlocked: true
+              attendanceUnlocked: true
             },
             { privateData: true, authorized: true }
           );
@@ -824,5 +827,15 @@
   elements.closeHistory.addEventListener("click", () => elements.historyDialog.close());
   elements.search.addEventListener("input", renderRoster);
 
-  loadAttendance();
+  async function openAttendancePage() {
+    if (!readUnlock()) {
+      state.loading = false;
+      state.loadError = "Enter the attendance page password to view this roster.";
+      renderRoster();
+      if (!await promptAttendancePassword()) return;
+    }
+    await loadAttendance();
+  }
+
+  void openAttendancePage();
 })();

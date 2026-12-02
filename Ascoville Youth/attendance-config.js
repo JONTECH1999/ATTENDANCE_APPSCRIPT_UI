@@ -1,6 +1,6 @@
 (() => {
   const apiUrl = "https://ascoville-attendance.ascovilleyouthrecords2.workers.dev/api";
-  const roles = ["secretary", "members", "operations", "auditor", "admin"];
+  const roles = ["secretary", "members", "operations", "auditor", "admin", "youth_attendance"];
 
   window.ascovilleApiCall = async (method, ...args) => {
     const roleUnlocks = {};

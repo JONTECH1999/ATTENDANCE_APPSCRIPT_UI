@@ -11,6 +11,7 @@ interface WorkerEnv extends Record<string, any> {
   ATTENDANCE_OPERATIONS_PASSWORD?: string;
   ATTENDANCE_AUDITOR_PASSWORD?: string;
   ATTENDANCE_ADMIN_PASSWORD?: string;
+  YOUTH_ATTENDANCE_PASSWORD?: string;
 }
 
 function readSecret(client: CloudflareClient, name: string) {
@@ -333,7 +334,7 @@ const publicMemberFields = new Set(['row', 'memberId', 'name', 'category', 'memb
 const publicReadMethods = new Set([
   'getAllMembers', 'getMembersDirectory', 'getMembersAccess', 'getSecretaryAccess',
   'getPublicDashboardSummary', 'getAttendanceEvents', 'getAttendanceRecords',
-  'getFastAttendanceData', 'getYouthAttendanceData', 'getTodayAttendanceSummary',
+  'getFastAttendanceData', 'getTodayAttendanceSummary',
   'getGatheringAttendanceSummary', 'getCleanerAssignments', 'getCleanersPrintView',
   'getCleanerMaterialAssignments',
   'getCleanerEligibilityConfig',
@@ -343,14 +344,16 @@ const publicReadMethods = new Set([
 ]);
 const roleReadByMethod: Record<string, string> = {
   getNextMemberId: 'secretary',
-  getDeletedMembers: 'secretary'
+  getDeletedMembers: 'secretary',
+  getYouthAttendanceData: 'youth_attendance'
 };
 const rolePasswordSecrets: Record<string, string> = {
   secretary: 'ATTENDANCE_SECRETARY_PASSWORD',
   members: 'MEMBERS_PASSWORD',
   operations: 'ATTENDANCE_OPERATIONS_PASSWORD',
   auditor: 'ATTENDANCE_AUDITOR_PASSWORD',
-  admin: 'ATTENDANCE_ADMIN_PASSWORD'
+  admin: 'ATTENDANCE_ADMIN_PASSWORD',
+  youth_attendance: 'YOUTH_ATTENDANCE_PASSWORD'
 };
 const roleUnlockDurationMs = 30 * 24 * 60 * 60 * 1000;
 const editRoleByMethod: Record<string, string> = {
@@ -359,7 +362,7 @@ const editRoleByMethod: Record<string, string> = {
   archiveMember: 'secretary',
   moveMemberToTrash: 'secretary',
   restoreDeletedMember: 'secretary',
-  saveYouthAttendance: 'secretary',
+  saveYouthAttendance: 'youth_attendance',
   saveFastAttendance: 'secretary',
   addAttendanceSchedule: 'admin',
   updateAttendanceSchedule: 'admin',
@@ -3100,12 +3103,13 @@ async function handleMethod(client: CloudflareClient, method: string, args: unkn
     const requestedDate = args[0] ? isoDate(args[0]) : manilaToday();
     const today = manilaToday();
     const date = requestedDate && requestedDate > today ? today : requestedDate;
-    const [allMembers, allEvents, allRecords, secretaryUnlocked, adminUnlocked] = await Promise.all([
+    const [allMembers, allEvents, allRecords, secretaryUnlocked, adminUnlocked, youthAttendanceUnlocked] = await Promise.all([
       fastAttendanceMembers(client),
       attendanceEvents(client),
       fastAttendanceRecords(client, date),
       hasRoleUnlock(client, 'secretary'),
-      hasRoleUnlock(client, 'admin')
+      hasRoleUnlock(client, 'admin'),
+      method === 'getYouthAttendanceData' && hasEditUnlock(client, 'youth_attendance')
     ]);
     const members = adminUnlocked ? allMembers : allMembers.map(publicMemberSummary);
     const events = (adminUnlocked ? allEvents : allEvents.map(publicAttendanceEvent)).map(event => {
@@ -3137,12 +3141,15 @@ async function handleMethod(client: CloudflareClient, method: string, args: unkn
     }
     return {
       members, events, records, priorityEventId, priorityScheduleId,
-      secretaryUnlocked
+      secretaryUnlocked,
+      attendanceUnlocked: youthAttendanceUnlocked
     };
   }
 
   if (method === 'saveFastAttendance' || method === 'saveYouthAttendance') {
-    await requireRole(client, ['secretary', 'admin']);
+    await requireRole(client, method === 'saveYouthAttendance'
+      ? ['youth_attendance']
+      : ['secretary', 'admin']);
     const eventId = String(args[0] || '');
     const scheduleId = String(args[1] || '');
     const eventDate = isoDate(args[2]);
@@ -4312,7 +4319,7 @@ async function handleApiRequest(request: Request, env: WorkerEnv) {
     const roleUnlocks = body.roleUnlocks && typeof body.roleUnlocks === 'object' && !Array.isArray(body.roleUnlocks)
       ? body.roleUnlocks as Record<string, unknown> : {};
     client.unlocks = Object.fromEntries(
-      ['secretary', 'members', 'operations', 'auditor', 'admin'].map(role => [
+      ['secretary', 'members', 'operations', 'auditor', 'admin', 'youth_attendance'].map(role => [
         role, typeof roleUnlocks[role] === 'string' ? roleUnlocks[role] : ''
       ])
     );
@@ -4328,7 +4335,10 @@ async function handleApiRequest(request: Request, env: WorkerEnv) {
     const mediaToken = data?.token || Object.values(data?.unlocks || {})
       .map((unlock: any) => unlock?.token)
       .find((token: unknown) => typeof token === 'string');
-    if ((body.method === 'authorizeAttendanceRole' || body.method === 'authorizeAttendanceAccess')
+    const youthAttendanceAuthorization = body.method === 'authorizeAttendanceRole' &&
+      body.args[0] === 'youth_attendance';
+    if (!youthAttendanceAuthorization &&
+      (body.method === 'authorizeAttendanceRole' || body.method === 'authorizeAttendanceAccess')
       && typeof mediaToken === 'string') {
       const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
       response.headers.set(
