@@ -107,6 +107,11 @@ function findRouteTransitionSourceTab() {
 }
 
 const routeTransitionSourceTab = findRouteTransitionSourceTab();
+const isAttendancePage = /(?:^|\/)attendance\.html$/i.test(window.location.pathname);
+
+if (!isAttendancePage && !routeTransitionSourceTab) {
+  window.location.replace(new URL("./attendance.html", window.location.href).href);
+}
 
 if (mobileNav && navPill) {
   window.addEventListener("resize", updateNavPill);

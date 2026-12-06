@@ -5,16 +5,44 @@
   window.ascovilleApiCall = async (method, ...args) => {
     const roleUnlocks = {};
     for (const role of roles) {
+      const key = `attendance-role-unlocked-${role}`;
+      const storage = role === "youth_attendance" ? localStorage : sessionStorage;
+      let cached = null;
       try {
-        const key = `attendance-role-unlocked-${role}`;
-        const cached = JSON.parse(sessionStorage.getItem(key) || "null");
-        if (cached?.token && Date.parse(cached.expiresAt) > Date.now()) {
-          roleUnlocks[role] = cached.token;
-        } else if (cached) {
-          sessionStorage.removeItem(key);
-        }
+        cached = JSON.parse(storage.getItem(key) || "null");
       } catch (error) {
-        console.warn("Attendance role access could not be read from this session:", error);
+        console.warn(`${role} access could not be read from its browser storage:`, error);
+      }
+      if (!cached && role === "youth_attendance") {
+        try {
+          cached = JSON.parse(sessionStorage.getItem(key) || "null");
+          if (cached) {
+            try {
+              localStorage.setItem(key, JSON.stringify(cached));
+              sessionStorage.removeItem(key);
+            } catch (error) {
+              console.warn("Youth Attendance unlock will remain limited to this session:", error);
+            }
+          }
+        } catch (error) {
+          console.warn("Youth Attendance session access could not be read:", error);
+        }
+      }
+      if (cached?.token && Date.parse(cached.expiresAt) > Date.now()) {
+        roleUnlocks[role] = cached.token;
+      } else if (cached) {
+        try {
+          storage.removeItem(key);
+        } catch (error) {
+          console.warn(`Expired ${role} access could not be cleared:`, error);
+        }
+        if (role === "youth_attendance") {
+          try {
+            sessionStorage.removeItem(key);
+          } catch (error) {
+            console.warn("Expired Youth Attendance session access could not be cleared:", error);
+          }
+        }
       }
     }
 

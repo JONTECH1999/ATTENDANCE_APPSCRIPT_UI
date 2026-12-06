@@ -1,4 +1,4 @@
-const CACHE_NAME = "ascoville-youth-shell-v127";
+const CACHE_NAME = "ascoville-youth-shell-v136";
 const LEGACY_COMMUNITY_IMAGE_CACHE = "ascoville-youth-community-images-v1";
 const APP_SHELL = [
   "./",
@@ -11,7 +11,7 @@ const APP_SHELL = [
   "./styles.css?v=202611231229",
   "./loading.css?v=202611162038",
   "./loading.js?v=202611172130",
-  "./attendance.css?v=202611172345",
+  "./attendance.css?v=202612050417",
   "./cleaners.css?v=202611180039",
   "./events.css?v=202611172345",
   "./officers.css?v=202611172345",
@@ -23,6 +23,17 @@ const APP_SHELL = [
   "./cleaners.js",
   "./events.js",
   "./officers.js",
+  "./images/officers/aljon.jpg",
+  "./images/officers/dave.jpg",
+  "./images/officers/exur.jpg",
+  "./images/officers/careline.jpg",
+  "./images/officers/celestina.jpg",
+  "./images/officers/florwyn.jpg",
+  "./images/officers/angelica.jpg",
+  "./images/officers/hyacinth.jpg",
+  "./images/officers/earl-john.jpg",
+  "./images/officers/madel.jpg",
+  "./images/officers/jaira.jpg",
   "./app.js?v=202611161700",
   "./community-feed.js?v=202611231229",
   "./officers.js?v=202611172205",
@@ -90,7 +101,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (/\.(css|js|webmanifest|png|svg|ico)$/i.test(url.pathname)) {
+  if (/\.(css|js|webmanifest|png|jpe?g|webp|svg|ico)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(cache => cache.match(request).then(cached => cached || fetch(request).then(response => {
         if (response.ok) cache.put(request, response.clone());

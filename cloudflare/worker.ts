@@ -19,6 +19,72 @@ function readSecret(client: CloudflareClient, name: string) {
   return typeof secret === 'string' ? secret : '';
 }
 
+const attendanceReadCacheTtlSeconds = 60;
+const attendanceReadCacheKeys = ['attendance-members-v1', 'attendance-events-v1'];
+const attendanceReadCacheInvalidationMethods = new Set([
+  'saveMember',
+  'importMembers',
+  'archiveMember',
+  'moveMemberToTrash',
+  'restoreDeletedMember',
+  'saveYouthAttendance',
+  'saveFastAttendance',
+  'addAttendanceSchedule',
+  'updateAttendanceSchedule',
+  'createSpecialEvent',
+  'moveEventToTrash',
+  'restoreDeletedEvent',
+  'moveScheduleToTrash',
+  'restoreDeletedSchedule',
+  'deleteEventHistoryOccurrence',
+  'restoreDeletedEventHistory',
+  'syncMemberAttendanceRollups',
+  'applyAttendanceChanges'
+]);
+
+function attendanceReadCacheRequest(client: CloudflareClient, key: string) {
+  return new Request(`${client.baseUrl}/__attendance-cache/${key}`);
+}
+
+async function cachedAttendanceRead<T>(
+  client: CloudflareClient,
+  key: string,
+  load: () => Promise<T>
+): Promise<T> {
+  const cache = typeof caches === 'undefined' ? undefined : caches.default;
+  if (!cache) return load();
+
+  const cacheRequest = attendanceReadCacheRequest(client, key);
+  try {
+    const cached = await cache.match(cacheRequest);
+    if (cached) return await cached.json() as T;
+  } catch (error) {
+    console.warn(`Unable to read ${key} from the edge cache:`, error);
+  }
+
+  const value = await load();
+  try {
+    await cache.put(cacheRequest, Response.json(value, {
+      headers: { 'Cache-Control': `max-age=${attendanceReadCacheTtlSeconds}` }
+    }));
+  } catch (error) {
+    console.warn(`Unable to save ${key} to the edge cache:`, error);
+  }
+  return value;
+}
+
+async function invalidateAttendanceReadCache(client: CloudflareClient) {
+  const cache = typeof caches === 'undefined' ? undefined : caches.default;
+  if (!cache) return;
+  await Promise.all(attendanceReadCacheKeys.map(async key => {
+    try {
+      await cache.delete(attendanceReadCacheRequest(client, key));
+    } catch (error) {
+      console.warn(`Unable to invalidate ${key} in the edge cache:`, error);
+    }
+  }));
+}
+
 const idFields: Record<string, string> = {
   members: 'member_id',
   events: 'event_id',
@@ -47,7 +113,7 @@ class CloudflareClient {
   readonly media: R2MediaStorage;
   unlocks: Record<string, string> = {};
 
-  constructor(readonly env: WorkerEnv, baseUrl: string) {
+  constructor(readonly env: WorkerEnv, readonly baseUrl: string) {
     this.database = new D1DatabaseAdapter(env.DB);
     this.media = new R2MediaStorage(env.MEDIA, this.database, baseUrl);
   }
@@ -1002,6 +1068,10 @@ async function allMembers(client: CloudflareClient): Promise<Record<string, unkn
 }
 
 async function fastAttendanceMembers(client: CloudflareClient): Promise<Record<string, unknown>[]> {
+  return cachedAttendanceRead(client, 'attendance-members-v1', () => loadFastAttendanceMembers(client));
+}
+
+async function loadFastAttendanceMembers(client: CloudflareClient): Promise<Record<string, unknown>[]> {
   const rows: Record<string, unknown>[] = [];
   const columns = [
     'number', 'member_id', 'full_name', 'first_name', 'middle_name', 'last_name',
@@ -1099,6 +1169,10 @@ async function fastAttendanceRecords(client: CloudflareClient, date: string) {
 }
 
 async function attendanceEvents(client: CloudflareClient) {
+  return cachedAttendanceRead(client, 'attendance-events-v1', () => loadAttendanceEvents(client));
+}
+
+async function loadAttendanceEvents(client: CloudflareClient) {
   const fetchPages = async (
     loadPage: (from: number, to: number) => PromiseLike<{
       data: Record<string, unknown>[] | null;
@@ -4331,6 +4405,9 @@ async function handleApiRequest(request: Request, env: WorkerEnv) {
       }
     }
     const data = await handleMethod(client, body.method, body.args);
+    if (attendanceReadCacheInvalidationMethods.has(body.method)) {
+      await invalidateAttendanceReadCache(client);
+    }
     const response = Response.json(data);
     const mediaToken = data?.token || Object.values(data?.unlocks || {})
       .map((unlock: any) => unlock?.token)

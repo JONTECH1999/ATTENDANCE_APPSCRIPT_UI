@@ -466,7 +466,7 @@
           <label>Last name<input id="edit-member-last-name" name="lastName" required maxlength="80"></label>
           <label>First name<input id="edit-member-first-name" name="firstName" required maxlength="80"></label>
           <label>Middle name<input id="edit-member-middle-name" name="middleName" maxlength="80" placeholder="Leave blank if not applicable"></label>
-          <label>Full name (automatic)<input id="edit-member-name" name="fullName" readonly maxlength="240"></label>
+          <label>Full name<input id="edit-member-name" name="fullName" maxlength="240"></label>
           <label>Contact number<input id="edit-member-contact" name="contactNumber" maxlength="40" placeholder="Contact number"></label>
           <label>Email<input id="edit-member-email" name="email" type="email" maxlength="160"></label>
           <label>Birth date<input id="edit-member-birthday" name="birthday" type="date"></label>
@@ -921,6 +921,7 @@
   function openMemberEditor(member) {
     const requestId = ++membersPageState.memberIdRequest;
     membersPageState.editId = member ? member.memberId : null;
+    membersPageFullNameEdited = Boolean(member);
     const form = document.getElementById('member-editor-form'); form.reset();
     document.getElementById('member-editor-title').textContent = member ? `Edit ${member.memberId}` : 'Add Member';
     const memberIdInput = document.getElementById('edit-member-id');
@@ -963,6 +964,7 @@
     document.getElementById('edit-member-account-remarks').value = member ? member.accountRemarks : '';
     document.getElementById('edit-member-notes').value = member ? member.notes : '';
     updateAutomaticMemberFields();
+    membersPageFullNameEdited = false;
     const editor = document.getElementById('member-editor');
     editor.showModal();
     requestAnimationFrame(updateMemberEditorScrollCue);
@@ -995,12 +997,16 @@
     return 'amber';
   }
 
+  let membersPageFullNameEdited = false;
+
   function updateAutomaticMemberFields() {
     const first = document.getElementById('edit-member-first-name').value.trim();
     const middle = document.getElementById('edit-member-middle-name').value.trim();
     const last = document.getElementById('edit-member-last-name').value.trim();
     const parts = [first, middle, last].filter(Boolean);
-    if (parts.length) document.getElementById('edit-member-name').value = parts.join(' ');
+    if (!membersPageFullNameEdited && parts.length) {
+      document.getElementById('edit-member-name').value = parts.join(' ');
+    }
     const birthday = document.getElementById('edit-member-birthday').value;
     const baptismalDate = document.getElementById('edit-member-baptismal-date').value;
     document.getElementById('edit-member-age').value = calculateYearsSince(birthday);
@@ -1055,8 +1061,9 @@
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.memberId = document.getElementById('edit-member-id').value.trim();
     payload.age = payload.age ? Number(payload.age) : '';
-    payload.fullName = [payload.firstName, payload.middleName, payload.lastName]
-      .map(value => String(value || '').trim()).filter(Boolean).join(' ') || payload.fullName;
+    payload.fullName = String(payload.fullName || '').trim() ||
+      [payload.firstName, payload.middleName, payload.lastName]
+        .map(value => String(value || '').trim()).filter(Boolean).join(' ');
     payload.isEdit = Boolean(membersPageState.editId);
     const button = document.getElementById('save-member-button');
     await window.runButtonAction(button, async () => {
@@ -1304,6 +1311,9 @@
         field.addEventListener('input', updateAutomaticMemberFields);
         field.addEventListener('change', updateAutomaticMemberFields);
       });
+    document.getElementById('edit-member-name').addEventListener('input', () => {
+      membersPageFullNameEdited = true;
+    });
   }
   bindMembersPage();
   ['attendance-role-unlocked', 'attendance-role-locked'].forEach(eventName => {

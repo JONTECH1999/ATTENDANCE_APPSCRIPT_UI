@@ -1,6 +1,21 @@
 (() => {
   const status = document.querySelector("#officers-status");
   const groupsContainer = document.querySelector("#officers-groups");
+  const officerPhotoFiles = {
+    "bro. aljon alonzo": "./images/officers/aljon.jpg",
+    "bro. dhave tuliao": "./images/officers/dave.jpg",
+    "bro. exur gundaya": "./images/officers/exur.jpg",
+    "sis. careline m. igay": "./images/officers/careline.jpg",
+    "sis. celestina m. igay": "./images/officers/celestina.jpg",
+    "sis. florwyn nicole formilleza": "./images/officers/florwyn.jpg",
+    "sis. angelica alborte": "./images/officers/angelica.jpg",
+    "sis. hyacinth tomias": "./images/officers/hyacinth.jpg",
+    "bro. earl john oasan": "./images/officers/earl-john.jpg",
+    "sis. madel sabandeja": "./images/officers/madel.jpg"
+  };
+  const officerPhotoFilesById = {
+    "e96bd6a0-cf9b-4757-b634-aebee99ad2fe": "./images/officers/jaira.jpg"
+  };
 
   function initials(name) {
     return String(name || "")
@@ -70,7 +85,9 @@
     initialsText.textContent = initials(name);
     photo.appendChild(initialsText);
 
-    const photoUrl = String(officer.photoUrl || "").trim();
+    const photoUrl = String(
+      officer.photoUrl || officerPhotoFilesById[officer.id] || officerPhotoFiles[name.toLowerCase()] || ""
+    ).trim();
     if (photoUrl) {
       const image = document.createElement("img");
       image.className = "officer-photo-image";

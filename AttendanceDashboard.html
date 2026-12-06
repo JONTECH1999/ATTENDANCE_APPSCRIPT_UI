@@ -79,6 +79,7 @@
         const dialog = document.getElementById('attendance-password-dialog');
         const form = document.getElementById('attendance-password-form');
         const input = document.getElementById('attendance-password-input');
+        const visibilityButton = document.getElementById('attendance-password-visibility');
         const message = document.getElementById('attendance-password-message');
         const error = document.getElementById('attendance-password-error');
         const cancel = document.getElementById('attendance-password-cancel');
@@ -98,6 +99,17 @@
           : 'Enter the ' + roleLabel + ' password to enable editing on this browser.';
         error.textContent = errorMessage || '';
         input.value = '';
+        input.type = 'password';
+        visibilityButton.setAttribute('aria-pressed', 'false');
+        visibilityButton.setAttribute('aria-label', 'Show password');
+        visibilityButton.title = 'Show password';
+        visibilityButton.onclick = () => {
+          const visible = input.type === 'password';
+          input.type = visible ? 'text' : 'password';
+          visibilityButton.setAttribute('aria-pressed', String(visible));
+          visibilityButton.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+          visibilityButton.title = visible ? 'Hide password' : 'Show password';
+        };
         form.onsubmit = event => {
           event.preventDefault();
           if (!form.reportValidity()) return;
@@ -927,6 +939,14 @@
     .attendance-password-dialog label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 700; }
     .attendance-password-dialog input,
     .attendance-password-dialog select { width: 100%; min-height: 40px; padding: 9px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; outline: 0; font-size: 12px; }
+    .attendance-password-input-wrap { position: relative; }
+    .attendance-password-input-wrap input { padding-right: 44px; }
+    .password-visibility-toggle { position: absolute; top: 50%; right: 5px; display: grid; width: 32px; height: 32px; padding: 0; place-items: center; transform: translateY(-50%); color: var(--muted); background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
+    .password-visibility-toggle:hover { color: var(--ink); background: var(--canvas); }
+    .password-visibility-toggle:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .password-eye-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .password-eye-slash { display: none; }
+    .password-visibility-toggle[aria-pressed="true"] .password-eye-slash { display: block; }
     .attendance-password-dialog input:focus,
     .attendance-password-dialog select:focus { border-color: #8eabf7; outline: 2px solid #2563eb20; }
     .attendance-password-error { min-height: 16px; margin: 7px 0 0 !important; color: var(--danger) !important; font-size: 10px !important; }
@@ -2453,9 +2473,13 @@
         <div class="attendance-password-icon"><span class="material-symbols-rounded" aria-hidden="true">lock</span></div>
         <h2 id="attendance-password-title">Unlock editing</h2>
         <p id="attendance-password-message">Enter the required role password to enable editing on this browser.</p>
-        <label for="attendance-password-input">Password
+        <label for="attendance-password-input">Password</label>
+        <div class="attendance-password-input-wrap">
           <input id="attendance-password-input" name="password" type="password" autocomplete="current-password" required>
-        </label>
+          <button id="attendance-password-visibility" class="password-visibility-toggle" type="button" aria-label="Show password" aria-controls="attendance-password-input" aria-pressed="false" title="Show password">
+            <svg class="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="password-eye-slash" d="m3 3 18 18"/></svg>
+          </button>
+        </div>
         <p id="attendance-password-error" class="attendance-password-error" role="alert"></p>
       </div>
       <div class="attendance-password-actions">
@@ -2476,6 +2500,7 @@
       sortDirection: 1,
       gatheringEvents: [],
       gatheringEventsLoaded: false,
+      gatheringEventsRequest: null,
       gatheringEventsError: '',
       loadedPages: Object.create(null),
       loadingPages: Object.create(null),
@@ -3278,10 +3303,7 @@
         showToast('There are no members in the current follow-up list to copy.', 'info');
         return;
       }
-      const text = members.map(member =>
-        [member.name, `Member ID: ${member.memberId}`, member.contactNumber ? `Contact: ${member.contactNumber}` : '']
-          .filter(Boolean).join(' | ')
-      ).join('\n');
+      const text = members.map(member => `${member.name} @`).join('\n');
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
@@ -4797,33 +4819,42 @@
         }
 
         async function refreshLiveGatheringEvents() {
-          if (!await waitForAttendanceAccess()) {
-            document.getElementById('live-gathering-title').textContent =
-              'Unlock app data to view the gathering schedule.';
-            document.getElementById('live-gathering-detail').textContent = '';
-            return;
-          }
-          const profile = window.attendanceProfileReady
-            ? await window.attendanceProfileReady
-            : { role: 'apps-script' };
-          if (!profile) {
-            window.setPublicDashboardMode(true);
-          }
+          if (state.gatheringEventsRequest) return state.gatheringEventsRequest;
+          const request = (async () => {
+            if (!await waitForAttendanceAccess()) {
+              document.getElementById('live-gathering-title').textContent =
+                'Unlock app data to view the gathering schedule.';
+              document.getElementById('live-gathering-detail').textContent = '';
+              return;
+            }
+            const profile = window.attendanceProfileReady
+              ? await window.attendanceProfileReady
+              : { role: 'apps-script' };
+            if (!profile) {
+              window.setPublicDashboardMode(true);
+            }
+            try {
+              state.gatheringEvents = await apiCall('getAttendanceEvents');
+              state.gatheringEventsLoaded = true;
+              state.gatheringEventsError = '';
+              renderLiveContext();
+            } catch (error) {
+              state.gatheringEvents = [];
+              state.liveGathering = null;
+              state.gatheringEventsLoaded = true;
+              state.gatheringEventsError = error.message || 'Check the schedule sheet';
+              document.getElementById('live-gathering-title').textContent = 'Schedule unavailable';
+              document.getElementById('live-gathering-date').textContent = '';
+              document.getElementById('live-gathering-date').removeAttribute('datetime');
+              document.getElementById('live-gathering-detail').textContent = state.gatheringEventsError;
+              if (state.page === 'Dashboard') loadTodayAttendanceCards(true);
+            }
+          })();
+          state.gatheringEventsRequest = request;
           try {
-            state.gatheringEvents = await apiCall('getAttendanceEvents');
-            state.gatheringEventsLoaded = true;
-            state.gatheringEventsError = '';
-            renderLiveContext();
-          } catch (error) {
-            state.gatheringEvents = [];
-            state.liveGathering = null;
-            state.gatheringEventsLoaded = true;
-            state.gatheringEventsError = error.message || 'Check the schedule sheet';
-            document.getElementById('live-gathering-title').textContent = 'Schedule unavailable';
-            document.getElementById('live-gathering-date').textContent = '';
-            document.getElementById('live-gathering-date').removeAttribute('datetime');
-            document.getElementById('live-gathering-detail').textContent = state.gatheringEventsError;
-            if (state.page === 'Dashboard') loadTodayAttendanceCards(true);
+            await request;
+          } finally {
+            if (state.gatheringEventsRequest === request) state.gatheringEventsRequest = null;
           }
         }
 

@@ -1,5 +1,6 @@
 (() => {
   const unlockStorageKey = "attendance-role-unlocked-youth_attendance";
+  const d1QuotaMessage = "Attendance is temporarily unavailable right now. It will be available again at 8:00 AM Philippine time (UTC+8). Please try again then.";
   const elements = {
     message: document.querySelector("#attendance-message"),
     dateDisplay: document.querySelector("#attendance-selected-date"),
@@ -17,6 +18,7 @@
     unlockDialog: document.querySelector("#attendance-unlock-dialog"),
     unlockForm: document.querySelector("#attendance-unlock-form"),
     password: document.querySelector("#attendance-password"),
+    passwordVisibility: document.querySelector("#attendance-password-visibility"),
     unlockError: document.querySelector("#attendance-unlock-error"),
     cancelUnlock: document.querySelector("#cancel-attendance-unlock"),
     submitUnlock: document.querySelector("#submit-attendance-unlock")
@@ -69,9 +71,14 @@
     state.unlock = null;
     state.attendanceUnlocked = false;
     try {
+      localStorage.removeItem(unlockStorageKey);
+    } catch (error) {
+      console.warn("Expired persistent attendance unlock could not be cleared:", error);
+    }
+    try {
       sessionStorage.removeItem(unlockStorageKey);
     } catch (error) {
-      console.warn("Expired attendance unlock could not be cleared:", error);
+      console.warn("Expired session attendance unlock could not be cleared:", error);
     }
     state.loadError = "Attendance page access expired. Enter the page password to continue.";
     renderRoster();
@@ -101,9 +108,24 @@
     }
     let cached = null;
     try {
-      cached = JSON.parse(sessionStorage.getItem(unlockStorageKey) || "null");
+      cached = JSON.parse(localStorage.getItem(unlockStorageKey) || "null");
     } catch (error) {
-      console.warn("Attendance unlock cache is unavailable:", error);
+      console.warn("Persistent attendance unlock is unavailable:", error);
+    }
+    if (!cached) {
+      try {
+        cached = JSON.parse(sessionStorage.getItem(unlockStorageKey) || "null");
+        if (cached) {
+          try {
+            localStorage.setItem(unlockStorageKey, JSON.stringify(cached));
+            sessionStorage.removeItem(unlockStorageKey);
+          } catch (error) {
+            console.warn("Attendance unlock will remain limited to this session:", error);
+          }
+        }
+      } catch (error) {
+        console.warn("Attendance unlock cache is unavailable:", error);
+      }
     }
     if (cached?.token && Date.parse(cached.expiresAt) > Date.now()) {
       state.unlock = cached;
@@ -112,9 +134,14 @@
     }
     if (cached) {
       try {
+        localStorage.removeItem(unlockStorageKey);
+      } catch (error) {
+        console.warn("Expired persistent attendance unlock could not be cleared:", error);
+      }
+      try {
         sessionStorage.removeItem(unlockStorageKey);
       } catch (error) {
-        console.warn("Expired attendance unlock could not be cleared:", error);
+        console.warn("Expired session attendance unlock could not be cleared:", error);
       }
     }
     state.unlock = null;
@@ -128,6 +155,9 @@
       }
       return await window.ascovilleApiCall(method, ...args);
     } catch (error) {
+      if (error instanceof Error && /D1_ERROR:.*daily row read limit/i.test(error.message)) {
+        throw new Error(d1QuotaMessage);
+      }
       if (error instanceof TypeError) {
         throw new Error("Could not reach the attendance service. Check your connection and try again.");
       }
@@ -236,6 +266,46 @@
     return { start };
   }
 
+  function preferredGatheringOccurrence(events, now) {
+    const candidates = [];
+    (events || []).forEach((event) => {
+      (event.schedules || []).forEach((schedule) => {
+        const occurrence = scheduleOccurrence(event, schedule, now);
+        if (!occurrence) return;
+        const weekday = String(schedule.dayOfWeek || "").trim().toLowerCase();
+        const isRecurring = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+          .some((day) => day === weekday || day.slice(0, 3) === weekday);
+        const starts = isRecurring
+          ? [-7, 0, 7].map((days) => new Date(occurrence.start.getTime() + days * 24 * 60 * 60 * 1000))
+          : [occurrence.start];
+
+        starts.forEach((start) => {
+          const endTime = parseScheduleTime(schedule.endTime);
+          const end = endTime
+            ? manilaScheduleStart(dateInputValue(start), endTime)
+            : new Date(start.getTime() + 2 * 60 * 60 * 1000);
+          if (end <= start) end.setTime(end.getTime() + 24 * 60 * 60 * 1000);
+          candidates.push({
+            event,
+            schedule,
+            start,
+            active: start <= now && now < end
+          });
+        });
+      });
+    });
+
+    const today = dateInputValue(now);
+    const todaysCandidates = candidates.filter((item) => dateInputValue(item.start) === today);
+    const relevantCandidates = todaysCandidates.length ? todaysCandidates : candidates;
+    const current = relevantCandidates.filter((item) => item.active).sort((a, b) => b.start - a.start)[0];
+    const previous = relevantCandidates.filter((item) => !item.active && item.start <= now)
+      .sort((a, b) => b.start - a.start)[0];
+    const upcoming = relevantCandidates.filter((item) => item.start > now)
+      .sort((a, b) => a.start - b.start)[0];
+    return current || previous || upcoming || null;
+  }
+
   function lastScheduleOccurrence(event, now) {
     return (event.schedules || [])
       .map((schedule) => {
@@ -251,7 +321,7 @@
     (events || []).forEach((event) => {
       (event.schedules || []).forEach((schedule) => {
         const occurrence = scheduleOccurrence(event, schedule, now);
-        if (occurrence && dateInputValue(occurrence.start) <= dateInputValue(now) &&
+        if (occurrence && occurrence.start <= now &&
             (!latest || occurrence.start > latest.start)) {
           latest = { event, schedule, start: occurrence.start };
         }
@@ -278,6 +348,7 @@
   }
 
   function renderEventOptions(previousEventId, previousScheduleId) {
+    elements.event.disabled = false;
     elements.event.replaceChildren(new Option("Choose an event...", ""));
     state.events.forEach((event) => {
       const suffix = event.category ? ` (${event.category})` : "";
@@ -289,20 +360,27 @@
     const priorityEventExists = state.events.some((event) =>
       String(event.eventId) === String(state.priorityEventId)
     );
-    const latest = latestScheduleOccurrence(state.events, new Date());
+    const now = new Date();
+    const preferred = preferredGatheringOccurrence(state.events, now);
+    const latest = latestScheduleOccurrence(state.events, now);
     const manuallySelectedContext = state.eventWasManuallySelected || state.scheduleWasManuallySelected;
-    const userChoseDifferentEvent = previousEventExists &&
-      String(previousEventId) !== String(state.priorityEventId) &&
-      manuallySelectedContext;
-    state.selectedEventId = priorityEventExists && !userChoseDifferentEvent
-      ? state.priorityEventId
-      : manuallySelectedContext && previousEventExists
-        ? previousEventId
-        : latest?.event.eventId || state.events[0]?.eventId || "";
+    const preferredEventExists = preferred && state.events.some((event) =>
+      String(event.eventId) === String(preferred.event.eventId)
+    );
+    state.selectedEventId = manuallySelectedContext && previousEventExists
+      ? previousEventId
+      : preferredEventExists
+        ? preferred.event.eventId
+        : priorityEventExists
+          ? state.priorityEventId
+          : latest?.event.eventId || state.events[0]?.eventId || "";
     elements.event.value = state.selectedEventId;
-    const preferredScheduleId = String(state.selectedEventId) === String(state.priorityEventId)
-      ? state.priorityScheduleId
-      : String(latest?.event.eventId) === String(state.selectedEventId)
+    const preferredScheduleId = preferredEventExists &&
+      String(preferred.event.eventId) === String(state.selectedEventId)
+      ? preferred.schedule.scheduleId
+      : String(state.selectedEventId) === String(state.priorityEventId)
+        ? state.priorityScheduleId
+        : String(latest?.event.eventId) === String(state.selectedEventId)
         ? latest.schedule.scheduleId
         : "";
     renderScheduleOptions(previousScheduleId, preferredScheduleId);
@@ -635,9 +713,13 @@
               showMessage("");
             }
           },
-          onRefreshError() {
+          onRefreshError(error) {
             if (requestId === state.requestId) {
-              showMessage("Offline. Showing saved attendance data.", "info");
+              const quotaReached = error instanceof Error && error.message === d1QuotaMessage;
+              showMessage(
+                quotaReached ? d1QuotaMessage : "Offline. Showing saved attendance data.",
+                quotaReached ? "error" : "info"
+              );
             }
           },
           onFresh() {
@@ -661,6 +743,12 @@
     } catch (error) {
       if (requestId !== state.requestId) return;
       state.loadError = error.message || "Unable to load attendance data.";
+      if (state.loadError === d1QuotaMessage) {
+        elements.event.replaceChildren(new Option("Unavailable right now", ""));
+        elements.event.disabled = true;
+        elements.schedule.replaceChildren(new Option("Try again at 8:00 AM", ""));
+        elements.schedule.disabled = true;
+      }
       showMessage(state.loadError, "error");
     } finally {
       if (requestId === state.requestId) {
@@ -674,6 +762,10 @@
     if (state.unlockPrompt) return state.unlockPrompt;
     elements.unlockError.textContent = "";
     elements.password.value = "";
+    elements.password.type = "password";
+    elements.passwordVisibility.setAttribute("aria-pressed", "false");
+    elements.passwordVisibility.setAttribute("aria-label", "Show password");
+    elements.passwordVisibility.title = "Show password";
     elements.unlockDialog.showModal();
     elements.password.focus();
     state.unlockPrompt = new Promise((resolve) => {
@@ -702,9 +794,14 @@
           state.unlock = { token: result.token, expiresAt: result.expiresAt };
           scheduleUnlockExpiry(state.unlock.expiresAt);
           try {
-            sessionStorage.setItem(unlockStorageKey, JSON.stringify(state.unlock));
+            localStorage.setItem(unlockStorageKey, JSON.stringify(state.unlock));
           } catch (error) {
-            console.warn("Attendance unlock will last only until this page is closed:", error);
+            console.warn("Persistent attendance unlock is unavailable; saving for this session:", error);
+            try {
+              sessionStorage.setItem(unlockStorageKey, JSON.stringify(state.unlock));
+            } catch (sessionError) {
+              console.warn("Attendance unlock could not be saved in browser storage:", sessionError);
+            }
           }
           elements.password.value = "";
           finish(true);
@@ -826,6 +923,13 @@
   elements.historyButton.addEventListener("click", openAttendanceHistory);
   elements.closeHistory.addEventListener("click", () => elements.historyDialog.close());
   elements.search.addEventListener("input", renderRoster);
+  elements.passwordVisibility.addEventListener("click", () => {
+    const visible = elements.password.type === "password";
+    elements.password.type = visible ? "text" : "password";
+    elements.passwordVisibility.setAttribute("aria-pressed", String(visible));
+    elements.passwordVisibility.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+    elements.passwordVisibility.title = visible ? "Hide password" : "Show password";
+  });
 
   async function openAttendancePage() {
     if (!readUnlock()) {

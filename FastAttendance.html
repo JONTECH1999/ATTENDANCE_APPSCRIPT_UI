@@ -128,8 +128,13 @@
     fastAttendanceState.loadError = '';
     renderAttendeeList();
     try {
+      if (!state.gatheringEventsLoaded) await refreshLiveGatheringEvents();
       const today = dateInputValue(new Date());
-      const requestedDate = fastAttendanceState.date && fastAttendanceState.date <= today
+      const headerDate = state.liveGathering && state.liveGathering.date;
+      const useHeaderContext = Boolean(headerDate && !fastAttendanceState.scheduleWasManuallySelected);
+      const requestedDate = useHeaderContext && headerDate <= today
+        ? headerDate
+        : fastAttendanceState.date && fastAttendanceState.date <= today
         ? fastAttendanceState.date
         : today;
       const result = await apiCall('getFastAttendanceData', requestedDate);
@@ -180,21 +185,33 @@
     select.replaceChildren(new Option('Select an event...', ''));
     fastAttendanceState.events.forEach(event => select.add(new Option(`${event.name}${event.category ? ` (${event.category})` : ''}`, event.eventId)));
 
-    // If a special event has priority on this date and the user has not manually
-    // chosen a different event, override selection with the special event.
+    const headerContext = state.liveGathering;
+    const headerEvent = headerContext && fastAttendanceState.events.find(event =>
+      String(event.eventId) === String(headerContext.eventId)
+    );
+    const headerSchedule = headerEvent && headerEvent.schedules.find(schedule =>
+      String(schedule.scheduleId) === String(headerContext.scheduleId)
+    );
+    const hasHeaderContext = Boolean(headerEvent && headerSchedule && headerContext.date);
+
+    // Keep an explicit member choice; otherwise use the exact event and schedule
+    // shown in the live header before considering special-event priority.
     const hasPriority = fastAttendanceState.priorityEventId &&
       fastAttendanceState.events.some(e => e.eventId === fastAttendanceState.priorityEventId);
-    const userChoseDifferent = previous && previous !== fastAttendanceState.priorityEventId &&
+    const userChoseDifferent = previous && previous !== (hasHeaderContext ? headerEvent.eventId : fastAttendanceState.priorityEventId) &&
       fastAttendanceState.events.some(e => e.eventId === previous) &&
       fastAttendanceState.scheduleWasManuallySelected;
 
-    if (hasPriority && !userChoseDifferent) {
+    if (previous && fastAttendanceState.events.some(e => e.eventId === previous) && fastAttendanceState.scheduleWasManuallySelected) {
+      fastAttendanceState.eventId = previous;
+    } else if (hasHeaderContext) {
+      fastAttendanceState.eventId = headerEvent.eventId;
+      fastAttendanceState._autoScheduleId = headerSchedule.scheduleId;
+      fastAttendanceState.requestedDate = headerContext.date;
+    } else if (hasPriority && !userChoseDifferent) {
       fastAttendanceState.eventId = fastAttendanceState.priorityEventId;
       // Show a subtle notice so the user knows why the selection changed
       showToast('A special event is scheduled for this date — it has been prioritized for attendance.', 'info');
-    } else if (previous && fastAttendanceState.events.some(e => e.eventId === previous) && fastAttendanceState.scheduleWasManuallySelected) {
-      // User explicitly chose an event — keep it
-      fastAttendanceState.eventId = previous;
     } else {
       // Auto-select the event whose most recent past schedule matches now —
       // this mirrors the topbar "Last · Saturday: Worship Service" display.
@@ -232,7 +249,7 @@
           const daysSince = (now.getDay() - weekdayIndex + 7) % 7;
           start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSince, time.hour, time.minute, 0, 0);
         }
-        if (dateInputValue(start) <= dateInputValue(now) && (!best || start > best.start)) {
+        if (start <= now && (!best || start > best.start)) {
           best = { event, schedule, start };
         }
       });

@@ -43,6 +43,7 @@
 .attendance-person-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 3px; }
 .attendance-person-meta span { display: inline-flex; max-width: 100%; padding: 2px 5px; overflow-wrap: anywhere; border-radius: 4px; background: #eee; color: #555; font-size: 8px; font-weight: 700; line-height: 1.2; }
 .attendance-person-meta .attendance-meta-id { background: #e9e9e9; color: #555; }
+.attendance-person-meta .attendance-meta-status { display: none; }
 .attendance-person-meta .attendance-meta-committee { padding-left: 0; background: transparent; color: #555; }
 .attendance-mark { min-width: 78px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; border: 1px solid #d8d8d8; border-radius: 8px; background: #f1f1f1; color: #555; font: 800 9px/1.2 "DM Sans", sans-serif; text-transform: uppercase; cursor: pointer; }
 .attendance-mark:hover:not(:disabled) { background: #e8e8e8; }
@@ -64,6 +65,14 @@
 .attendance-eyebrow { margin: 0; color: var(--accent); font: 800 9px/1.3 "DM Sans", sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
 .attendance-dialog-field { display: grid; gap: 7px; margin-top: 16px; color: #555; font-size: 10px; font-weight: 700; }
 .attendance-dialog input { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #e5e5e5; border-radius: 8px; outline: 0; background: #fff; color: var(--ink); font: 500 12px/1.3 "DM Sans", sans-serif; }
+.attendance-password-input-wrap { position: relative; display: block; }
+.attendance-password-input-wrap input { padding-right: 42px; }
+.password-visibility-toggle { position: absolute; top: 50%; right: 4px; display: grid; width: 32px; height: 32px; padding: 0; place-items: center; transform: translateY(-50%); border: 0; border-radius: 6px; background: transparent; color: #777; cursor: pointer; }
+.password-visibility-toggle:hover { background: #f3f3f3; color: #111; }
+.password-visibility-toggle:focus-visible { outline: 2px solid #555; outline-offset: 1px; }
+.password-eye-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.password-eye-slash { display: none; }
+.password-visibility-toggle[aria-pressed="true"] .password-eye-slash { display: block; }
 .attendance-dialog input:focus { border-color: #777; box-shadow: 0 0 0 3px #1111111a; }
 .attendance-form-error { min-height: 16px; margin: 8px 0 0; color: #222; font-size: 11px; }
 .attendance-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

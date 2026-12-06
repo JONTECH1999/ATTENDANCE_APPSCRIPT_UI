@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=202611181944">
-  <link rel="stylesheet" href="attendance.css?v=202611172345">
+  <link rel="stylesheet" href="attendance.css?v=202612050417">
   <link rel="stylesheet" href="loading.css?v=202611162038">
   <script src="loading.js?v=202611172130" defer></script>
   <script src="navigation.js?v=202611181900" defer></script>
@@ -56,7 +56,6 @@
   <div class="secondary-app-shell">
     <aside class="sidebar secondary-sidebar" aria-label="Main navigation">
       <nav class="side-nav">
-        <a class="nav-link" href="index.html" data-tab="Home"><svg><use href="#icon-home"/></svg><span>Home</span></a>
         <a class="nav-link active" href="attendance.html" data-tab="Attendance" aria-current="page"><svg><use href="#icon-attendance"/></svg><span>Attendance</span></a>
         <a class="nav-link" href="cleaners.html" data-tab="Cleaners"><svg><use href="#icon-cleaners"/></svg><span>Cleaners</span></a>
         <a class="nav-link" href="events.html" data-tab="Events"><svg><use href="#icon-events"/></svg><span>Events</span></a>
@@ -120,7 +119,6 @@
 
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <span class="nav-pill" aria-hidden="true"></span>
-    <a href="index.html" data-tab="Home" aria-label="Home"><svg><use href="#icon-home"/></svg><span class="nav-label">Home</span></a>
     <a href="cleaners.html" data-tab="Cleaners" aria-label="Cleaners"><svg><use href="#icon-cleaners"/></svg><span class="nav-label">Cleaners</span></a>
     <a href="attendance.html" class="active" data-tab="Attendance" aria-label="Attendance" aria-current="page"><svg><use href="#icon-attendance"/></svg><span class="nav-label">Attendance</span></a>
     <a href="events.html" data-tab="Events" aria-label="Events"><svg><use href="#icon-events"/></svg><span class="nav-label">Events</span></a>
@@ -133,7 +131,12 @@
       <h2>Unlock Youth Attendance</h2>
       <p>Enter the password for this page to view the roster and record attendance.</p>
       <label class="attendance-dialog-field">Attendance page password
-        <input id="attendance-password" type="password" autocomplete="current-password" required>
+        <span class="attendance-password-input-wrap">
+          <input id="attendance-password" type="password" autocomplete="current-password" required>
+          <button id="attendance-password-visibility" class="password-visibility-toggle" type="button" aria-label="Show password" aria-controls="attendance-password" aria-pressed="false" title="Show password">
+            <svg class="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="password-eye-slash" d="m3 3 18 18"/></svg>
+          </button>
+        </span>
       </label>
       <p id="attendance-unlock-error" class="attendance-form-error" role="alert"></p>
       <div class="attendance-dialog-actions">
