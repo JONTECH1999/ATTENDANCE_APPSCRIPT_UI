@@ -51,6 +51,11 @@
 .attendance-mark.is-saving { color: #111; cursor: wait; }
 .attendance-mark.is-failed { border-color: #777; background: #fff; color: #111; }
 .attendance-mark:disabled { opacity: .7; cursor: not-allowed; }
+.attendance-row-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+.attendance-member-history-trigger { width: 30px; height: 30px; display: grid; flex: 0 0 30px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #888; cursor: pointer; }
+.attendance-member-history-trigger:hover { background: transparent; color: #111; }
+.attendance-member-history-trigger:focus-visible { outline: 2px solid #777; outline-offset: 2px; }
+.attendance-member-history-trigger svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .attendance-empty { margin: 0; padding: 24px 14px; color: var(--muted); font-size: 11px; text-align: center; }
 .attendance-dialog { width: min(400px, calc(100% - 28px)); max-height: min(90vh, 700px); padding: 20px; overflow: auto; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 70px #00000033; }
 .attendance-history-dialog { width: min(460px, calc(100% - 28px)); }
@@ -59,6 +64,13 @@
 .attendance-history-row { display: grid; gap: 4px; padding: 10px 2px; border-bottom: 1px solid #eee; }
 .attendance-history-row strong { color: var(--ink); font-size: 11px; }
 .attendance-history-row small { color: var(--muted); font-size: 9px; line-height: 1.4; }
+.attendance-member-history-dialog { width: min(440px, calc(100% - 28px)); }
+.attendance-member-history-summary { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.attendance-member-history-list { max-height: min(48vh, 420px); margin-top: 14px; overflow: auto; border-top: 1px solid #eee; }
+.attendance-member-history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 10px 2px; border-bottom: 1px solid #eee; }
+.attendance-member-history-row strong { color: var(--ink); font-size: 11px; }
+.attendance-member-history-row > span { grid-column: 1; color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.attendance-member-history-status { grid-column: 2 !important; grid-row: 1 / span 2; justify-self: end; padding: 4px 7px; border-radius: 999px; background: #eee; color: #333; font-size: 9px; font-weight: 800; }
 .attendance-dialog::backdrop { background: #00000066; backdrop-filter: blur(2px); }
 .attendance-dialog h2 { margin: 5px 0 8px; font: 800 19px/1.2 Manrope, sans-serif; }
 .attendance-dialog form > p:not(.attendance-eyebrow):not(.attendance-form-error) { color: var(--muted); font-size: 11px; }

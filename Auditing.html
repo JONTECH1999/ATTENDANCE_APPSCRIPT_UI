@@ -1,7 +1,7 @@
 <section id="auditing-page" class="module-view" hidden>
   <style>
-    .audit-shell { display: grid; gap: 14px; max-width: 1500px; margin: 0 auto; }
-    .audit-panel { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+    .audit-shell { display: grid; gap: 14px; max-width: none; margin: 0 auto; }
+    .audit-panel { min-width: 0; padding: 16px; background: var(--canvas); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
     .audit-toolbar, .audit-panel-heading, .audit-actions, .audit-transaction-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .audit-panel-heading { margin-bottom: 12px; }
     .audit-panel-heading h2 { margin: 0; font: 800 15px "Manrope", sans-serif; }
@@ -23,8 +23,8 @@
     .audit-primary-button:hover { filter: brightness(.96); }
     .audit-secondary-button:hover { background: var(--canvas); }
     .audit-primary-button .material-symbols-rounded, .audit-secondary-button .material-symbols-rounded { font-size: 16px; }
-    .audit-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 7px; }
-    .audit-summary-card { position: relative; min-width: 0; padding: 8px 38px 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .audit-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .audit-summary-card { position: relative; min-width: 0; padding: 8px 38px 8px 10px; background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; }
     .audit-summary-card-heading { display: flex; min-height: 15px; align-items: center; }
     .audit-summary-card-heading span { display: block; overflow: hidden; color: var(--muted); font-size: 9px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
     .audit-summary-card-eye { position: absolute; top: 5px; right: 6px; display: inline-grid; width: 26px; height: 26px; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 5px; cursor: pointer; }
@@ -132,7 +132,7 @@
     .audit-empty { padding: 18px 10px; color: var(--muted); text-align: center; font-size: 10px; }
     .audit-validation-error { border-color: #dc2626 !important; }
     @media (max-width: 1000px) {
-      .audit-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .audit-summary { grid-template-columns: minmax(0, 1fr); }
       .audit-collection-header { display: none; }
       .audit-member-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 8px; }
       .audit-member-name { grid-column: 1 / -1; }

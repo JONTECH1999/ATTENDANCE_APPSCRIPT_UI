@@ -1,9 +1,3 @@
-<dialog id="event-trash-dialog" class="module-dialog">
-  <div class="dialog-heading"><div><p class="eyebrow">30-day retention archive</p><h2>Event Archive Trash</h2></div><button class="icon-button" type="button" data-close-dialog="event-trash-dialog" aria-label="Close"><span class="material-symbols-rounded">close</span></button></div>
-  <p class="module-help">Archived events and their schedules are kept for 30 days before permanent deletion. You can restore them anytime.</p>
-  <div class="module-table-scroll"><table class="module-table"><thead><tr><th>Event ID</th><th>Event Name</th><th>Archived On</th><th>Actions</th></tr></thead><tbody id="trash-event-rows"><tr><td colspan="4" class="module-empty">Loading trash...</td></tr></tbody></table></div>
-</dialog>
-
 <dialog id="special-event-dialog" class="module-dialog">
   <form id="special-event-form" method="dialog">
     <div class="dialog-heading"><div><p class="eyebrow">Event details</p><h2>Create Special Event</h2></div><button class="icon-button" type="button" data-close-dialog="special-event-dialog" aria-label="Close"><span class="material-symbols-rounded">close</span></button></div>
@@ -22,56 +16,6 @@
 </dialog>
 
 <script>
-  async function updateEventTrashCount() {
-    const trashList = await apiCall('getDeletedEvents');
-    const badge = document.getElementById('event-trash-count');
-    if (badge) badge.textContent = formatNumber(trashList.length);
-  }
-
-  async function openEventTrashModal() {
-    const dialog = document.getElementById('event-trash-dialog');
-    const tbody = document.getElementById('trash-event-rows');
-    tbody.innerHTML = '<tr><td colspan="4" class="module-empty">Loading trash records...</td></tr>';
-    dialog.showModal();
-    try {
-      const trashList = await apiCall('getDeletedEvents');
-      document.getElementById('event-trash-count').textContent = formatNumber(trashList.length);
-      tbody.replaceChildren();
-      if (!trashList.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="module-empty">No events in trash.</td></tr>';
-        return;
-      }
-      trashList.forEach(item => {
-        const tr = document.createElement('tr');
-        const tdId = document.createElement('td'); tdId.className = 'id-cell'; tdId.textContent = item.eventId;
-        const tdName = document.createElement('td'); tdName.textContent = item.name;
-        const tdDate = document.createElement('td'); tdDate.textContent = item.deletedAt || 'Recently';
-        const tdAct = document.createElement('td');
-        const restoreBtn = document.createElement('button');
-        restoreBtn.className = 'module-button success-outline';
-        restoreBtn.innerHTML = '<span class="material-symbols-rounded">restore_from_trash</span>Restore';
-        restoreBtn.onclick = (e) => {
-          window.runButtonAction(e.currentTarget, async () => {
-            try {
-              const res = await apiCall('restoreDeletedEvent', item.eventId);
-              showToast(res.message, 'success');
-              await openEventTrashModal();
-              await loadFastAttendance();
-              refreshLiveGatheringEvents();
-            } catch (err) {
-              showToast(err.message || 'Unable to restore event.', 'error');
-            }
-          }, 'Restoring...');
-        };
-        tdAct.appendChild(restoreBtn);
-        tr.append(tdId, tdName, tdDate, tdAct);
-        tbody.appendChild(tr);
-      });
-    } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="4" class="module-empty">${err.message || 'Unable to load trash.'}</td></tr>`;
-    }
-  }
-
   function openSpecialEventDialog() {
     const form = document.getElementById('special-event-form');
     form.reset();
@@ -104,6 +48,5 @@
   }
 
   document.getElementById('create-special-event-button').addEventListener('click', openSpecialEventDialog);
-  document.getElementById('event-trash-button').addEventListener('click', event => window.runButtonAction(event.currentTarget, openEventTrashModal, 'Opening...'));
   document.getElementById('special-event-form').addEventListener('submit', submitSpecialEvent);
 </script>

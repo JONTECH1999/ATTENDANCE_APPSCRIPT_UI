@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ascoville-app-shell-v25';
+const CACHE_NAME = 'ascoville-app-shell-v29';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',

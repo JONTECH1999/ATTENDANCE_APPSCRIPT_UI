@@ -8,19 +8,19 @@
 /* ── page shell ── */
 #cleaners-page .cl-shell {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 320px;
+  grid-template-columns: minmax(0,1fr);
   gap: 18px;
   align-items: start;
-  padding: 20px 24px 48px;
-  max-width: 1400px;
+  padding: 20px 0 48px;
+  max-width: none;
   margin: 0 auto;
 }
 @media (max-width: 1100px) { #cleaners-page .cl-shell { grid-template-columns: 1fr; } }
-@media (max-width: 700px)  { #cleaners-page .cl-shell { padding: 12px 11px 36px; gap: 12px; } }
+@media (max-width: 700px)  { #cleaners-page .cl-shell { padding: 12px 0 36px; gap: 12px; } }
 
 /* ── panel ── */
 #cleaners-page .cl-panel {
-  background: var(--surface);
+  background: var(--canvas);
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: var(--shadow);
@@ -116,6 +116,7 @@
 #cleaners-page .cl-member-item {
   display: flex; align-items: center; gap: 10px;
   min-height: 50px; padding: 9px 12px; border-bottom: 1px solid var(--line);
+  background: var(--canvas);
   cursor: pointer; transition: background .1s;
   user-select: none;
 }
@@ -351,6 +352,15 @@
 #cleaners-page .cl-history-chip-name { overflow-wrap: anywhere; }
 #cleaners-page .cl-history-chip-task { color: var(--muted); font-size: 8px; font-weight: 500; overflow-wrap: anywhere; }
 #cleaners-page .cl-history-chip.is-latest-assignee .cl-history-chip-task { color: inherit; opacity: .78; }
+#cleaners-page .cl-history-last-cleaned,
+#cleaners-page .cl-history-member-status {
+  display: inline-flex; align-items: center; padding: 1px 5px;
+  border-radius: 4px; font-size: 8px; font-weight: 700; white-space: nowrap;
+}
+#cleaners-page .cl-history-last-cleaned { border: 0; background: #e0f2fe; color: #0369a1; cursor: pointer; }
+#cleaners-page .cl-history-last-cleaned:hover { background: #bae6fd; }
+#cleaners-page .cl-history-last-cleaned:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+#cleaners-page .cl-history-member-status { background: #e0f2fe; color: #0369a1; }
 #cleaners-page .cl-history-actions { display: flex; gap: 5px; flex: 0 0 auto; }
 #cleaners-page .cl-history-actions .cl-btn { min-height: 28px; padding: 0 8px; font-size: 9px; }
 #cleaners-page .cl-history-member-edit { width: 16px; min-height: 16px; flex: 0 0 16px; padding: 0; gap: 0; border: 0; background: transparent; color: inherit; }
@@ -363,7 +373,7 @@
 #cleaners-page .cl-material-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 #cleaners-page .cl-material-month { width: min(220px, 100%); }
 #cleaners-page .cl-material-rows { display: grid; gap: 8px; }
-#cleaners-page .cl-material-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; gap: 6px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+#cleaners-page .cl-material-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px; align-items: center; gap: 6px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
 #cleaners-page .cl-material-details { display: grid; gap: 3px; min-width: 0; }
 #cleaners-page .cl-material-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
 #cleaners-page .cl-material-details span { color: var(--ink); font-size: 10px; }
@@ -686,6 +696,7 @@
     max-height: 250px;
   }
 }
+#cleaners-page .cl-shell { padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 
   <div class="module-titlebar">
@@ -1686,6 +1697,20 @@ function cleanerHistoryMemberKey(member) {
     : `name:${String(member.memberName || '').trim().toUpperCase()}`;
 }
 
+function previousCleanerDate(member, beforeDate) {
+  const memberId = String(member.memberId || '').trim();
+  const memberName = String(member.memberName || '').trim().toUpperCase();
+  let latestDate = '';
+  cleanersState.assignments.forEach(assignment => {
+    const matchesMember = memberId
+      ? String(assignment.memberId || '').trim() === memberId
+      : String(assignment.memberName || '').trim().toUpperCase() === memberName;
+    const eventDate = String(assignment.eventDate || '');
+    if (matchesMember && eventDate < beforeDate && eventDate > latestDate) latestDate = eventDate;
+  });
+  return latestDate || null;
+}
+
 function createCleanerHistoryActions(group) {
   const actions = document.createElement('div');
   actions.className = 'cl-history-actions';
@@ -1708,7 +1733,7 @@ function createCleanerHistoryActions(group) {
   return actions;
 }
 
-function createCleanerHistoryEvent(group, latestMemberKeys) {
+function createCleanerHistoryEvent(group, latestMemberKeys, showLastCleaned = false) {
   const event = document.createElement('article');
   event.className = 'cl-history-event';
 
@@ -1750,6 +1775,51 @@ function createCleanerHistoryEvent(group, latestMemberKeys) {
       chip.appendChild(task);
     }
 
+    if (showLastCleaned) {
+      const lastDate = previousCleanerDate(member, group.eventDate);
+      if (lastDate) {
+        const today = cleanerToday();
+        const daysSince = Math.max(0, Math.floor(
+          (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${lastDate}T00:00:00Z`)) / 86400000
+        ));
+        const relativeDate = daysSince === 0 ? 'Assigned today' : `${daysSince}d ago`;
+        const lastCleaned = document.createElement('button');
+        lastCleaned.className = 'cl-history-last-cleaned';
+        lastCleaned.type = 'button';
+        lastCleaned.textContent = relativeDate;
+        lastCleaned.title = 'Click to show the last cleaning date';
+        lastCleaned.setAttribute('aria-label', `${relativeDate}. Click to show the last cleaning date.`);
+        lastCleaned.addEventListener('click', event => {
+          event.stopPropagation();
+          const showingDate = lastCleaned.dataset.showingDate === 'true';
+          lastCleaned.textContent = showingDate
+            ? relativeDate
+            : `Last cleaned: ${formatDisplayDate(lastDate)}`;
+          lastCleaned.dataset.showingDate = showingDate ? 'false' : 'true';
+          lastCleaned.title = showingDate
+            ? 'Click to show the last cleaning date'
+            : 'Click to show time since last cleaning';
+          lastCleaned.setAttribute('aria-label', lastCleaned.textContent);
+        });
+        chip.appendChild(lastCleaned);
+      } else {
+        const neverCleaned = document.createElement('span');
+        neverCleaned.className = 'cl-history-last-cleaned';
+        neverCleaned.textContent = 'Never cleaned before';
+        chip.appendChild(neverCleaned);
+      }
+
+      const directoryMember = cleanersState.allMembers.find(candidate =>
+        String(candidate.memberId || '') === String(member.memberId || '')
+      );
+      if (directoryMember?.membershipStatus) {
+        const status = document.createElement('span');
+        status.className = 'cl-history-member-status';
+        status.textContent = String(directoryMember.membershipStatus).toUpperCase();
+        chip.appendChild(status);
+      }
+    }
+
     const editButton = document.createElement('button');
     editButton.className = 'cl-btn cl-history-member-edit';
     editButton.type = 'button';
@@ -1786,7 +1856,7 @@ function renderCleanerHistory(data) {
   const sorted = [...data].sort((a, b) => String(b.eventDate || '').localeCompare(String(a.eventDate || '')));
   const latest = sorted[0];
   const latestMemberKeys = new Set(latest.members.map(cleanerHistoryMemberKey));
-  latestBody.appendChild(createCleanerHistoryEvent(latest, latestMemberKeys));
+  latestBody.appendChild(createCleanerHistoryEvent(latest, latestMemberKeys, true));
 
   const previousAssignments = sorted.slice(1);
   if (!previousAssignments.length) {

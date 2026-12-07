@@ -16,7 +16,7 @@ let accessPromptPromise = null;
 let accessDeclined = false;
 
 function notifyRoleAccessChanged(eventName, role) {
-  window.clearAttendanceApiCache?.();
+  window.clearAttendanceApiCache?.({ persistent: false });
   window.dispatchEvent(new CustomEvent(eventName, { detail: { role } }));
 }
 
@@ -80,7 +80,7 @@ try {
 } catch (error) {
   console.warn('Previous attendance dashboard data could not be cleared:', error);
 }
-window.clearAttendanceApiCache?.();
+window.clearAttendanceApiCache?.({ persistent: false });
 
 function requestAttendanceAccess() {
   if (roles.some(role => storedUnlock(role))) return Promise.resolve(true);
@@ -124,17 +124,12 @@ function requestAttendanceAccess() {
   return accessPromptPromise;
 }
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const useSupabaseApi = !apiBaseUrl && Boolean(supabaseUrl);
-const attendanceApiUrl = apiBaseUrl
-  ? `${apiBaseUrl}/api`
-  : `${supabaseUrl}/functions/v1/attendance-api`;
+const attendanceApiUrl = apiBaseUrl ? `${apiBaseUrl}/api` : '';
 
 window.attendanceApiCall = async (method, args) => {
-  if (useSupabaseApi && !supabaseAnonKey) {
-    throw new Error('Supabase API is selected but its public anon key is not configured.');
+  if (!attendanceApiUrl) {
+    throw new Error('The shared Attendance API is not configured. Set VITE_API_BASE_URL to the Cloudflare Worker used by both sites.');
   }
   const roleUnlocks = {};
   for (const role of roles) {
@@ -147,10 +142,6 @@ window.attendanceApiCall = async (method, args) => {
   }
 
   const headers = { 'Content-Type': 'application/json' };
-  if (useSupabaseApi) {
-    headers.apikey = supabaseAnonKey;
-    headers.Authorization = `Bearer ${supabaseAnonKey}`;
-  }
   const response = await fetch(attendanceApiUrl, {
     method: 'POST',
     headers,
@@ -175,6 +166,7 @@ window.resolveAttendanceApi(window.attendanceApiCall);
 window.resolveAttendanceAccess?.(true);
 
 window.attendanceUnlock = async requiredRole => {
+  if (window.ensureAttendanceWritable && !window.ensureAttendanceWritable()) return false;
   if (!roles.includes(requiredRole)) {
     showToast('That editing role is not recognized.', 'error');
     return false;

@@ -314,7 +314,7 @@
     .primary-button:hover { background: #1d4ed8; }
     .primary-button .material-symbols-rounded { font-size: 16px; }
     .mobile-toggle { display: none; }
-    .main-content { max-width: 1600px; margin: 0 auto; padding: 22px 27px 45px; width: 100%; }
+    .main-content { max-width: none; margin: 0 auto; padding: 22px 27px 45px; width: 100%; }
     .content-heading { display: none; }
     .top-actions { display: none; }
     @media (min-width: 1025px) {
@@ -358,6 +358,10 @@
       .gathering-attendee-row .badge { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
       .gathering-attendee-empty { padding: 16px 2px; color: var(--muted); font-size: 11px; }
     .stat-card { position: relative; min-width: 0; padding: 15px 16px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
+    #statistics-page .today-attendance-card:not(.featured),
+    #statistics-page .stat-card,
+    #statistics-page .dashboard-auditing-section,
+    #statistics-page .dashboard-cleaner-monitor { background: var(--canvas); }
     .stat-card::before { position: absolute; top: 0; left: 15px; width: 27px; height: 2px; content: ""; background: var(--accent, var(--primary)); }
     .dashboard-auditing-section { margin: 0 0 14px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
     .dashboard-auditing-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -1559,6 +1563,21 @@
       #splash-rule::after { left: 29%; width: 42%; }
       #app-splash, html[data-app-loading-clear] .app-shell { transition-duration: .01ms; }
     }
+    .main-content { max-width: none; padding-left: 6px !important; padding-right: 6px !important; }
+    #statistics-page .dashboard-auditing-cards,
+    #statistics-page .dashboard-cleaner-grid,
+    #statistics-page .chart-grid,
+    #weekly-schedule-page .schedule-card-grid,
+    #event-history-page .event-history-layout,
+    #event-history-page .event-history-summary,
+    #masterlist-page .masterlist-summary-grid,
+    #masterlist-page .masterlist-member-cards,
+    #settings-page .settings-officer-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 700px) {
+      #statistics-page .today-attendance-card strong { font-size: clamp(18px, 5vw, 24px); }
+    }
   </style>
 </head>
 <body>
@@ -2088,7 +2107,7 @@
             --dark: #29251e;
             --ink: #27231d;
             --muted: #716b60;
-            --line: #ded8cb;
+            --line: #b9ad96;
             --surface: #fffefa;
             --canvas: #f4f1e9;
             --sidebar: #211e18;
@@ -2110,7 +2129,7 @@
             --dark: #0d0c0a;
             --ink: #eee9df;
             --muted: #aaa397;
-            --line: #403b32;
+            --line: #5a5346;
             --surface: #191815;
             --canvas: #100f0d;
             --sidebar: #090908;
@@ -2467,6 +2486,10 @@
     <div class="app-confirm-content"><div class="app-confirm-icon"><span class="material-symbols-rounded" aria-hidden="true">priority_high</span></div><h2 id="app-confirm-title">Confirm action</h2><p id="app-confirm-message"></p></div>
     <div class="app-confirm-actions"><button id="app-confirm-cancel" class="secondary-button" type="button">Cancel</button><button id="app-confirm-accept" class="primary-button" type="button">Continue</button></div>
   </dialog>
+  <dialog id="d1-read-only-dialog" class="app-confirm-dialog" aria-labelledby="d1-read-only-title" aria-describedby="d1-read-only-message">
+    <div class="app-confirm-content"><div class="app-confirm-icon"><span class="material-symbols-rounded" aria-hidden="true">cloud_off</span></div><h2 id="d1-read-only-title">Temporarily read-only</h2><p id="d1-read-only-message"></p></div>
+    <div class="app-confirm-actions"><button id="d1-read-only-close" class="primary-button" type="button">Got it</button></div>
+  </dialog>
   <dialog id="attendance-password-dialog" class="attendance-password-dialog" aria-labelledby="attendance-password-title">
     <form id="attendance-password-form" method="dialog">
       <div class="attendance-password-content">
@@ -2528,11 +2551,11 @@
     };
     const apiReadCacheMethods = new Set([
       'getAllMembers', 'getMembersDirectory', 'getMembersAccess', 'getAttendanceEvents', 'getSpecialEvents',
-      'getEventHistory', 'getAttendanceRecords', 'getFastAttendanceData',
+      'getEventHistory', 'getEventHistoryDetails', 'getAttendanceRecords', 'getFastAttendanceData',
       'getMembersStatistics', 'getDateRangeStats', 'getAttendanceSession',
       'getSixServiceAbsentees',
       'getTodayAttendanceSummary', 'getGatheringAttendanceSummary',
-      'getAuditingData',
+      'getAuditingData', 'getAuditingFundHistory',
       'getDeletedMembers', 'getDeletedEvents', 'getDeletedSchedules',
       'getDeletedEventHistory', 'getCleanerAssignments',
       'getCleanersPrintView', 'getCleanerEligibilityConfig', 'getCleanerMaterialAssignments',
@@ -2541,14 +2564,126 @@
     ]);
 
     const apiPersistentCacheMethods = new Set([
-      'getAllMembers', 'getMembersDirectory', 'getAttendanceEvents', 'getSpecialEvents',
-      'getEventHistory', 'getAttendanceRecords', 'getFastAttendanceData',
+      'getAllMembers', 'getMembersDirectory', 'getMembersAccess', 'getAttendanceEvents', 'getSpecialEvents',
+      'getEventHistory', 'getEventHistoryDetails', 'getAttendanceRecords', 'getFastAttendanceData',
       'getMembersStatistics', 'getDateRangeStats', 'getSixServiceAbsentees',
-      'getTodayAttendanceSummary', 'getGatheringAttendanceSummary', 'getPublicDashboardSummary',
-      'getAuditingData', 'getDeletedMembers', 'getDeletedEvents', 'getDeletedSchedules',
-      'getDeletedEventHistory', 'getCleanerAssignments', 'getCleanerEligibilityConfig',
+      'getTodayAttendanceSummary', 'getGatheringAttendanceSummary', 'getAttendanceSession', 'getPublicDashboardSummary',
+      'getAuditingData', 'getAuditingFundHistory', 'getDeletedMembers', 'getDeletedEvents', 'getDeletedSchedules',
+      'getDeletedEventHistory', 'getCleanerAssignments', 'getCleanersPrintView', 'getCleanerEligibilityConfig',
+      'getCleanerMaterialAssignments',
       'getOfficers', 'getCommunityPosts', 'getDiaryTopics', 'getDiaryProfile'
     ]);
+
+    const d1ReadOnlyStorageKey = 'attendance-d1-read-only-until';
+    const d1ReadOnlyBlockedError = 'D1_READ_ONLY_ACTION_BLOCKED';
+    const d1NoCachedDataMessage = 'No saved copy of this data is available on this device.';
+    let d1ReadOnlyUntil = readStoredD1ReadOnlyUntil();
+    let d1NoCacheNoticeShownForPage = false;
+
+    function readStoredD1ReadOnlyUntil() {
+      try {
+        const storedUntil = Number(localStorage.getItem(d1ReadOnlyStorageKey));
+        if (Number.isFinite(storedUntil) && storedUntil > Date.now()) return storedUntil;
+        localStorage.removeItem(d1ReadOnlyStorageKey);
+      } catch (error) {
+        console.warn('The temporary read-only state could not be read from local storage.', error);
+      }
+      return 0;
+    }
+
+    function isD1ReadOnly() {
+      if (d1ReadOnlyUntil > Date.now()) return true;
+      if (d1ReadOnlyUntil) {
+        d1ReadOnlyUntil = 0;
+        try {
+          localStorage.removeItem(d1ReadOnlyStorageKey);
+        } catch (error) {
+          console.warn('The expired read-only state could not be cleared from local storage.', error);
+        }
+      }
+      return false;
+    }
+
+    function isD1QuotaError(error) {
+      const message = typeof error === 'string' ? error : error?.message || '';
+      return /D1_ERROR:[\s\S]{0,400}(?:daily row (?:read|write) limit|daily operation limit|free tier.*(?:limit|quota))/i.test(message);
+    }
+
+    function isApiReadMethod(method) {
+      return String(method).startsWith('get') ||
+        ['authorizeAttendanceAccess', 'authorizeAttendanceRole', 'suggestFastAttendanceFromText', 'askAttendanceAI'].includes(method);
+    }
+
+    function isAttendanceAuthorizationMethod(method) {
+      return method === 'authorizeAttendanceAccess' || method === 'authorizeAttendanceRole';
+    }
+
+    function nextD1ResetTime() {
+      const reset = new Date();
+      reset.setUTCHours(24, 0, 0, 0);
+      return reset.getTime();
+    }
+
+    function formatD1ResetTime(timestamp) {
+      const dateAndTime = new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila',
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }).format(new Date(timestamp));
+      return `${dateAndTime} Philippine time (UTC+8)`;
+    }
+
+    function activateD1ReadOnly(error) {
+      d1ReadOnlyUntil = nextD1ResetTime();
+      try {
+        localStorage.setItem(d1ReadOnlyStorageKey, String(d1ReadOnlyUntil));
+      } catch (storageError) {
+        console.warn('The temporary read-only state could not be saved for this browser.', storageError);
+      }
+      console.warn('Cloudflare D1 is temporarily limiting database operations; using saved app data.', error);
+    }
+
+    function showD1ReadOnlyModal() {
+      const dialog = document.getElementById('d1-read-only-dialog');
+      if (!dialog || dialog.open) return;
+      const resetAt = d1ReadOnlyUntil > Date.now() ? d1ReadOnlyUntil : nextD1ResetTime();
+      document.getElementById('d1-read-only-title').textContent = 'Temporarily read-only';
+      document.getElementById('d1-read-only-message').textContent =
+        `Cloudflare has temporarily limited database access. You can continue viewing the last saved copy, but edits cannot be saved right now. Your requested change was not saved. Access should return by ${formatD1ResetTime(resetAt)}.`;
+      dialog.showModal();
+    }
+
+    function showD1NoCachedDataModal() {
+      if (d1NoCacheNoticeShownForPage) return;
+      const dialog = document.getElementById('d1-read-only-dialog');
+      if (!dialog || dialog.open) return;
+      const resetAt = d1ReadOnlyUntil > Date.now() ? d1ReadOnlyUntil : nextD1ResetTime();
+      const availableAt = new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila',
+        hour: 'numeric',
+        minute: '2-digit'
+      }).format(new Date(resetAt));
+      document.getElementById('d1-read-only-title').textContent = 'Page temporarily unavailable';
+      document.getElementById('d1-read-only-message').textContent =
+        `This page is temporarily unavailable right now. It will be available again at ${availableAt} Philippine time (UTC+8). Please try again then.`;
+      d1NoCacheNoticeShownForPage = true;
+      dialog.showModal();
+    }
+
+    window.ensureAttendanceWritable = function() {
+      if (!isD1ReadOnly()) return true;
+      showD1ReadOnlyModal();
+      return false;
+    };
+
+    window.addEventListener('storage', event => {
+      if (event.key !== d1ReadOnlyStorageKey) return;
+      d1ReadOnlyUntil = Number(event.newValue) || 0;
+    });
+
+    document.getElementById('d1-read-only-close').addEventListener('click', () => {
+      document.getElementById('d1-read-only-dialog').close();
+    });
 
     let apiCacheDatabasePromise = null;
     let apiCacheOperationPromise = Promise.resolve();
@@ -2695,6 +2830,7 @@
         }
       }).catch(error => {
         refresh.error = error;
+        if (isD1QuotaError(error)) activateD1ReadOnly(error);
         console.error(`Background refresh failed for ${method}; showing saved data.`, error);
       });
       return refresh;
@@ -2732,15 +2868,21 @@
     const publicPages = new Set(['Dashboard', 'Members', 'Auditing', 'Cleaners', 'Fast Attendance']);
     function apiCall(method, ...args) {
       const key = JSON.stringify([getApiCacheScope(), method, args]);
+      const isMutation = !isApiReadMethod(method) && method !== 'logAction';
+      if (isD1ReadOnly() && isMutation) {
+        showD1ReadOnlyModal();
+        return Promise.reject(new Error(d1ReadOnlyBlockedError));
+      }
+      if (isD1ReadOnly() && method === 'logAction') {
+        return Promise.reject(new Error(d1ReadOnlyBlockedError));
+      }
       if (state.apiRequests[key]) return state.apiRequests[key];
       const cacheable = apiReadCacheMethods.has(method);
-      const readWithoutCache = method === 'getAttendanceSession';
       if (cacheable) {
         const cached = state.apiResponseCache[key];
         if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.value);
-      } else if (method !== 'logAction' && !readWithoutCache) {
-        clearApiResponseCache();
       }
+      if (isMutation) clearApiResponseCache({ persistent: false });
       const cacheGeneration = state.apiCacheGeneration;
       let cacheLookup = null;
       if (apiPersistentCacheMethods.has(method)) {
@@ -2766,7 +2908,9 @@
             const persisted = await readPersistentApiResponse(key);
             if (persisted && cacheGeneration === state.apiCacheGeneration &&
               rememberApiResponse(key, persisted.value, cacheGeneration)) {
-              cacheLookup.refresh = refreshApiResponseInBackground(key, method, args, cacheGeneration);
+              if (!isD1ReadOnly()) {
+                cacheLookup.refresh = refreshApiResponseInBackground(key, method, args, cacheGeneration);
+              }
               return { found: true, value: persisted.value };
             }
             return { found: false };
@@ -2775,15 +2919,38 @@
           if (cachedResult.found) return cachedResult.value;
         }
 
-        const value = await invokeAttendanceApi(method, args);
-        if (cacheable && rememberApiResponse(key, value, cacheGeneration) &&
-          apiPersistentCacheMethods.has(method)) {
-          await writePersistentApiResponse(key, value, cacheGeneration);
+        if (isD1ReadOnly() && isApiReadMethod(method) && !isAttendanceAuthorizationMethod(method)) {
+          showD1NoCachedDataModal();
+          throw new Error(d1NoCachedDataMessage);
         }
-        return value;
+
+        let preservePersistentCache = false;
+        try {
+          const value = await invokeAttendanceApi(method, args);
+          if (cacheable && rememberApiResponse(key, value, cacheGeneration) &&
+            apiPersistentCacheMethods.has(method)) {
+            await writePersistentApiResponse(key, value, cacheGeneration);
+          }
+          return value;
+        } catch (error) {
+          if (isD1QuotaError(error)) {
+            activateD1ReadOnly(error);
+            preservePersistentCache = true;
+            if (isMutation) {
+              showD1ReadOnlyModal();
+              throw new Error(d1ReadOnlyBlockedError);
+            }
+            if (!isAttendanceAuthorizationMethod(method)) {
+              showD1NoCachedDataModal();
+              throw new Error(d1NoCachedDataMessage);
+            }
+          }
+          throw error;
+        } finally {
+          if (isMutation && !preservePersistentCache) clearApiResponseCache();
+        }
       })().finally(() => {
         delete state.apiRequests[key];
-        if (!cacheable && method !== 'logAction' && !readWithoutCache) clearApiResponseCache();
       });
       state.apiRequests[key] = request;
       return request;
@@ -2802,7 +2969,8 @@
       state.apiCacheLookups = state.apiCacheLookups.filter(lookup => !lookup.consumed);
 
       const failures = refreshes.filter(refresh => refresh.error);
-      if (failures.length && state.page === page) {
+      const nonQuotaFailures = failures.filter(refresh => !isD1QuotaError(refresh.error));
+      if (nonQuotaFailures.length && state.page === page) {
         showToast(`Some saved ${page} data could not be refreshed. Showing the last cached copy.`, 'error');
       }
       const updated = refreshes.some(refresh => refresh.updated);
@@ -2818,6 +2986,7 @@
     window.loadPageWithApiCache = loadPageWithApiCache;
 
     function showToast(message, type) {
+      if (String(message).includes(d1ReadOnlyBlockedError)) return;
       const toast = document.createElement('div');
       toast.className = `toast ${type || ''}`;
       toast.textContent = message;
@@ -3291,7 +3460,7 @@
     async function copyDashboardFollowUpList() {
       if (!dashboardFollowUpData?.secretaryUnlocked) {
         if (!await window.attendanceUnlock('secretary')) return;
-        clearApiResponseCache();
+        clearApiResponseCache({ persistent: false });
         await loadDashboardFollowUp(true);
         if (!dashboardFollowUpData?.secretaryUnlocked) {
           showToast('Secretary access is still locked. Please try again.', 'error');
@@ -3712,7 +3881,7 @@
     });
 
     async function showGatheringAttendees(statusFilter) {
-      clearApiResponseCache();
+      clearApiResponseCache({ persistent: false });
       const summary = await loadTodayAttendanceCards(true);
       if (!summary) {
         showToast('Unable to refresh gathering attendance. Please try again.', 'error');
@@ -4139,6 +4308,7 @@
         }
         if (!await window.attendanceUnlock('admin')) return false;
       }
+      if (state.page !== page) d1NoCacheNoticeShownForPage = false;
       state.page = page;
       updateMobileNavigation(page);
       closeMobileMore();
@@ -4508,7 +4678,10 @@
       window.addEventListener('resize', syncMobileHeaderSpacing);
       syncMobileHeaderSpacing();
       document.getElementById('apply-range').addEventListener('click', event => window.runButtonAction(event.currentTarget, () => loadDashboard(true), 'Applying...'));
-      document.getElementById('refresh-button').addEventListener('click', event => window.runButtonAction(event.currentTarget, () => loadDashboard(true), 'Refreshing...'));
+      document.getElementById('refresh-button').addEventListener('click', event => window.runButtonAction(event.currentTarget, () => {
+        clearApiResponseCache({ persistent: false });
+        return loadDashboard(true);
+      }, 'Refreshing...'));
       document.getElementById('dashboard-audit-month').addEventListener('change', event => loadDashboardAuditing(event.target.value));
       document.querySelectorAll('[data-dashboard-fund-history]').forEach(button => {
         button.addEventListener('click', () => showDashboardFundHistory(button.dataset.dashboardFundHistory));
@@ -4547,7 +4720,7 @@
       });
       document.getElementById('dashboard-followup-copy').addEventListener('click', copyDashboardFollowUpList);
       document.getElementById('dashboard-followup-refresh').addEventListener('click', event => {
-        clearApiResponseCache();
+        clearApiResponseCache({ persistent: false });
         window.runButtonAction(event.currentTarget, () => loadDashboardFollowUp(false), 'Refreshing...');
       });
       document.getElementById('today-present-card').addEventListener('click', () => showGatheringAttendees('Present'));
@@ -4643,6 +4816,28 @@
     window.setInterval(renderLiveContext, 1000);
     window.setInterval(refreshLiveGatheringEvents, 5 * 60 * 1000);
     window.setInterval(refreshFastAttendanceSchedule, 30 * 1000);
+    let lastVisibilityRefreshAt = Date.now();
+    function refreshDataWhenVisible() {
+      if (document.visibilityState !== 'visible' ||
+          !['Dashboard', 'Fast Attendance'].includes(state.page)) return;
+      const now = Date.now();
+      if (now - lastVisibilityRefreshAt < 5000) return;
+      lastVisibilityRefreshAt = now;
+      if (state.page === 'Fast Attendance' &&
+          (fastAttendanceState.saveInProgress || fastAttendanceState.activeSaveBatch.length ||
+           fastAttendanceState.saveQueue.length)) return;
+
+      clearApiResponseCache({ persistent: false });
+      const refresh = state.page === 'Dashboard'
+        ? Promise.all([
+            loadDashboard(false, true),
+            refreshLiveGatheringEvents()
+          ]).then(() => loadTodayAttendanceCards(true))
+        : loadFastAttendance();
+      void refresh.catch(error => console.error('Attendance data refresh after returning failed:', error));
+    }
+    document.addEventListener('visibilitychange', refreshDataWhenVisible);
+    window.addEventListener('focus', refreshDataWhenVisible);
     window.setInterval(() => {
       if (state.page === 'Dashboard') loadTodayAttendanceCards(true);
     }, 60 * 1000);
