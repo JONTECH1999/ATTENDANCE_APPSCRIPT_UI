@@ -514,6 +514,27 @@
     return { startDate, endDate: shiftAttendanceDate_(startDate, spanDays) };
   }
 
+  function attendanceRecordsRange_(context) {
+    const occurrence = attendanceOccurrenceRange_(context.eventId, context.date);
+    const occurrenceEndDate = shiftAttendanceDate_(occurrence.endDate, -1);
+    const selectedDateInOccurrence = context.date >= occurrence.startDate &&
+      context.date < occurrence.endDate;
+    return {
+      startDate: occurrence.startDate,
+      endDate: context.date > occurrenceEndDate ? context.date : occurrenceEndDate,
+      occurrence: occurrence,
+      selectedDateInOccurrence: selectedDateInOccurrence,
+      cacheKey: `${occurrence.startDate}|${context.date > occurrenceEndDate ? context.date : occurrenceEndDate}`
+    };
+  }
+
+  function attendanceRecordMatchesRange_(record, context, range) {
+    const recordDate = String(record.eventDate || '').slice(0, 10);
+    return String(record.eventId) === context.eventId &&
+      ((recordDate >= range.occurrence.startDate && recordDate < range.occurrence.endDate) ||
+        recordDate === context.date);
+  }
+
   function attendanceOccurrenceContextsMatch_(first, second) {
     return first.eventId === second.eventId &&
       attendanceOccurrenceRange_(first.eventId, first.date).startDate ===
@@ -525,20 +546,19 @@
     const context = attendanceSaveContext_();
     fastAttendanceState.marks = Object.create(null);
     if (!fastAttendanceState.date) { renderAttendeeList(); return; }
-    const range = attendanceOccurrenceRange_(context.eventId, context.date);
-    const rangeEnd = shiftAttendanceDate_(range.endDate, -1);
-    const rangeKey = `${range.startDate}|${rangeEnd}`;
+    const range = attendanceRecordsRange_(context);
+    const rangeKey = range.cacheKey;
     try {
       if (fastAttendanceState.recordsDate !== rangeKey) {
-        fastAttendanceState.records = await apiCall('getAttendanceRecords', range.startDate, rangeEnd);
+        fastAttendanceState.records = await apiCall('getAttendanceRecords', range.startDate, range.endDate);
         fastAttendanceState.recordsDate = rangeKey;
       }
       if (requestId !== fastAttendanceState.recordsRequestId ||
           !attendanceOccurrenceContextsMatch_(context, attendanceSaveContext_())) return;
       const marks = Object.create(null);
-      fastAttendanceState.records.filter(record => record.eventId === context.eventId &&
-        String(record.eventDate || '') >= range.startDate &&
-        String(record.eventDate || '') < range.endDate).forEach(record => {
+      fastAttendanceState.records.filter(record =>
+        attendanceRecordMatchesRange_(record, context, range)
+      ).forEach(record => {
         const memberId = String(record.memberId);
         if (/^(present|attended|on time)$/i.test(String(record.status || '').trim())) {
           marks[memberId] = 'Present';
@@ -924,12 +944,16 @@
     const list = document.getElementById('attendance-member-history-list');
     const context = attendanceSaveContext_();
     const event = currentAttendanceEvent();
-    const range = attendanceOccurrenceRange_(context.eventId, context.date);
-    const rangeEnd = shiftAttendanceDate_(range.endDate, -1);
-    const rangeKey = `${range.startDate}|${rangeEnd}`;
+    const range = attendanceRecordsRange_(context);
+    const displayStartDate = range.selectedDateInOccurrence
+      ? range.occurrence.startDate
+      : context.date;
+    const displayEndDate = range.selectedDateInOccurrence
+      ? shiftAttendanceDate_(range.occurrence.endDate, -1)
+      : context.date;
     title.textContent = `Attendance details · ${member.name || member.memberId}`;
-    summary.textContent = `${event?.name || 'Gathering'} · ${formatAttendanceDetailsDate_(range.startDate)}` +
-      (rangeEnd !== range.startDate ? ` · ${formatAttendanceDetailsDate_(rangeEnd)}` : '');
+    summary.textContent = `${event?.name || 'Gathering'} · ${formatAttendanceDetailsDate_(displayStartDate)}` +
+      (displayEndDate !== displayStartDate ? ` · ${formatAttendanceDetailsDate_(displayEndDate)}` : '');
     list.replaceChildren();
     const loading = document.createElement('p');
     loading.className = 'module-empty';
@@ -938,14 +962,12 @@
     dialog.showModal();
 
     try {
-      const records = fastAttendanceState.recordsDate === rangeKey
+      const records = fastAttendanceState.recordsDate === range.cacheKey
         ? fastAttendanceState.records
-        : await apiCall('getAttendanceRecords', range.startDate, rangeEnd);
+        : await apiCall('getAttendanceRecords', range.startDate, range.endDate);
       const matchingRecords = records.filter(record =>
-        String(record.eventId) === context.eventId &&
+        attendanceRecordMatchesRange_(record, context, range) &&
         String(record.memberId) === String(member.memberId) &&
-        String(record.eventDate || '') >= range.startDate &&
-        String(record.eventDate || '') < range.endDate &&
         /^(present|attended|on time)$/i.test(String(record.status || '').trim())
       );
       const batches = new Map();

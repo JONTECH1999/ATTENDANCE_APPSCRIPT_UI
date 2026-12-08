@@ -14,6 +14,11 @@
     historySummary: document.querySelector("#attendance-history-summary"),
     historyList: document.querySelector("#attendance-history-list"),
     closeHistory: document.querySelector("#close-attendance-history"),
+    memberHistoryDialog: document.querySelector("#attendance-member-history-dialog"),
+    memberHistoryTitle: document.querySelector("#attendance-member-history-title"),
+    memberHistorySummary: document.querySelector("#attendance-member-history-summary"),
+    memberHistoryList: document.querySelector("#attendance-member-history-list"),
+    closeMemberHistory: document.querySelector("#close-attendance-member-history"),
     roster: document.querySelector("#attendee-list"),
     unlockDialog: document.querySelector("#attendance-unlock-dialog"),
     unlockForm: document.querySelector("#attendance-unlock-form"),
@@ -193,7 +198,7 @@
         const scheduledDate = String(schedule.date || event.date || "").slice(0, 10);
         return /^\d{4}-\d{2}-\d{2}$/.test(scheduledDate) && scheduledDate === date;
       });
-      return { ...event, schedules };
+      return { ...event, allSchedules: event.schedules || [], schedules };
     }).filter((event) => event.schedules.length);
   }
 
@@ -433,10 +438,9 @@
     state.marks = Object.create(null);
     const context = currentContext();
     if (!context.eventId || !context.scheduleId) return;
+    const range = attendanceOccurrenceRange(selectedEvent(), context.date);
     state.records.filter((record) =>
-      String(record.eventId) === context.eventId &&
-      String(record.scheduleId) === context.scheduleId &&
-      String(record.eventDate || record.date || "").slice(0, 10) === context.date &&
+      isRecordInOccurrenceOrSelectedDate(record, context, range) &&
       isPresent(record.status)
     ).forEach((record) => {
       state.marks[String(record.memberId)] = "Present";
@@ -457,12 +461,50 @@
       context.date <= manilaToday();
   }
 
+  function shiftAttendanceDate(date, days) {
+    const value = new Date(`${date}T12:00:00Z`);
+    value.setUTCDate(value.getUTCDate() + days);
+    return value.toISOString().slice(0, 10);
+  }
+
+  function attendanceOccurrenceRange(event, date) {
+    const names = [event?.name, event?.category]
+      .map((value) => String(value || "").trim().toLowerCase());
+    if (names.some((name) => name.startsWith("special") || /special\s*event|day\s*\d/i.test(name))) {
+      return { startDate: date, endDate: shiftAttendanceDate(date, 1) };
+    }
+
+    let startDay;
+    let spanDays;
+    if (names.some((name) => /^(?:weekly\s+)?prayer\s*meeting/.test(name))) {
+      startDay = 3;
+      spanDays = 1;
+    } else if (names.some((name) => /^(?:weekly\s+)?worship\s*service/.test(name))) {
+      startDay = 6;
+      spanDays = 1;
+    } else if (names.some((name) => /^(?:weekly\s+)?thanksgiving(?:\s+service)?/.test(name))) {
+      startDay = 6;
+      spanDays = 2;
+    } else {
+      return { startDate: date, endDate: shiftAttendanceDate(date, 1) };
+    }
+
+    const dayOfWeek = new Date(`${date}T12:00:00Z`).getUTCDay();
+    const startDate = shiftAttendanceDate(date, -((dayOfWeek - startDay + 7) % 7));
+    return { startDate, endDate: shiftAttendanceDate(startDate, spanDays) };
+  }
+
+  function isRecordInOccurrenceOrSelectedDate(record, context, range) {
+    const recordDate = String(record.eventDate || record.date || "").slice(0, 10);
+    return String(record.eventId) === context.eventId &&
+      ((recordDate >= range.startDate && recordDate < range.endDate) || recordDate === context.date);
+  }
+
   function currentBatchAttendees() {
     const context = currentContext();
+    const range = attendanceOccurrenceRange(selectedEvent(), context.date);
     const attendedIds = new Set(state.records.filter((record) =>
-      String(record.eventId) === context.eventId &&
-      String(record.scheduleId) === context.scheduleId &&
-      String(record.eventDate || record.date || "").slice(0, 10) === context.date &&
+      isRecordInOccurrenceOrSelectedDate(record, context, range) &&
       isPresent(record.status)
     ).map((record) => String(record.memberId)));
     const membersById = new Map(state.members
@@ -479,31 +521,36 @@
     const dataReady = !state.loading && !state.loadError && contextReady;
     elements.attendedCount.textContent = dataReady ? String(currentBatchAttendees().length) : "—";
     elements.historyButton.disabled = state.loading || Boolean(state.loadError) || !contextReady;
-    elements.historyButton.title = "View attendees for this batch";
+    elements.historyButton.title = "View all attendees for this gathering, including other schedules";
   }
 
-  function selectedBatchLabel() {
+  function selectedEventOccurrenceLabel() {
     const event = selectedEvent();
-    const schedule = selectedSchedule();
-    const scheduleLabel = [
-      schedule?.name && schedule.name !== "Schedule" ? schedule.name : "",
-      schedule?.dayOfWeek || "",
-      schedule?.time || ""
-    ].filter(Boolean).join(" · ");
+    let range = attendanceOccurrenceRange(event, state.selectedDate);
+    if (state.selectedDate < range.startDate || state.selectedDate >= range.endDate) {
+      range = {
+        startDate: state.selectedDate,
+        endDate: shiftAttendanceDate(state.selectedDate, 1)
+      };
+    }
+    const lastDate = shiftAttendanceDate(range.endDate, -1);
+    const dateLabel = range.startDate === lastDate
+      ? formatAttendanceDate(range.startDate)
+      : `${formatAttendanceDate(range.startDate)} – ${formatAttendanceDate(lastDate)}`;
     return [
       event?.name || "",
-      scheduleLabel,
-      formatAttendanceDate(state.selectedDate)
+      "All schedules",
+      dateLabel
     ].filter(Boolean).join(" · ");
   }
 
   function renderAttendanceHistory() {
-    const batchLabel = selectedBatchLabel();
-    elements.historySummary.textContent = batchLabel;
+    const occurrenceLabel = selectedEventOccurrenceLabel();
+    elements.historySummary.textContent = occurrenceLabel;
     elements.historyList.replaceChildren();
     const attendees = currentBatchAttendees();
     if (!attendees.length) {
-      elements.historyList.appendChild(emptyMessage("No youth members are marked present for this batch yet."));
+      elements.historyList.appendChild(emptyMessage("No youth members are marked present for this event occurrence yet."));
       return;
     }
     attendees.forEach((member) => {
@@ -513,10 +560,64 @@
       const name = document.createElement("strong");
       name.textContent = member.name || "Name not recorded";
       const details = document.createElement("small");
-      details.textContent = [member.category || "Youth", batchLabel, "Present"].join(" · ");
+      details.textContent = [member.category || "Youth", occurrenceLabel, "Present"].join(" · ");
       row.append(name, details);
       elements.historyList.appendChild(row);
     });
+  }
+
+  function showMemberAttendanceHistory(member) {
+    const context = currentContext();
+    const event = selectedEvent();
+    const range = attendanceOccurrenceRange(event, context.date);
+    const memberId = String(member.memberId || "");
+    const batches = new Map();
+    state.records.filter((record) =>
+      isRecordInOccurrenceOrSelectedDate(record, context, range) &&
+      String(record.memberId) === memberId &&
+      isPresent(record.status)
+    ).forEach((record) => {
+      const date = String(record.eventDate || record.date || "").slice(0, 10);
+      const scheduleId = String(record.scheduleId || "");
+      const key = `${date}|${scheduleId}`;
+      if (!batches.has(key)) batches.set(key, { ...record, eventDate: date, scheduleId });
+    });
+
+    elements.memberHistoryTitle.textContent = `Attendance details · ${member.name || memberId}`;
+    elements.memberHistorySummary.textContent = selectedEventOccurrenceLabel();
+    elements.memberHistoryList.replaceChildren();
+    if (!batches.size) {
+      elements.memberHistoryList.appendChild(emptyMessage("No saved Present batches were found for this gathering."));
+      elements.memberHistoryDialog.showModal();
+      return;
+    }
+
+    [...batches.values()]
+      .sort((first, second) => first.eventDate.localeCompare(second.eventDate) ||
+        String(first.scheduleId).localeCompare(String(second.scheduleId)))
+      .forEach((record) => {
+        const schedule = (event?.allSchedules || event?.schedules || []).find((item) =>
+          String(item.scheduleId) === String(record.scheduleId)
+        );
+        const batchLabel = [
+          schedule?.name && schedule.name !== "Schedule" ? schedule.name : "",
+          schedule?.dayOfWeek || "",
+          schedule?.time || ""
+        ].filter(Boolean).join(" · ") || "Schedule name unavailable";
+        const row = document.createElement("article");
+        row.className = "attendance-member-history-row";
+        row.setAttribute("role", "listitem");
+        const date = document.createElement("strong");
+        date.textContent = formatAttendanceDate(record.eventDate);
+        const batch = document.createElement("span");
+        batch.textContent = batchLabel;
+        const status = document.createElement("span");
+        status.className = "attendance-member-history-status";
+        status.textContent = "Present";
+        row.append(date, batch, status);
+        elements.memberHistoryList.appendChild(row);
+      });
+    elements.memberHistoryDialog.showModal();
   }
 
   function openAttendanceHistory() {
@@ -660,7 +761,17 @@
     button.setAttribute("aria-pressed", String(present));
     button.textContent = isSaving ? "Saving..." : failed ? "Retry save" : present ? "Clear mark" : "Present";
     button.addEventListener("click", () => toggleAttendance(memberId));
-    row.append(initials, person, button);
+    const actions = document.createElement("div");
+    actions.className = "attendance-row-actions";
+    const historyButton = document.createElement("button");
+    historyButton.type = "button";
+    historyButton.className = "attendance-member-history-trigger";
+    historyButton.title = `View saved schedule batches for ${name}`;
+    historyButton.setAttribute("aria-label", historyButton.title);
+    historyButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
+    historyButton.addEventListener("click", () => showMemberAttendanceHistory(member));
+    actions.append(historyButton, button);
+    row.append(initials, person, actions);
     return row;
   }
 
@@ -922,6 +1033,7 @@
   });
   elements.historyButton.addEventListener("click", openAttendanceHistory);
   elements.closeHistory.addEventListener("click", () => elements.historyDialog.close());
+  elements.closeMemberHistory.addEventListener("click", () => elements.memberHistoryDialog.close());
   elements.search.addEventListener("input", renderRoster);
   elements.passwordVisibility.addEventListener("click", () => {
     const visible = elements.password.type === "password";

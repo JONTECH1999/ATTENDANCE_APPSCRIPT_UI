@@ -103,7 +103,7 @@
       </label>
       <div class="attendance-attended-summary">
         <span class="attendance-member-count"><span>Attended</span><strong id="attendance-attended-count">—</strong></span>
-        <button id="attendance-history-button" class="attendance-history-button" type="button" aria-label="View attendees for this batch" title="Unlock to view this batch's attendance history" disabled>
+        <button id="attendance-history-button" class="attendance-history-button" type="button" aria-label="View attendees for this gathering, including other schedules" title="Unlock to view this gathering's attendees" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
@@ -146,8 +146,8 @@
     </form>
   </dialog>
   <dialog id="attendance-history-dialog" class="attendance-dialog attendance-history-dialog" aria-labelledby="attendance-history-title">
-    <p class="attendance-eyebrow">Selected batch</p>
-    <h2 id="attendance-history-title">Attendance history</h2>
+    <p class="attendance-eyebrow">Gathering attendees</p>
+    <h2 id="attendance-history-title">Present members</h2>
     <p id="attendance-history-summary" class="attendance-history-summary"></p>
     <div id="attendance-history-list" class="attendance-history-list" role="list"></div>
     <div class="attendance-dialog-actions">

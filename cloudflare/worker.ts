@@ -1168,6 +1168,34 @@ async function fastAttendanceRecords(client: CloudflareClient, date: string) {
   }));
 }
 
+async function fastAttendanceOccurrenceRecords(
+  client: CloudflareClient,
+  eventId: string,
+  startDate: string,
+  endDate: string
+) {
+  const rows: Record<string, unknown>[] = [];
+  const lastDate = shiftDate(endDate, -1);
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await client.collection('attendance_records')
+      .select('event_id,schedule_id,member_id,status,event_date')
+      .eq('event_id', eventId)
+      .gte('event_date', startDate)
+      .lte('event_date', lastDate)
+      .range(from, from + 999);
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return rows.map(row => ({
+    eventId: String(row.event_id || ''),
+    scheduleId: String(row.schedule_id || ''),
+    memberId: String(row.member_id || ''),
+    status: String(row.status || ''),
+    eventDate: String(row.event_date || '')
+  }));
+}
+
 async function attendanceEvents(client: CloudflareClient) {
   return cachedAttendanceRead(client, 'attendance-events-v1', () => loadAttendanceEvents(client));
 }
@@ -3177,7 +3205,7 @@ async function handleMethod(client: CloudflareClient, method: string, args: unkn
     const requestedDate = args[0] ? isoDate(args[0]) : manilaToday();
     const today = manilaToday();
     const date = requestedDate && requestedDate > today ? today : requestedDate;
-    const [allMembers, allEvents, allRecords, secretaryUnlocked, adminUnlocked, youthAttendanceUnlocked] = await Promise.all([
+    const [allMembers, allEvents, dailyRecords, secretaryUnlocked, adminUnlocked, youthAttendanceUnlocked] = await Promise.all([
       fastAttendanceMembers(client),
       attendanceEvents(client),
       fastAttendanceRecords(client, date),
@@ -3185,6 +3213,22 @@ async function handleMethod(client: CloudflareClient, method: string, args: unkn
       hasRoleUnlock(client, 'admin'),
       method === 'getYouthAttendanceData' && hasEditUnlock(client, 'youth_attendance')
     ]);
+    let allRecords = dailyRecords;
+    const selectedEventId = String(args[1] || '');
+    const selectedEvent = allEvents.find(event => String(event.eventId) === selectedEventId);
+    if (method === 'getYouthAttendanceData' && selectedEvent && date) {
+      const occurrence = gatheringCycleRange(selectedEvent.name, date, selectedEvent.category);
+      if (occurrence.startDate !== date || occurrence.endDate !== shiftDate(date, 1)) {
+        const occurrenceRecords = await fastAttendanceOccurrenceRecords(
+          client, selectedEventId, occurrence.startDate, occurrence.endDate
+        );
+        const recordsByKey = new Map(
+          [...dailyRecords, ...occurrenceRecords].map(record =>
+            [`${record.eventId}|${record.scheduleId}|${record.memberId}|${record.eventDate}`, record])
+        );
+        allRecords = [...recordsByKey.values()];
+      }
+    }
     const members = adminUnlocked ? allMembers : allMembers.map(publicMemberSummary);
     const events = (adminUnlocked ? allEvents : allEvents.map(publicAttendanceEvent)).map(event => {
       const isSpecial = /special\s*event/i.test(String(event.category || ''));
